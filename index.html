@@ -183,10 +183,10 @@
     align-items: center;
     justify-content: center;
     padding: 1rem;
-    z-index: 9999;
+    z-index: 99999;
   }
   .quick-modal-bg.open {
-    display: flex;
+    display: flex !important;
   }
   .quick-modal {
     width: 100%;
@@ -201,6 +201,8 @@
     display: grid;
     gap: 1rem;
     color: #13221b;
+    position: relative;
+    z-index: 100000;
   }
   .quick-modal-head {
     display: flex;
@@ -221,9 +223,13 @@
     color: #1f4f3b;
     border: 1px solid #c6dacd;
     border-radius: 10px;
-    padding: 0.35rem 0.75rem;
+    padding: 0.4rem 0.85rem;
     font-weight: 700;
     cursor: pointer;
+    font-size: 1rem;
+  }
+  .quick-close-btn:hover {
+    background: #dcebe1;
   }
   .quick-summary-box {
     background: #f2f8f4;
@@ -243,7 +249,7 @@
     gap: 0.5rem;
   }
   .quick-bank-box.active {
-    display: grid;
+    display: grid !important;
   }
   .quick-bank-title {
     font-weight: 700;
@@ -255,9 +261,15 @@
     color: #1f4f3b;
     word-break: break-all;
     background: #ffffff;
-    padding: 0.5rem 0.65rem;
+    padding: 0.55rem 0.7rem;
     border-radius: 8px;
     border: 1px solid #cfe0d5;
+  }
+  .quick-bank-fr-note {
+    font-size: 0.84rem;
+    color: #264d3b;
+    font-style: italic;
+    line-height: 1.45;
   }
   .quick-form {
     display: grid;
@@ -1096,85 +1108,128 @@
 </script>
 
 
+
 <script id="explicit-booking-opener-js">
-window.openBookingModal = function(itemVal) {
-  const sel = document.getElementById("b-item");
-  if (sel && itemVal) {
-    const exists = Array.from(sel.options).some(o => o.value === itemVal);
-    if (!exists) {
-      const opt = document.createElement("option");
-      opt.value = itemVal;
-      opt.textContent = itemVal;
-      sel.appendChild(opt);
-    }
-    sel.value = itemVal;
+(function() {
+  function getModalBg() {
+    return document.getElementById("quick-modal-bg");
   }
 
-  const bg = document.getElementById("quick-modal-bg");
-  const titleEl = document.getElementById("qm-title");
-  const itemLabelEl = document.getElementById("qm-item-label");
-  const contactLabelEl = document.getElementById("qm-contact-label");
-  const bankBox = document.getElementById("qm-bank-box");
-  const bankTitle = document.getElementById("qm-bank-title");
-  const bankUrlEl = document.getElementById("qm-bank-url");
-  const bankOpen = document.getElementById("qm-bank-open");
-  const bankCopy = document.getElementById("qm-bank-copy");
-  const submitBtn = document.getElementById("qm-submit");
-  const statusEl = document.getElementById("qm-status");
+  window.closeBookingModal = function() {
+    const bg = getModalBg();
+    if (!bg) return;
+    bg.classList.remove("open");
+    bg.style.display = "none";
+    bg.setAttribute("aria-hidden", "true");
+  };
 
-  const isAr = (typeof st !== "undefined" && st && st.lang === "ar");
-  if (titleEl) {
-    titleEl.textContent = isAr ? "إتمام الحجز أو الطلب ومعلومات التحويل" : "Réservation / Commande & Paiement Bancaire";
-  }
-  if (itemLabelEl) {
-    itemLabelEl.textContent = itemVal || "";
-  }
-  if (contactLabelEl && typeof st !== "undefined" && st) {
-    contactLabelEl.textContent = [st.address, st.hours, st.phone].filter(Boolean).join(" • ");
-  }
-
-  const bUrl = ((typeof st !== "undefined" && st && st.bankPaymentUrl ? st.bankPaymentUrl : "") || (document.getElementById("a-bank")?.value || "")).trim();
-  if (bankBox && bankUrlEl && bankOpen) {
-    if (bUrl) {
-      bankBox.classList.add("active");
-      if (bankTitle) bankTitle.textContent = isAr ? "حساب / رابط التحويل البنكي" : "Compte / Lien de Virement Bancaire";
-      bankUrlEl.textContent = bUrl;
-      bankOpen.href = bUrl;
-      bankOpen.textContent = isAr ? "فتح رابط التحويل البنكي" : "Ouvrir le lien bancaire";
-      if (bankCopy) {
-        bankCopy.textContent = isAr ? "نسخ الرابط" : "Copier le lien";
-        bankCopy.onclick = () => {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(bUrl).catch(() => {});
-          }
-          bankCopy.textContent = isAr ? "تم النسخ ✓" : "Copié ✓";
-          setTimeout(() => { bankCopy.textContent = isAr ? "نسخ الرابط" : "Copier le lien"; }, 1800);
-        };
+  window.openBookingModal = function(itemVal) {
+    const sel = document.getElementById("b-item");
+    if (sel && itemVal) {
+      const exists = Array.from(sel.options).some(o => o.value === itemVal);
+      if (!exists) {
+        const opt = document.createElement("option");
+        opt.value = itemVal;
+        opt.textContent = itemVal;
+        sel.appendChild(opt);
       }
-    } else {
-      bankBox.classList.remove("active");
-      bankOpen.href = "#";
+      sel.value = itemVal;
     }
-  }
 
-  if (submitBtn) {
-    submitBtn.textContent = isAr ? "تأكيد وإرسال عبر واتساب" : "Confirmer & Envoyer sur WhatsApp";
-  }
-  if (statusEl) {
-    statusEl.style.display = "none";
-    statusEl.textContent = "";
-  }
+    const bg = getModalBg();
+    const titleEl = document.getElementById("qm-title");
+    const itemLabelEl = document.getElementById("qm-item-label");
+    const contactLabelEl = document.getElementById("qm-contact-label");
+    const bankBox = document.getElementById("qm-bank-box");
+    const bankTitle = document.getElementById("qm-bank-title");
+    const bankUrlEl = document.getElementById("qm-bank-url");
+    const bankFrNote = document.getElementById("qm-bank-fr-note");
+    const bankOpen = document.getElementById("qm-bank-open");
+    const bankCopy = document.getElementById("qm-bank-copy");
+    const submitBtn = document.getElementById("qm-submit");
+    const statusEl = document.getElementById("qm-status");
 
-  if (bg) {
-    bg.classList.add("open");
-    bg.setAttribute("aria-hidden", "false");
-    setTimeout(() => {
-      const n = document.getElementById("qm-name");
-      if (n) n.focus();
-    }, 100);
-  }
-};
-window.pickItem = window.openBookingModal;
+    const isAr = (typeof st !== "undefined" && st && st.lang === "ar");
+    if (titleEl) {
+      titleEl.textContent = isAr ? "إتمام الحجز أو الطلب ومعلومات التحويل" : "Réservation / Commande & Paiement Bancaire";
+    }
+    if (itemLabelEl) {
+      itemLabelEl.textContent = itemVal || "";
+    }
+    if (contactLabelEl && typeof st !== "undefined" && st) {
+      contactLabelEl.textContent = [st.address, st.hours, st.phone].filter(Boolean).join(" • ");
+    }
+
+    const bUrl = ((typeof st !== "undefined" && st && st.bankPaymentUrl ? st.bankPaymentUrl : "") || (document.getElementById("a-bank")?.value || "")).trim();
+    if (bankBox && bankUrlEl && bankOpen) {
+      if (bUrl) {
+        bankBox.classList.add("active");
+        bankBox.style.display = "grid";
+        if (bankTitle) bankTitle.textContent = isAr ? "حساب / رابط التحويل البنكي" : "Compte / Lien de Virement Bancaire";
+        bankUrlEl.textContent = bUrl;
+        if (bankFrNote) {
+          bankFrNote.textContent = "Merci d'envoyer le reçu de paiement après avoir effectué le virement sur le compte bancaire.";
+        }
+        bankOpen.href = bUrl;
+        bankOpen.textContent = isAr ? "فتح رابط التحويل البنكي" : "Ouvrir le lien bancaire";
+        if (bankCopy) {
+          bankCopy.textContent = isAr ? "نسخ الرابط" : "Copier le lien";
+          bankCopy.onclick = () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(bUrl).catch(() => {});
+            }
+            bankCopy.textContent = isAr ? "تم النسخ ✓" : "Copié ✓";
+            setTimeout(() => { bankCopy.textContent = isAr ? "نسخ الرابط" : "Copier le lien"; }, 1800);
+          };
+        }
+      } else {
+        bankBox.classList.remove("active");
+        bankBox.style.display = "none";
+        bankOpen.href = "#";
+      }
+    }
+
+    if (submitBtn) {
+      submitBtn.textContent = isAr ? "تأكيد وإرسال عبر واتساب" : "Confirmer & Envoyer sur WhatsApp";
+    }
+    if (statusEl) {
+      statusEl.style.display = "none";
+      statusEl.textContent = "";
+    }
+
+    if (bg) {
+      bg.style.display = "flex";
+      bg.classList.add("open");
+      bg.setAttribute("aria-hidden", "false");
+      setTimeout(() => {
+        const n = document.getElementById("qm-name");
+        if (n) n.focus();
+      }, 100);
+    }
+  };
+
+  window.pickItem = window.openBookingModal;
+
+  document.addEventListener("click", function(e) {
+    const closeEl = e.target && e.target.closest ? e.target.closest("#qm-close") : null;
+    if (closeEl) {
+      e.preventDefault();
+      e.stopPropagation();
+      window.closeBookingModal();
+      return;
+    }
+    const bg = getModalBg();
+    if (bg && e.target === bg) {
+      window.closeBookingModal();
+    }
+  }, true);
+
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") {
+      window.closeBookingModal();
+    }
+  });
+})();
 </script>
 
 </body>

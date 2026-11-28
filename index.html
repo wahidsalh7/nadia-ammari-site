@@ -372,6 +372,33 @@
     }
   </style>
   
+
+  <style id="distinct-multipage-css">
+    
+      /* في الرئيسية نعرض الواجهة، بطاقات الصفحات الأربع، ونموذج مختصر، بينما الكتالوج الكامل في صفحاته المستقلة */
+      #services, #products, #about, #custom-sections { display: none !important; }
+    
+    .nav a[data-mp="home"] {
+      background: #1f4f3b !important;
+      color: #ffffff !important;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+    }
+    .mp-header-strip {
+      max-width: 1120px;
+      margin: 1.2rem auto 0;
+      padding: 0.85rem 1.2rem;
+      background: #f2f8f4;
+      border: 1px solid #cfe0d5;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+  </style>
+  
 </head>
 <body>
   <header>

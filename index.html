@@ -172,6 +172,107 @@
   }
 </style>
 
+
+<style id="instant-booking-modal-css">
+  .quick-modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(16, 36, 27, 0.65);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 9999;
+  }
+  .quick-modal-bg.open {
+    display: flex;
+  }
+  .quick-modal {
+    width: 100%;
+    max-width: 520px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid #cfe0d5;
+    border-radius: 20px;
+    padding: 1.4rem;
+    box-shadow: 0 20px 50px rgba(15, 39, 28, 0.25);
+    display: grid;
+    gap: 1rem;
+    color: #13221b;
+  }
+  .quick-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border-bottom: 1px solid #e1ece5;
+    padding-bottom: 0.75rem;
+  }
+  .quick-modal-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1f4f3b;
+    margin: 0;
+  }
+  .quick-close-btn {
+    background: #eef5f0;
+    color: #1f4f3b;
+    border: 1px solid #c6dacd;
+    border-radius: 10px;
+    padding: 0.35rem 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .quick-summary-box {
+    background: #f2f8f4;
+    border: 1px solid #cde0d4;
+    border-radius: 14px;
+    padding: 0.9rem 1rem;
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.92rem;
+  }
+  .quick-bank-box {
+    background: #e9f4ed;
+    border: 1px solid #8cb99d;
+    border-radius: 14px;
+    padding: 0.9rem 1rem;
+    display: none;
+    gap: 0.5rem;
+  }
+  .quick-bank-box.active {
+    display: grid;
+  }
+  .quick-bank-title {
+    font-weight: 700;
+    color: #194734;
+    font-size: 0.95rem;
+  }
+  .quick-bank-url {
+    font-size: 0.85rem;
+    color: #1f4f3b;
+    word-break: break-all;
+    background: #ffffff;
+    padding: 0.5rem 0.65rem;
+    border-radius: 8px;
+    border: 1px solid #cfe0d5;
+  }
+  .quick-form {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .quick-status-msg {
+    font-size: 0.88rem;
+    color: #1f543e;
+    background: #e8f3ec;
+    padding: 0.6rem 0.8rem;
+    border-radius: 10px;
+    display: none;
+  }
+</style>
+
 </head>
 <body>
   <header>
@@ -259,12 +360,7 @@
           <div><strong>Adresse:</strong> <span id="inf-addr"></span></div>
           <div><strong>Horaires:</strong> <span id="inf-hrs"></span></div>
           <div><strong>Téléphone:</strong> <span id="inf-ph"></span></div>
-          <div class="bank-pay-box" id="bank-pay-box" style="display:none;">
-            <div class="bank-pay-title" id="bank-pay-title">Paiement par virement / lien bancaire — الدفع عبر الحساب البنكي</div>
-            <div class="bank-pay-note" id="bank-pay-desc">إتمام الدفع عبر الرابط البنكي المباشر لتأكيد الحجز أو الطلب.</div>
-            <a id="bank-pay-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="display:none; justify-self:start;">Procéder au paiement bancaire / الدفع البنكي</a>
-          </div>
-        </div>
+          
         <form class="b-form" id="b-form">
           <div><label data-i18n="lName">Nom</label><input type="text" id="b-name" required /></div>
           <div><label data-i18n="lPhone">Téléphone</label><input type="tel" id="b-phone" required /></div>
@@ -700,5 +796,213 @@
     render();
     pullStateFromCloud();
   </script>
+
+<div class="quick-modal-bg" id="quick-modal-bg" aria-hidden="true">
+  <div class="quick-modal" role="dialog" aria-modal="true" aria-labelledby="qm-title">
+    <div class="quick-modal-head">
+      <h3 class="quick-modal-title" id="qm-title">إتمام الحجز أو الطلب</h3>
+      <button type="button" class="quick-close-btn" id="qm-close">✕</button>
+    </div>
+
+    <div class="quick-summary-box" id="qm-summary">
+      <div><strong>العنصر المختار:</strong> <span id="qm-item-label">—</span></div>
+      <div><strong>معلومات التواصل:</strong> <span id="qm-contact-label"></span></div>
+    </div>
+
+    <div class="quick-bank-box" id="qm-bank-box">
+      <div class="quick-bank-title" id="qm-bank-title">حساب / رابط التحويل البنكي</div>
+      <div class="quick-bank-url" id="qm-bank-url"></div>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <a id="qm-bank-open" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm">فتح رابط التحويل البنكي</a>
+        <button type="button" id="qm-bank-copy" class="btn btn-outline btn-sm">نسخ الرابط</button>
+      </div>
+    </div>
+
+    <form class="quick-form" id="qm-form">
+      <div>
+        <label for="qm-name">الاسم الكامل / Nom complet *</label>
+        <input type="text" id="qm-name" required placeholder="أدخل الاسم" />
+      </div>
+      <div>
+        <label for="qm-phone">رقم الهاتف أو واتساب / Téléphone *</label>
+        <input type="tel" id="qm-phone" required placeholder="+33..." />
+      </div>
+      <div>
+        <label for="qm-date">التاريخ المفضل / Date souhaitée</label>
+        <input type="date" id="qm-date" />
+      </div>
+      <div>
+        <label for="qm-notes">ملاحظات إضافية / Notes</label>
+        <textarea id="qm-notes" rows="2" placeholder="أي ملاحظات للحجز أو الطلب أو التحويل البنكي"></textarea>
+      </div>
+      <div class="quick-status-msg" id="qm-status"></div>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:0.2rem;">
+        <button type="submit" class="btn" id="qm-submit" style="flex:1;">تأكيد وإرسال عبر واتساب</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+<script id="instant-booking-modal-js">
+(function() {
+  const bg = document.getElementById("quick-modal-bg");
+  const closeBtn = document.getElementById("qm-close");
+  const form = document.getElementById("qm-form");
+  const statusEl = document.getElementById("qm-status");
+  if (!bg || !closeBtn || !form) return;
+
+  function openQuickModal(itemVal) {
+    const isAr = (typeof st !== "undefined" && st && st.lang === "ar");
+    const titleEl = document.getElementById("qm-title");
+    const itemLabelEl = document.getElementById("qm-item-label");
+    const contactLabelEl = document.getElementById("qm-contact-label");
+    const bankBox = document.getElementById("qm-bank-box");
+    const bankTitle = document.getElementById("qm-bank-title");
+    const bankUrlEl = document.getElementById("qm-bank-url");
+    const bankOpen = document.getElementById("qm-bank-open");
+    const bankCopy = document.getElementById("qm-bank-copy");
+    const submitBtn = document.getElementById("qm-submit");
+
+    if (titleEl) {
+      titleEl.textContent = isAr ? "إتمام الحجز أو الطلب ومعلومات التحويل" : "Réservation / Commande & Paiement Bancaire";
+    }
+    if (itemLabelEl) {
+      itemLabelEl.textContent = itemVal || "";
+    }
+    if (contactLabelEl && typeof st !== "undefined" && st) {
+      const parts = [st.address, st.hours, st.phone].filter(Boolean);
+      contactLabelEl.textContent = parts.join(" • ");
+    }
+
+    // قراءة رابط الدفع البنكي من st مباشرة أو من حقل الأدمن #a-bank
+    const adminBankVal = (document.getElementById("a-bank")?.value || "").trim();
+    const stateBankVal = (typeof st !== "undefined" && st && st.bankPaymentUrl ? st.bankPaymentUrl : "").trim();
+    const bUrl = stateBankVal || adminBankVal;
+
+    if (bankBox && bankUrlEl && bankOpen) {
+      if (bUrl) {
+        bankBox.classList.add("active");
+        if (bankTitle) bankTitle.textContent = isAr ? "حساب / رابط التحويل البنكي" : "Compte / Lien de Virement Bancaire";
+        bankUrlEl.textContent = bUrl;
+        bankOpen.href = bUrl;
+        bankOpen.textContent = isAr ? "فتح رابط التحويل البنكي" : "Ouvrir le lien bancaire";
+        if (bankCopy) {
+          bankCopy.textContent = isAr ? "نسخ الرابط" : "Copier le lien";
+          bankCopy.onclick = () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(bUrl).catch(() => {});
+            }
+            bankCopy.textContent = isAr ? "تم النسخ ✓" : "Copié ✓";
+            setTimeout(() => {
+              bankCopy.textContent = isAr ? "نسخ الرابط" : "Copier le lien";
+            }, 1800);
+          };
+        }
+      } else {
+        bankBox.classList.remove("active");
+        bankOpen.href = "#";
+      }
+    }
+
+    if (submitBtn) {
+      submitBtn.textContent = isAr ? "تأكيد وإرسال عبر واتساب" : "Confirmer & Envoyer sur WhatsApp";
+    }
+    if (statusEl) {
+      statusEl.style.display = "none";
+      statusEl.textContent = "";
+    }
+
+    bg.classList.add("open");
+    bg.setAttribute("aria-hidden", "false");
+    setTimeout(() => {
+      const n = document.getElementById("qm-name");
+      if (n) n.focus();
+    }, 120);
+  }
+
+  function closeQuickModal() {
+    bg.classList.remove("open");
+    bg.setAttribute("aria-hidden", "true");
+  }
+
+  closeBtn.onclick = closeQuickModal;
+  bg.addEventListener("click", e => {
+    if (e.target === bg) closeQuickModal();
+  });
+
+  function installModalPickItem() {
+    window.pickItem = function(v) {
+      const sel = document.getElementById("b-item");
+      if (sel) {
+        const exists = Array.from(sel.options).some(o => o.value === v);
+        if (!exists && v) {
+          const opt = document.createElement("option");
+          opt.value = v;
+          opt.textContent = v;
+          sel.appendChild(opt);
+        }
+        sel.value = v;
+      }
+      openQuickModal(v);
+    };
+  }
+
+  installModalPickItem();
+  window.addEventListener("DOMContentLoaded", installModalPickItem);
+  setTimeout(installModalPickItem, 0);
+
+  form.onsubmit = async function(e) {
+    e.preventDefault();
+    const name = (document.getElementById("qm-name")?.value || "").trim();
+    const phone = (document.getElementById("qm-phone")?.value || "").trim();
+    const item = (document.getElementById("qm-item-label")?.textContent || document.getElementById("b-item")?.value || "").trim();
+    const date = (document.getElementById("qm-date")?.value || "").trim();
+    const notes = (document.getElementById("qm-notes")?.value || "").trim();
+    if (!name || !phone) return;
+
+    try {
+      if (typeof SB_URL !== "undefined" && typeof SB_HEADERS !== "undefined") {
+        await fetch(SB_URL + "/rest/v1/nadia_bookings", {
+          method: "POST",
+          headers: { ...SB_HEADERS, "Prefer": "return=minimal" },
+          body: JSON.stringify({
+            client_name: name,
+            client_contact: phone,
+            service_name: item,
+            booking_date: date,
+            notes: notes,
+            status: "pending"
+          })
+        });
+      }
+    } catch (err) {
+      console.warn("تعذر حفظ الطلب في قاعدة البيانات:", err);
+    }
+
+    if (statusEl) {
+      statusEl.style.display = "block";
+      statusEl.textContent = "تم تسجيل طلبك بنجاح، وسيتم فتح واتساب لإتمام التأكيد.";
+    }
+
+    const waNum = (typeof st !== "undefined" && st && st.whatsapp ? st.whatsapp : "33655565852").replace(/[^0-9]/g, "");
+    const bUrl = ((typeof st !== "undefined" && st && st.bankPaymentUrl ? st.bankPaymentUrl : "") || (document.getElementById("a-bank")?.value || "")).trim();
+    const lines = [
+      "Bonjour Nadia Ammari (Nays Massage)",
+      "Nom: " + name,
+      "Téléphone: " + phone,
+      "Choix: " + item,
+      date ? "Date: " + date : "",
+      notes ? "Notes: " + notes : "",
+      bUrl ? "Lien bancaire: " + bUrl : ""
+    ].filter(Boolean);
+
+    const waUrl = "https://wa.me/" + waNum + "?text=" + encodeURIComponent(lines.join("
+"));
+    window.open(waUrl, "_blank", "noopener,noreferrer");
+  };
+})();
+</script>
+
 </body>
 </html>

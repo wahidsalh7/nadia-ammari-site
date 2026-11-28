@@ -532,8 +532,45 @@
   }
 </style>
 
+
+<style id="exact-ux-fix-css">
+  #about .pillars,
+  #about .about-cards,
+  #about .grid-3,
+  #about .cards-grid {
+    display: none !important;
+  }
+
+  body[data-page="contact"] #fr-cert-section {
+    display: none !important;
+  }
+
+  .clean-contact-box {
+    background: #ffffff;
+    border: 1px solid #cfe0d5;
+    border-radius: 18px;
+    padding: 1.5rem;
+    max-width: 680px;
+    margin: 1rem auto 0;
+    display: grid;
+    gap: 1rem;
+    box-shadow: 0 8px 24px rgba(24, 58, 43, 0.05);
+  }
+  .clean-contact-phone {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1f4f3b;
+    background: #f2f8f4;
+    border: 1px solid #cfe0d5;
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    direction: ltr;
+    text-align: left;
+  }
+</style>
+
 </head>
-<body>
+<body data-page="home">
   <header>
     <div class="container nav-bar">
       <a href="#" class="brand" style="text-decoration:none;color:var(--ink);">
@@ -1902,6 +1939,81 @@
     syncFrAdminFields();
     renderFrSections();
   }, 220);
+})();
+</script>
+
+
+<script id="exact-ux-fix-js">
+(function() {
+  const WORKING_CERT_IMG = "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80";
+
+  function cleanAboutCardsDirectly() {
+    const aboutSec = document.getElementById("about");
+    if (!aboutSec || typeof st === "undefined" || !st) return;
+
+    aboutSec.querySelectorAll("div").forEach(el => {
+      if (el.id === "fr-pillars-grid" || el.id === "nadia-social-bar" || el.id === "fr-open-booking-bar") return;
+      const txt = (el.textContent || "").trim();
+      if (
+        (txt.includes("Soin Énergétique") && txt.includes("Techniques Fusionnées")) ||
+        (txt.includes("100% Naturel & Marocain") && el.children.length <= 4)
+      ) {
+        el.remove();
+      }
+    });
+  }
+
+  function renderCleanContactSection() {
+    const bookingSec = document.getElementById("booking");
+    if (!bookingSec || typeof st === "undefined" || !st) return;
+
+    bookingSec.classList.remove("inline-booking-hidden");
+    bookingSec.style.display = "block";
+
+    const phoneVal = (st.phone || "+33 6 55 56 58 52").trim();
+    bookingSec.innerHTML = `
+      <div class="clean-contact-box">
+        <h2 style="margin:0; color:#1f4f3b;">Contact & Réservation</h2>
+        <div class="clean-contact-phone">Téléphone : ${phoneVal}</div>
+        <div>
+          <button type="button" class="btn" onclick="window.openBookingModal('Réservation / Contact Dr. Nadia Ammari')">
+            Réserver / الحجز (Fenêtre)
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function fixCertificateImage() {
+    if (typeof st === "undefined" || !st) return;
+    if (!st.certImg || st.certImg.includes("photo-1589330694653-ded6ba6915c3")) {
+      st.certImg = WORKING_CERT_IMG;
+    }
+    const imgEl = document.querySelector("#fr-cert-section img");
+    if (imgEl) {
+      imgEl.src = st.certImg;
+      imgEl.onerror = function() {
+        this.onerror = null;
+        this.src = WORKING_CERT_IMG;
+      };
+    }
+  }
+
+  const prevR = window.render;
+  if (typeof prevR === "function") {
+    window.render = function() {
+      prevR.apply(this, arguments);
+      cleanAboutCardsDirectly();
+      renderCleanContactSection();
+      fixCertificateImage();
+    };
+  }
+
+  setTimeout(() => {
+    cleanAboutCardsDirectly();
+    renderCleanContactSection();
+    fixCertificateImage();
+  }, 260);
 })();
 </script>
 

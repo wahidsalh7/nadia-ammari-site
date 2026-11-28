@@ -569,6 +569,33 @@
   }
 </style>
 
+
+<style id="restore-nadia-bio-css">
+  #about,
+  #about * {
+    visibility: visible !important;
+  }
+  #about {
+    display: block !important;
+    opacity: 1 !important;
+  }
+  #about .about-grid,
+  #about .bio-grid,
+  #about .about-wrap {
+    display: grid !important;
+    opacity: 1 !important;
+  }
+  #about img {
+    display: block !important;
+    opacity: 1 !important;
+    max-width: 100% !important;
+  }
+  /* إخفاء البطاقات القديمة الثلاث فقط إن وُجدت */
+  .legacy-bio-card {
+    display: none !important;
+  }
+</style>
+
 </head>
 <body data-page="soins">
   <header>
@@ -2014,6 +2041,91 @@
     renderCleanContactSection();
     fixCertificateImage();
   }, 260);
+})();
+</script>
+
+
+<script id="restore-nadia-bio-js">
+(function() {
+  const NADIA_PORTRAIT_FALLBACK = "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80";
+
+  function ensureNadiaBioAndPhoto() {
+    const aboutSec = document.getElementById("about");
+    if (!aboutSec) return;
+
+    aboutSec.style.display = "block";
+    aboutSec.style.visibility = "visible";
+    aboutSec.style.opacity = "1";
+
+    // تعليم البطاقات القديمة الثلاث فقط دون لمس السيرة الذاتية أو صورة الدكتورة
+    aboutSec.querySelectorAll("div, article").forEach(el => {
+      if (el.id === "about" || el.id === "fr-pillars-grid" || el.id === "nadia-social-bar" || el.id === "fr-open-booking-bar") return;
+      if (el.contains(document.getElementById("fr-pillars-grid"))) return;
+      const t = (el.textContent || "").trim();
+      if (
+        (t === "Soin Énergétique
+Rééquilibrage et libération profonde.") ||
+        (t === "Techniques Fusionnées
+Plusieurs soins réunis dans chaque séance.") ||
+        (t === "100% Naturel & Marocain
+Sans effets secondaires, en vente en France.") ||
+        (t.includes("Soin Énergétique") && t.includes("Techniques Fusionnées") && t.includes("100% Naturel & Marocain") && el.children.length === 3)
+      ) {
+        el.classList.add("legacy-bio-card");
+      }
+    });
+
+    // التأكد من وجود صورة الدكتورة ناديا وظهورها بوضوح
+    let img = aboutSec.querySelector("img");
+    if (!img) {
+      img = document.createElement("img");
+      img.alt = "Dr. Nadia Ammari";
+      img.style.width = "100%";
+      img.style.maxWidth = "340px";
+      img.style.borderRadius = "16px";
+      img.style.objectFit = "cover";
+      aboutSec.prepend(img);
+    }
+    const savedPhoto = (typeof st !== "undefined" && st && (st.aboutImg || st.doctorImg || st.photo)) ? (st.aboutImg || st.doctorImg || st.photo) : "";
+    if (!img.src || img.src.trim() === "") {
+      img.src = savedPhoto || NADIA_PORTRAIT_FALLBACK;
+    }
+    img.onerror = function() {
+      this.onerror = null;
+      this.src = NADIA_PORTRAIT_FALLBACK;
+    };
+
+    // التأكد من وجود نص السيرة الذاتية بالفرنسية إذا كان فارغاً
+    const hasHeading = Array.from(aboutSec.querySelectorAll("h1, h2, h3, p")).some(el =>
+      (el.textContent || "").toLowerCase().includes("nadia ammari") ||
+      (el.textContent || "").toLowerCase().includes("biographie")
+    );
+    if (!hasHeading) {
+      const bioBlock = document.createElement("div");
+      bioBlock.style.marginBottom = "1rem";
+      bioBlock.innerHTML = `
+        <div style="font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; color:#1f4f3b; font-weight:700;">BIOGRAPHIE & APPROCHE</div>
+        <h2 style="margin:0.35rem 0 0.6rem; color:#13221b;">Nadia Ammari — Énergéticienne & Praticienne Holistique</h2>
+        <p style="margin:0 0 0.6rem; color:#2f463b; line-height:1.65;">
+          Praticienne spécialisée en soins énergétiques et thérapies manuelles, Nadia Ammari propose une approche globale qui dépasse le massage traditionnel en fusionnant plusieurs techniques dans chaque séance.
+        </p>
+        <p style="margin:0; color:#2f463b; line-height:1.65;">
+          Inspirée par ses racines marocaines, elle travaille avec des produits 100% naturels sans effets secondaires qu'elle développe et propose en France.
+        </p>
+      `;
+      aboutSec.prepend(bioBlock);
+    }
+  }
+
+  const prevRenderRest = window.render;
+  if (typeof prevRenderRest === "function") {
+    window.render = function() {
+      prevRenderRest.apply(this, arguments);
+      ensureNadiaBioAndPhoto();
+    };
+  }
+
+  setTimeout(ensureNadiaBioAndPhoto, 250);
 })();
 </script>
 

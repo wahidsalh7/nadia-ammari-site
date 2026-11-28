@@ -622,7 +622,7 @@
       (catFilter === "ALL" ? st.services : st.services.filter(s => s.category === catFilter)).forEach(s => {
         const el = document.createElement("div");
         el.className = "card";
-        el.innerHTML = `${s.img ? `<img class="card-img" src="${s.img}" alt="${s.name}">` : ""}<div class="card-body"><div><div class="card-top"><h3>${s.name}</h3><span class="badge">${s.price}</span></div><div class="meta">${s.category} • ${s.duration}</div><p class="desc">${s.desc}</p></div><a href="#booking" class="btn btn-outline btn-sm" onclick="pickItem('${s.name.replace(/'/g,"\\'")} (${s.price})')">${d.ctaBook}</a></div>`;
+        el.innerHTML = `${s.img ? `<img class="card-img" src="${s.img}" alt="${s.name}">` : ""}<div class="card-body"><div><div class="card-top"><h3>${s.name}</h3><span class="badge">${s.price}</span></div><div class="meta">${s.category} • ${s.duration}</div><p class="desc">${s.desc}</p></div><button type="button" class="btn btn-outline btn-sm" onclick="window.openBookingModal('${s.name.replace(/'/g,"\\'")} (${s.price})')">${d.ctaBook}</button></div>`;
         sGrid.appendChild(el);
       });
 
@@ -631,7 +631,7 @@
       st.products.forEach(p => {
         const el = document.createElement("div");
         el.className = "card";
-        el.innerHTML = `${p.img ? `<img class="card-img" src="${p.img}" alt="${p.name}">` : ""}<div class="card-body"><div><div class="card-top"><h3>${p.name}</h3><span class="badge">${p.price}</span></div><div class="meta">100% Naturel • Maroc → France</div><p class="desc">${p.desc}</p></div><a href="#booking" class="btn btn-sm" onclick="pickItem('Produit: ${p.name.replace(/'/g,"\\'")} (${p.price})')">Commander</a></div>`;
+        el.innerHTML = `${p.img ? `<img class="card-img" src="${p.img}" alt="${p.name}">` : ""}<div class="card-body"><div><div class="card-top"><h3>${p.name}</h3><span class="badge">${p.price}</span></div><div class="meta">100% Naturel • Maroc → France</div><p class="desc">${p.desc}</p></div><button type="button" class="btn btn-sm" onclick="window.openBookingModal('Produit: ${p.name.replace(/'/g,"\\'")} (${p.price})')">Commander</button></div>`;
         pGrid.appendChild(el);
       });
 
@@ -1093,6 +1093,88 @@
     }
   }, true);
 })();
+</script>
+
+
+<script id="explicit-booking-opener-js">
+window.openBookingModal = function(itemVal) {
+  const sel = document.getElementById("b-item");
+  if (sel && itemVal) {
+    const exists = Array.from(sel.options).some(o => o.value === itemVal);
+    if (!exists) {
+      const opt = document.createElement("option");
+      opt.value = itemVal;
+      opt.textContent = itemVal;
+      sel.appendChild(opt);
+    }
+    sel.value = itemVal;
+  }
+
+  const bg = document.getElementById("quick-modal-bg");
+  const titleEl = document.getElementById("qm-title");
+  const itemLabelEl = document.getElementById("qm-item-label");
+  const contactLabelEl = document.getElementById("qm-contact-label");
+  const bankBox = document.getElementById("qm-bank-box");
+  const bankTitle = document.getElementById("qm-bank-title");
+  const bankUrlEl = document.getElementById("qm-bank-url");
+  const bankOpen = document.getElementById("qm-bank-open");
+  const bankCopy = document.getElementById("qm-bank-copy");
+  const submitBtn = document.getElementById("qm-submit");
+  const statusEl = document.getElementById("qm-status");
+
+  const isAr = (typeof st !== "undefined" && st && st.lang === "ar");
+  if (titleEl) {
+    titleEl.textContent = isAr ? "إتمام الحجز أو الطلب ومعلومات التحويل" : "Réservation / Commande & Paiement Bancaire";
+  }
+  if (itemLabelEl) {
+    itemLabelEl.textContent = itemVal || "";
+  }
+  if (contactLabelEl && typeof st !== "undefined" && st) {
+    contactLabelEl.textContent = [st.address, st.hours, st.phone].filter(Boolean).join(" • ");
+  }
+
+  const bUrl = ((typeof st !== "undefined" && st && st.bankPaymentUrl ? st.bankPaymentUrl : "") || (document.getElementById("a-bank")?.value || "")).trim();
+  if (bankBox && bankUrlEl && bankOpen) {
+    if (bUrl) {
+      bankBox.classList.add("active");
+      if (bankTitle) bankTitle.textContent = isAr ? "حساب / رابط التحويل البنكي" : "Compte / Lien de Virement Bancaire";
+      bankUrlEl.textContent = bUrl;
+      bankOpen.href = bUrl;
+      bankOpen.textContent = isAr ? "فتح رابط التحويل البنكي" : "Ouvrir le lien bancaire";
+      if (bankCopy) {
+        bankCopy.textContent = isAr ? "نسخ الرابط" : "Copier le lien";
+        bankCopy.onclick = () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(bUrl).catch(() => {});
+          }
+          bankCopy.textContent = isAr ? "تم النسخ ✓" : "Copié ✓";
+          setTimeout(() => { bankCopy.textContent = isAr ? "نسخ الرابط" : "Copier le lien"; }, 1800);
+        };
+      }
+    } else {
+      bankBox.classList.remove("active");
+      bankOpen.href = "#";
+    }
+  }
+
+  if (submitBtn) {
+    submitBtn.textContent = isAr ? "تأكيد وإرسال عبر واتساب" : "Confirmer & Envoyer sur WhatsApp";
+  }
+  if (statusEl) {
+    statusEl.style.display = "none";
+    statusEl.textContent = "";
+  }
+
+  if (bg) {
+    bg.classList.add("open");
+    bg.setAttribute("aria-hidden", "false");
+    setTimeout(() => {
+      const n = document.getElementById("qm-name");
+      if (n) n.focus();
+    }, 100);
+  }
+};
+window.pickItem = window.openBookingModal;
 </script>
 
 </body>

@@ -7,16 +7,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #fbfaf7;
+      --bg: #f6f9f6;
       --surface: #ffffff;
-      --surface-soft: #f2f6f2;
-      --ink: #1b2822;
-      --muted: #55665e;
-      --line: #dde5df;
-      --accent: #2f5d46;
-      --accent-soft: #e6efe9;
-      --warm: #9e7b56;
-      --dark: #16241d;
+      --surface-soft: #e9f2ec;
+      --ink: #13221b;
+      --muted: #42574d;
+      --line: #cfe0d5;
+      --accent: #1f4f3b;
+      --accent-2: #2f6b52;
+      --accent-soft: #dff0e5;
+      --warm: #8d6843;
+      --dark: #13241c;
       --radius: 18px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -99,6 +100,78 @@
     .bank-pay-note { font-size: 0.88rem; color: var(--muted); }
 
   </style>
+
+<style id="contrast-green-fix">
+  body {
+    background: linear-gradient(180deg, #e7f1ea 0%, #f6f9f6 280px, #ffffff 100%) !important;
+    color: var(--ink) !important;
+  }
+  header {
+    background: rgba(235, 244, 238, 0.96) !important;
+    border-bottom: 1px solid #c6dacd !important;
+  }
+  header a, .nav a, nav a {
+    color: var(--accent) !important;
+    font-weight: 600;
+  }
+  .hero {
+    background: linear-gradient(135deg, #dfeee4 0%, #f3f8f4 55%, #e8f2ec 100%) !important;
+    border-bottom: 1px solid #cfe0d5;
+  }
+  #hero-title, .hero h1, h1, h2, h3 {
+    color: #12241c !important;
+  }
+  #hero-desc, .hero p, p, .desc, .meta {
+    color: #3d5248 !important;
+  }
+  .kicker {
+    color: #1f543e !important;
+    font-weight: 700;
+  }
+  .btn {
+    background: #1f4f3b !important;
+    border-color: #1f4f3b !important;
+    color: #ffffff !important;
+  }
+  .btn-outline {
+    background: #ffffff !important;
+    color: #1f4f3b !important;
+    border-color: #2f6b52 !important;
+  }
+  .pill {
+    background: #ffffff !important;
+    color: #1f4f3b !important;
+    border-color: #c2d6c9 !important;
+  }
+  .pill.active {
+    background: #1f4f3b !important;
+    border-color: #1f4f3b !important;
+    color: #ffffff !important;
+  }
+  .badge {
+    background: #dff0e5 !important;
+    color: #184432 !important;
+    font-weight: 700;
+  }
+  .card, .box-card, form.b-form {
+    background: #ffffff !important;
+    border-color: #cfe0d5 !important;
+    box-shadow: 0 8px 24px rgba(24, 58, 43, 0.05);
+  }
+  footer {
+    background: #163326 !important;
+    color: #e9f3ec !important;
+  }
+  footer p, footer a {
+    color: #e9f3ec !important;
+  }
+  footer .btn-outline {
+    background: #234d3a !important;
+    color: #ffffff !important;
+    border-color: #558971 !important;
+  }
+</style>
+
 </head>
 <body>
   <header>

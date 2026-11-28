@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nays Massage — Nadia Ammari</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f9f6;
+      --surface: #ffffff;
+      --surface-soft: #e9f2ec;
+      --ink: #13221b;
+      --muted: #42574d;
+      --line: #cfe0d5;
+      --accent: #1f4f3b;
+      --accent-2: #2f6b52;
+      --accent-soft: #dff0e5;
+      --warm: #8d6843;
+      --dark: #13241c;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7; }
+    [dir="rtl"] body { font-family: 'Cairo', sans-serif; }
+    h1, h2, h3 { font-family: 'Cormorant Garamond', 'Cairo', serif; line-height: 1.2; }
+    [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3 { font-family: 'Cairo', sans-serif; font-weight: 700; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+    header { background: rgba(245,240,232,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 30; }
+    .nav-bar { display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 0; gap: 0.75rem; flex-wrap: wrap; }
+    .brand strong { display: block; font-size: 1.2rem; }
+    .brand span { font-size: 0.78rem; color: var(--muted); }
+    .nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.88rem; }
+    .nav-links a { text-decoration: none; color: var(--ink); font-weight: 500; }
+    .lang-group { display: flex; gap: 0.25rem; background: var(--surface-alt); padding: 0.25rem; border-radius: 999px; }
+    .lang-btn { border: none; background: transparent; padding: 0.3rem 0.65rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+    .lang-btn.active { background: var(--dark); color: #fff; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.72rem 1.4rem; border-radius: 999px; font-size: 0.86rem; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid var(--dark); background: var(--dark); color: #fff; }
+    .btn-outline { background: transparent; color: var(--ink); border-color: var(--line); }
+    .btn-sm { padding: 0.42rem 0.9rem; font-size: 0.78rem; }
+    .hero { background: var(--dark); color: #fff; padding: 4rem 0; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2rem; align-items: center; }
+    @media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } }
+    .kicker { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: #b89b7e; font-weight: 700; display: block; margin-bottom: 0.5rem; }
+    .hero h1 { font-size: clamp(2rem, 4.8vw, 3.4rem); margin-bottom: 1rem; }
+    .hero p { color: rgba(255,255,255,0.82); margin-bottom: 1.5rem; max-width: 540px; }
+    .hero-img { border-radius: 20px; overflow: hidden; aspect-ratio: 4/4.6; background: #26211d; }
+    .hero-img img, .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    section { padding: 4rem 0; border-bottom: 1px solid var(--line); }
+    .about-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 2.5rem; align-items: center; }
+    @media (max-width: 820px) { .about-grid { grid-template-columns: 1fr; } }
+    .portrait { border-radius: 20px; overflow: hidden; aspect-ratio: 4/4.6; background: var(--surface-alt); border: 1px solid var(--line); }
+    .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.9rem; margin-top: 1.5rem; }
+    .pillar { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0.9rem; }
+    .pillar strong { display: block; color: var(--accent); font-size: 0.9rem; margin-bottom: 0.25rem; }
+    .pillar span { font-size: 0.8rem; color: var(--muted); }
+    .filters { display: flex; gap: 0.45rem; flex-wrap: wrap; margin: 1.5rem 0; }
+    .pill { padding: 0.4rem 0.95rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-size: 0.82rem; }
+    .pill.active { background: var(--dark); color: #fff; border-color: var(--dark); }
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1.25rem; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+    .card-img { width: 100%; height: 180px; object-fit: cover; display: block; }
+    .card-body { padding: 1.2rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem; flex: 1; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+    .badge { background: var(--surface-alt); color: var(--accent); padding: 0.22rem 0.65rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700; white-space: nowrap; }
+    .meta { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+    .desc { font-size: 0.88rem; color: var(--muted); margin-top: 0.55rem; }
+    .booking-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 2rem; align-items: start; }
+    @media (max-width: 820px) { .booking-grid { grid-template-columns: 1fr; } }
+    .box-card, form.b-form { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; display: grid; gap: 0.9rem; }
+    label { font-size: 0.8rem; font-weight: 600; display: block; margin-bottom: 0.25rem; }
+    input, select, textarea { width: 100%; padding: 0.7rem 0.85rem; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-family: inherit; }
+    footer { padding: 2.2rem 0 3rem; text-align: center; color: var(--muted); font-size: 0.85rem; }
+    .adm-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: none; justify-content: center; align-items: center; padding: 1rem; z-index: 60; }
+    .adm-bg.open { display: flex; }
+    .adm-box { background: var(--surface); width: 100%; max-width: 860px; max-height: 90vh; border-radius: 18px; display: flex; flex-direction: column; overflow: hidden; }
+    .adm-head { background: var(--dark); color: #fff; padding: 1rem 1.25rem; display: flex; justify-content: space-between; align-items: center; }
+    .adm-tabs { display: flex; gap: 0.35rem; padding: 0.65rem 1.25rem; background: var(--surface-alt); overflow-x: auto; border-bottom: 1px solid var(--line); }
+    .t-btn { padding: 0.4rem 0.85rem; border-radius: 999px; border: none; background: transparent; cursor: pointer; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+    .t-btn.active { background: var(--dark); color: #fff; }
+    .adm-body { padding: 1.25rem; overflow-y: auto; display: grid; gap: 1rem; }
+    .pane { display: none; gap: 0.9rem; }
+    .pane.active { display: grid; }
+    .row-item { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.75rem; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    @media (max-width: 600px) { .g2 { grid-template-columns: 1fr; } }
+  
+    body { background: linear-gradient(180deg, #f5f9f6 0%, var(--bg) 220px, var(--bg) 100%); }
+    header { background: rgba(251, 250, 247, 0.92); backdrop-filter: blur(8px); }
+    .hero { background: linear-gradient(135deg, #f2f7f4 0%, #fbfaf7 58%, #f6f2ec 100%); }
+    .kicker { color: var(--accent); }
+    .btn { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .btn:hover { opacity: 0.92; }
+    .btn-outline { background: transparent; color: var(--accent); border-color: #b8cbc0; }
+    .pill.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .badge { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .bank-pay-box { margin-top: 0.5rem; padding: 1rem; border-radius: 14px; background: var(--surface-soft); border: 1px dashed #9eb8a9; display: grid; gap: 0.55rem; }
+    .bank-pay-title { font-weight: 700; color: var(--accent); font-size: 0.95rem; }
+    .bank-pay-note { font-size: 0.88rem; color: var(--muted); }
+
+  </style>
+
+<style id="contrast-green-fix">
+  body {
+    background: linear-gradient(180deg, #e7f1ea 0%, #f6f9f6 280px, #ffffff 100%) !important;
+    color: var(--ink) !important;
+  }
+  header {
+    background: rgba(235, 244, 238, 0.96) !important;
+    border-bottom: 1px solid #c6dacd !important;
+  }
+  header a, .nav a, nav a {
+    color: var(--accent) !important;
+    font-weight: 600;
+  }
+  .hero {
+    background: linear-gradient(135deg, #dfeee4 0%, #f3f8f4 55%, #e8f2ec 100%) !important;
+    border-bottom: 1px solid #cfe0d5;
+  }
+  #hero-title, .hero h1, h1, h2, h3 {
+    color: #12241c !important;
+  }
+  #hero-desc, .hero p, p, .desc, .meta {
+    color: #3d5248 !important;
+  }
+  .kicker {
+    color: #1f543e !important;
+    font-weight: 700;
+  }
+  .btn {
+    background: #1f4f3b !important;
+    border-color: #1f4f3b !important;
+    color: #ffffff !important;
+  }
+  .btn-outline {
+    background: #ffffff !important;
+    color: #1f4f3b !important;
+    border-color: #2f6b52 !important;
+  }
+  .pill {
+    background: #ffffff !important;
+    color: #1f4f3b !important;
+    border-color: #c2d6c9 !important;
+  }
+  .pill.active {
+    background: #1f4f3b !important;
+    border-color: #1f4f3b !important;
+    color: #ffffff !important;
+  }
+  .badge {
+    background: #dff0e5 !important;
+    color: #184432 !important;
+    font-weight: 700;
+  }
+  .card, .box-card, form.b-form {
+    background: #ffffff !important;
+    border-color: #cfe0d5 !important;
+    box-shadow: 0 8px 24px rgba(24, 58, 43, 0.05);
+  }
+  footer {
+    background: #163326 !important;
+    color: #e9f3ec !important;
+  }
+  footer p, footer a {
+    color: #e9f3ec !important;
+  }
+  footer .btn-outline {
+    background: #234d3a !important;
+    color: #ffffff !important;
+    border-color: #558971 !important;
+  }
+</style>
+
+
+<style id="instant-booking-modal-css">
+  .quick-modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(16, 36, 27, 0.65);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 99999;
+  }
+  .quick-modal-bg.open {
+    display: flex !important;
+  }
+  .quick-modal {
+    width: 100%;
+    max-width: 520px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid #cfe0d5;
+    border-radius: 20px;
+    padding: 1.4rem;
+    box-shadow: 0 20px 50px rgba(15, 39, 28, 0.25);
+    display: grid;
+    gap: 1rem;
+    color: #13221b;
+    position: relative;
+    z-index: 100000;
+  }
+  .quick-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border-bottom: 1px solid #e1ece5;
+    padding-bottom: 0.75rem;
+  }
+  .quick-modal-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1f4f3b;
+    margin: 0;
+  }
+  .quick-close-btn {
+    background: #eef5f0;
+    color: #1f4f3b;
+    border: 1px solid #c6dacd;
+    border-radius: 10px;
+    padding: 0.4rem 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  .quick-close-btn:hover {
+    background: #dcebe1;
+  }
+  .quick-summary-box {
+    background: #f2f8f4;
+    border: 1px solid #cde0d4;
+    border-radius: 14px;
+    padding: 0.9rem 1rem;
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.92rem;
+  }
+  .quick-bank-box {
+    background: #e9f4ed;
+    border: 1px solid #8cb99d;
+    border-radius: 14px;
+    padding: 0.9rem 1rem;
+    display: none;
+    gap: 0.5rem;
+  }
+  .quick-bank-box.active {
+    display: grid !important;
+  }
+  .quick-bank-title {
+    font-weight: 700;
+    color: #194734;
+    font-size: 0.95rem;
+  }
+  .quick-bank-url {
+    font-size: 0.85rem;
+    color: #1f4f3b;
+    word-break: break-all;
+    background: #ffffff;
+    padding: 0.55rem 0.7rem;
+    border-radius: 8px;
+    border: 1px solid #cfe0d5;
+  }
+  .quick-bank-fr-note {
+    font-size: 0.84rem;
+    color: #264d3b;
+    font-style: italic;
+    line-height: 1.45;
+  }
+  .quick-form {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .quick-status-msg {
+    font-size: 0.88rem;
+    color: #1f543e;
+    background: #e8f3ec;
+    padding: 0.6rem 0.8rem;
+    border-radius: 10px;
+    display: none;
+  }
+</style>
+
+
+<style id="cards-media-admin-css">
+  .card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card-img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 0.75rem;
+    background: #e9f2ec;
+    display: block;
+  }
+  .adm-item-box {
+    background: #f5f9f6;
+    border: 1px solid #cfe0d5;
+    border-radius: 14px;
+    padding: 0.85rem;
+    display: grid;
+    gap: 0.55rem;
+    margin-bottom: 0.75rem;
+  }
+  .adm-item-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.5rem;
+  }
+  .adm-img-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .adm-thumb {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #c6dacd;
+    background: #fff;
+  }
+</style>
+
+
+  <style id="multipage-view-css">
+    
+      .hero, #about, #services, #products, #custom-sections { display: none !important; }
+      #booking { padding-top: 2rem !important; }
+    
+    .mp-quick-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.9rem;
+      margin: 1.5rem auto 0;
+      max-width: 1120px;
+      padding: 0 1.2rem;
+    }
+    .mp-link-card {
+      background: #ffffff;
+      border: 1px solid #cfe0d5;
+      border-radius: 16px;
+      padding: 1rem 1.1rem;
+      text-decoration: none;
+      color: #13221b;
+      display: grid;
+      gap: 0.3rem;
+      box-shadow: 0 6px 18px rgba(24, 58, 43, 0.04);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .mp-link-card:hover {
+      transform: translateY(-2px);
+      border-color: #1f4f3b;
+    }
+    .mp-link-card strong {
+      color: #1f4f3b;
+      font-size: 1rem;
+    }
+    .mp-link-card span {
+      color: #42574d;
+      font-size: 0.85rem;
+    }
+  </style>
+  
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a href="#" class="brand" style="text-decoration:none;color:var(--ink);">
+        <strong id="nav-brand">Nays Massage</strong>
+        <span id="nav-sub">Dr. Nadia Ammari • Toulouse</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#about" data-i18n="navAbout">À propos</a>
+        <a href="#services" data-i18n="navServices">Soins & Tarifs</a>
+        <a href="#products" data-i18n="navProducts">Produits Naturels</a>
+        <a href="#booking" data-i18n="navBooking">Rendez-vous</a>
+      </nav>
+      <div class="lang-group">
+        <button class="lang-btn active" data-lang="fr">FR</button>
+        <button class="lang-btn" data-lang="ar">AR</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="border-bottom:none;">
+      <div class="container hero-grid">
+        <div>
+          <span class="kicker" data-i18n="heroKicker">SOINS ÉNERGÉTIQUES & PRODUITS NATURELS</span>
+          <h1 id="hero-title">L'harmonie du corps, de l'énergie et de la nature.</h1>
+          <p id="hero-desc"></p>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+            <a href="#booking" class="btn" style="background:#f5f0e8;color:var(--dark);border-color:#f5f0e8;" data-i18n="ctaBook">Réserver</a>
+            <a href="#services" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.3);" data-i18n="ctaExplore">Découvrir</a>
+          </div>
+        </div>
+        <div class="hero-img">
+          <img id="hero-img" src="assets/nadia.jpg" alt="Nadia Ammari" onerror="this.src='https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80'" />
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="portrait">
+          <img id="nadia-img" src="assets/nadia.jpg" alt="Nadia Ammari" onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80'" />
+        </div>
+        <div>
+          <span class="kicker" data-i18n="aboutKicker">BIOGRAPHIE & APPROCHE</span>
+          <h2 id="about-title" style="font-size:clamp(1.8rem,3.5vw,2.5rem);margin-bottom:0.8rem;"></h2>
+          <p id="about-bio" style="color:var(--muted);margin-bottom:0.8rem;"></p>
+          <p id="about-heritage" style="color:var(--muted);"></p>
+          <div class="pillars">
+            <div class="pillar"><strong data-i18n="p1t"></strong><span data-i18n="p1d"></span></div>
+            <div class="pillar"><strong data-i18n="p2t"></strong><span data-i18n="p2d"></span></div>
+            <div class="pillar"><strong data-i18n="p3t"></strong><span data-i18n="p3d"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <span class="kicker" data-i18n="srvK">PRESTATIONS</span>
+        <h2 data-i18n="srvT" style="font-size:2.2rem;"></h2>
+        <div class="filters" id="srv-filters"></div>
+        <div class="grid-cards" id="srv-grid"></div>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="container">
+        <span class="kicker" data-i18n="prdK">NATURE DU MAROC</span>
+        <h2 data-i18n="prdT" style="font-size:2.2rem;margin-bottom:0.4rem;"></h2>
+        <p id="prd-sub" style="color:var(--muted);margin-bottom:1.5rem;max-width:640px;"></p>
+        <div class="grid-cards" id="prd-grid"></div>
+      </div>
+    </section>
+
+    <div id="custom-sections"></div>
+
+    <section id="booking" style="border-bottom:none;">
+      <div class="container booking-grid">
+        <div class="box-card">
+          <span class="kicker" data-i18n="bkK">CONTACT & RDV</span>
+          <h2 data-i18n="bkT" style="font-size:2rem;"></h2>
+          <div><strong>Adresse:</strong> <span id="inf-addr"></span></div>
+          <div><strong>Horaires:</strong> <span id="inf-hrs"></span></div>
+          <div><strong>Téléphone:</strong> <span id="inf-ph"></span></div>
+          
+        <form class="b-form" id="b-form">
+          <div><label data-i18n="lName">Nom</label><input type="text" id="b-name" required /></div>
+          <div><label data-i18n="lPhone">Téléphone</label><input type="tel" id="b-phone" required /></div>
+          <div><label data-i18n="lItem">Soin / Produit</label><select id="b-item"></select></div>
+          <div><label data-i18n="lDate">Date</label><input type="date" id="b-date" /></div>
+          <div><label data-i18n="lNotes">Notes</label><textarea id="b-notes" rows="2"></textarea></div>
+          <button type="submit" class="btn" data-i18n="lSend">Envoyer sur WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p id="ft-txt">© 2026 Nays Massage — Nadia Ammari</p>
+      <div style="margin-top:0.8rem;"><button class="btn btn-outline btn-sm" id="open-adm">Panneau Admin / لوحة التحكم</button></div>
+    </div>
+  </footer>
+
+  <div class="adm-bg" id="adm-bg">
+    <div class="adm-box">
+      <div class="adm-head">
+        <strong>لوحة التحكم — Nadia Ammari</strong>
+        <button class="btn btn-sm" style="background:#332c26;border-color:#555;" id="close-adm">إغلاق ✕</button>
+      </div>
+      <div class="adm-tabs">
+        <button class="t-btn active" data-p="p-gen">العام والسيرة والصور</button>
+        <button class="t-btn" data-p="p-srv">الخدمات</button>
+        <button class="t-btn" data-p="p-prd">المنتجات</button>
+        <button class="t-btn" data-p="p-sec">أقسام جديدة</button>
+        <button class="t-btn" data-p="p-bak">نسخ احتياطي</button>
+      </div>
+      <div class="adm-body">
+        <div class="pane active" id="p-gen">
+          <div class="g2">
+            <div><label>الاسم</label><input id="a-brand" /></div>
+            <div><label>العنوان الفرعي</label><input id="a-sub" /></div>
+          </div>
+          <div><label>العنوان الرئيسي</label><input id="a-htitle" /></div>
+          <div><label>الوصف الرئيسي</label><textarea id="a-hdesc" rows="2"></textarea></div>
+          <div class="g2">
+            <div><label>صورة الواجهة</label><input id="a-himg" /><input type="file" accept="image/*" id="u-himg" style="margin-top:0.3rem;" /></div>
+            <div><label>صورة ناديا</label><input id="a-nimg" /><input type="file" accept="image/*" id="u-nimg" style="margin-top:0.3rem;" /></div>
+          </div>
+          <div><label>عنوان السيرة</label><input id="a-atitle" /></div>
+          <div><label>السيرة (معالجة بالطاقة ودمج العلاجات)</label><textarea id="a-abio" rows="3"></textarea></div>
+          <div><label>المنتجات الطبيعية المغربية</label><textarea id="a-aher" rows="2"></textarea></div>
+          <div class="g2">
+            <div><label>واتساب (دولي بدون +)</label><input id="a-wa" /></div>
+            <div><label>رابط الدفع البنكي (Bank Payment Link)</label><input id="a-bank" type="url" placeholder="https://..." /></div>
+            <div><label>الهاتف</label><input id="a-ph" /></div>
+          </div>
+          <div class="g2">
+            <div><label>العنوان</label><input id="a-addr" /></div>
+            <div><label>المواعيد</label><input id="a-hrs" /></div>
+          </div>
+          <button class="btn" id="save-gen">حفظ التعديلات</button>
+        </div>
+
+        <div class="pane" id="p-srv">
+          <div class="box-card">
+            <strong>إضافة خدمة</strong>
+            <div class="g2"><input id="s-name" placeholder="اسم الخدمة" /><input id="s-cat" placeholder="التصنيف" /></div>
+            <div class="g2"><input id="s-dur" placeholder="المدة" /><input id="s-price" placeholder="السعر" /></div>
+            <input id="s-desc" placeholder="الوصف" />
+            <div><label>صورة الخدمة</label><input id="s-img" /><input type="file" accept="image/*" id="u-simg" style="margin-top:0.3rem;" /></div>
+            <button class="btn" id="add-srv">+ إضافة</button>
+          </div>
+          <div id="a-srv-list" style="display:grid;gap:0.5rem;"></div>
+        </div>
+
+        <div class="pane" id="p-prd">
+          <div class="box-card">
+            <strong>إضافة منتج طبيعي</strong>
+            <div class="g2"><input id="p-name" placeholder="اسم المنتج" /><input id="p-price" placeholder="السعر" /></div>
+            <input id="p-desc" placeholder="الوصف" />
+            <div><label>صورة المنتج</label><input id="p-img" /><input type="file" accept="image/*" id="u-pimg" style="margin-top:0.3rem;" /></div>
+            <button class="btn" id="add-prd">+ إضافة</button>
+          </div>
+          <div id="a-prd-list" style="display:grid;gap:0.5rem;"></div>
+        </div>
+
+        <div class="pane" id="p-sec">
+          <div class="box-card">
+            <strong>إضافة قسم مخصص</strong>
+            <input id="c-k" placeholder="عنوان صغير" />
+            <input id="c-t" placeholder="عنوان القسم" />
+            <textarea id="c-b" rows="3" placeholder="النص"></textarea>
+            <div><label>صورة القسم</label><input id="c-i" /><input type="file" accept="image/*" id="u-cimg" style="margin-top:0.3rem;" /></div>
+            <button class="btn" id="add-sec">+ إضافة قسم</button>
+          </div>
+          <div id="a-sec-list" style="display:grid;gap:0.5rem;"></div>
+        </div>
+
+        <div class="pane" id="p-bak">
+          <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+            <button class="btn" id="exp-json">تصدير JSON</button>
+            <label class="btn btn-outline" style="margin:0;">استيراد JSON <input type="file" accept=".json" id="imp-json" hidden /></label>
+            <button class="btn btn-outline" id="rst-json" style="color:#a12626;">استعادة الافتراضي</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    const KEY = "nadia_ammari_france_v3";
+    const T = {
+      fr: {
+        navAbout:"À propos", navServices:"Soins & Tarifs", navProducts:"Produits Naturels", navBooking:"Rendez-vous",
+        heroKicker:"SOINS ÉNERGÉTIQUES & PRODUITS NATURELS", ctaBook:"Réserver", ctaExplore:"Découvrir",
+        aboutKicker:"BIOGRAPHIE & APPROCHE",
+        p1t:"Soin Énergétique", p1d:"Rééquilibrage et libération profonde.",
+        p2t:"Techniques Fusionnées", p2d:"Plusieurs soins réunis dans chaque séance.",
+        p3t:"100% Naturel & Marocain", p3d:"Sans effets secondaires, en vente en France.",
+        srvK:"PRESTATIONS", srvT:"Séances & Tarifs", prdK:"NATURE DU MAROC", prdT:"Nos Produits Naturels en France",
+        prdSub:"Des créations 100% naturelles inspirées du Maroc, sans produits chimiques ni effets secondaires.",
+        bkK:"CONTACT & RDV", bkT:"Réserver votre séance",
+        lName:"Nom", lPhone:"Téléphone", lItem:"Soin / Produit", lDate:"Date", lNotes:"Notes", lSend:"Envoyer sur WhatsApp",
+        all:"Tous"
+      },
+      ar: {
+        navAbout:"من هي ناديا", navServices:"الجلسات والأسعار", navProducts:"المنتجات الطبيعية", navBooking:"احجز موعدك",
+        heroKicker:"علاج بالطاقة ومنتجات طبيعية", ctaBook:"احجز الآن", ctaExplore:"اكتشف الخدمات",
+        aboutKicker:"السيرة والنهج العلاجي",
+        p1t:"معالجة بالطاقة", p1d:"ليست مساجاً عادياً؛ توازن وعلاج طاقي.",
+        p2t:"دمج العلاجات", p2d:"دمج عدة تقنيات علاجية في الجلسة الواحدة.",
+        p3t:"طبيعي 100% من المغرب", p3d:"منتجات طبيعية بلا آثار جانبية في فرنسا.",
+        srvK:"قائمة العلاجات", srvT:"الجلسات والأسعار", prdK:"خيرات الطبيعة المغربية", prdT:"منتجاتنا الطبيعية في فرنسا",
+        prdSub:"منتجات طبيعية أعدتها وطورتها ناديا من الطبيعة المغربية وتبيعها في فرنسا بدون أي آثار جانبية.",
+        bkK:"الحجز والطلبات", bkT:"احجز موعدك أو اطلب منتجك",
+        lName:"الاسم الكامل", lPhone:"الهاتف", lItem:"الجلسة أو المنتج", lDate:"التاريخ", lNotes:"ملاحظات", lSend:"إرسال عبر واتساب",
+        all:"الكل"
+      },
+      en: {
+        navAbout:"About Nadia", navServices:"Treatments", navProducts:"Natural Products", navBooking:"Book Now",
+        heroKicker:"ENERGY HEALING & NATURAL PRODUCTS", ctaBook:"Book Now", ctaExplore:"Explore",
+        aboutKicker:"BIOGRAPHY & APPROACH",
+        p1t:"Energy Healing", p1d:"Beyond standard massage; energetic balance.",
+        p2t:"Fused Therapies", p2d:"Multiple modalities combined in each session.",
+        p3t:"100% Natural Moroccan", p3d:"Zero side effects, available in France.",
+        srvK:"TREATMENTS", srvT:"Sessions & Pricing", prdK:"MOROCCAN NATURE", prdT:"Natural Products in France",
+        prdSub:"Natural Moroccan formulations crafted without chemicals or side effects and sold in France.",
+        bkK:"CONTACT & BOOKING", bkT:"Book Your Session",
+        lName:"Full Name", lPhone:"Phone", lItem:"Service / Product", lDate:"Date", lNotes:"Notes", lSend:"Send via WhatsApp",
+        all:"All"
+      }
+    };
+
+    const SB_URL = "https://nwbzfpcdheqjuubpndep.supabase.co";
+    const SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im53YnpmcGNkaGVxanV1YnBuZGVwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUyMzU2MjUsImV4cCI6MjExMDgxMTYyNX0.mRfcmXBhDgWfDVQjOQgnx77mcdGNZHv5pX_znZlo5iY";
+    const SB_HEADERS = {
+      "apikey": SB_ANON,
+      "Authorization": "Bearer " + SB_ANON,
+      "Content-Type": "application/json"
+    };
+    const SITE_CLOUD_ID = "nadia-ammari-france";
+    const MEDIA_BUCKET = "nadia-media";
+
+    let st = JSON.parse(localStorage.getItem(KEY) || "null") || structuredClone(window.SITE_DEFAULT);
+    let catFilter = "ALL";
+
+    async function pushStateToCloud(nextState) {
+      try {
+        await fetch(SB_URL + "/rest/v1/nadia_site_state?on_conflict=id", {
+          method: "POST",
+          headers: { ...SB_HEADERS, "Prefer": "resolution=merge-duplicates,return=minimal" },
+          body: JSON.stringify({
+            id: SITE_CLOUD_ID,
+            state: nextState,
+            updated_at: new Date().toISOString()
+          })
+        });
+      } catch (err) {
+        console.warn("تعذر المزامنة الفورية مع السحابة:", err);
+      }
+    }
+
+    async function pullStateFromCloud() {
+      try {
+        const res = await fetch(SB_URL + "/rest/v1/nadia_site_state?id=eq." + encodeURIComponent(SITE_CLOUD_ID) + "&select=state", {
+          headers: SB_HEADERS
+        });
+        if (!res.ok) return;
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows[0] && rows[0].state && Object.keys(rows[0].state).length > 0) {
+          st = { ...structuredClone(window.SITE_DEFAULT), ...rows[0].state };
+          localStorage.setItem(KEY, JSON.stringify(st));
+          render();
+        }
+      } catch (err) {
+        console.warn("تعذر جلب أحدث نسخة من السحابة:", err);
+      }
+    }
+
+    const save = () => {
+      localStorage.setItem(KEY, JSON.stringify(st));
+      pushStateToCloud(st);
+    };
+
+    async function readImg(inp, cb) {
+      const f = inp.files && inp.files[0];
+      if (!f) return;
+      const safeName = (f.name || "file").replace(/[^a-zA-Z0-9._-]/g, "_");
+      const path = Date.now() + "-" + Math.random().toString(36).slice(2, 8) + "-" + safeName;
+      try {
+        const upRes = await fetch(SB_URL + "/storage/v1/object/" + MEDIA_BUCKET + "/" + encodeURIComponent(path), {
+          method: "POST",
+          headers: {
+            "apikey": SB_ANON,
+            "Authorization": "Bearer " + SB_ANON,
+            "Content-Type": f.type || "application/octet-stream",
+            "x-upsert": "true"
+          },
+          body: f
+        });
+        if (upRes.ok) {
+          const publicUrl = SB_URL + "/storage/v1/object/public/" + MEDIA_BUCKET + "/" + path;
+          cb(publicUrl);
+          return;
+        }
+      } catch (err) {
+        console.warn("فشل رفع الملف إلى Storage، سيتم التحويل المحلي:", err);
+      }
+      const r = new FileReader();
+      r.onload = e => cb(e.target.result);
+      r.readAsDataURL(f);
+    }
+
+    function render() {
+      const d = T[st.lang] || T.fr;
+      document.documentElement.lang = st.lang;
+      document.documentElement.dir = st.lang === "ar" ? "rtl" : "ltr";
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === st.lang));
+      document.querySelectorAll("[data-i18n]").forEach(el => { if (d[el.dataset.i18n]) el.textContent = d[el.dataset.i18n]; });
+
+      ["nav-brand:brand","nav-sub:sub","hero-title:heroTitle","hero-desc:heroDesc","about-title:aboutTitle","about-bio:aboutBio","about-heritage:aboutHeritage","inf-addr:address","inf-hrs:hours","inf-ph:phone"].forEach(pair => {
+        const [id, k] = pair.split(":");
+        document.getElementById(id).textContent = st[k] || "";
+      });
+      document.getElementById("prd-sub").textContent = d.prdSub;
+      document.getElementById("hero-img").src = st.heroImg || "assets/nadia.jpg";
+      document.getElementById("nadia-img").src = st.nadiaImg || "assets/nadia.jpg";
+
+      const cats = ["ALL", ...new Set(st.services.map(s => s.category))];
+      const fBox = document.getElementById("srv-filters");
+      fBox.innerHTML = "";
+      cats.forEach(c => {
+        const btn = document.createElement("button");
+        btn.className = "pill" + (catFilter === c ? " active" : "");
+        btn.textContent = c === "ALL" ? d.all : c;
+        btn.onclick = () => { catFilter = c; render(); };
+        fBox.appendChild(btn);
+      });
+
+      const sGrid = document.getElementById("srv-grid");
+      sGrid.innerHTML = "";
+      (catFilter === "ALL" ? st.services : st.services.filter(s => s.category === catFilter)).forEach(s => {
+        const el = document.createElement("div");
+        el.className = "card";
+        el.innerHTML = `${s.img ? `<img class="card-img" src="${s.img}" alt="${s.name}">` : ""}<div class="card-body"><div><div class="card-top"><h3>${s.name}</h3><span class="badge">${s.price}</span></div><div class="meta">${s.category} • ${s.duration}</div><p class="desc">${s.desc}</p></div><button type="button" class="btn btn-outline btn-sm" onclick="window.openBookingModal('${s.name.replace(/'/g,"\\'")} (${s.price})')">${d.ctaBook}</button></div>`;
+        sGrid.appendChild(el);
+      });
+
+      const pGrid = document.getElementById("prd-grid");
+      pGrid.innerHTML = "";
+      st.products.forEach(p => {
+        const el = document.createElement("div");
+        el.className = "card";
+        el.innerHTML = `${p.img ? `<img class="card-img" src="${p.img}" alt="${p.name}">` : ""}<div class="card-body"><div><div class="card-top"><h3>${p.name}</h3><span class="badge">${p.price}</span></div><div class="meta">100% Naturel • Maroc → France</div><p class="desc">${p.desc}</p></div><button type="button" class="btn btn-sm" onclick="window.openBookingModal('Produit: ${p.name.replace(/'/g,"\\'")} (${p.price})')">Commander</button></div>`;
+        pGrid.appendChild(el);
+      });
+
+      const cBox = document.getElementById("custom-sections");
+      cBox.innerHTML = "";
+      (st.customSections || []).forEach(sec => {
+        const secEl = document.createElement("section");
+        secEl.innerHTML = `<div class="container"><span class="kicker">${sec.kicker || ""}</span><h2 style="font-size:2rem;margin-bottom:0.6rem;">${sec.title}</h2><p style="color:var(--muted);white-space:pre-line;">${sec.body}</p>${sec.img ? `<img src="${sec.img}" style="margin-top:1rem;max-width:420px;width:100%;border-radius:14px;">` : ""}</div>`;
+        cBox.appendChild(secEl);
+      });
+
+      const sel = document.getElementById("b-item");
+      sel.innerHTML = "";
+      st.services.forEach(s => { const o = document.createElement("option"); o.value = `${s.name} (${s.price})`; o.textContent = `${s.name} — ${s.price}`; sel.appendChild(o); });
+      st.products.forEach(p => { const o = document.createElement("option"); o.value = `Produit: ${p.name} (${p.price})`; o.textContent = `Produit: ${p.name} — ${p.price}`; sel.appendChild(o); });
+
+      syncAdm();
+    }
+
+    window.pickItem = v => {
+      const sel = document.getElementById("b-item");
+      if (sel) {
+        const exists = Array.from(sel.options).some(o => o.value === v);
+        if (!exists && v) {
+          const opt = document.createElement("option");
+          opt.value = v;
+          opt.textContent = v;
+          sel.appendChild(opt);
+        }
+        sel.value = v;
+      }
+      const bookingSec = document.getElementById("booking");
+      if (bookingSec) {
+        bookingSec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      const formEl = document.getElementById("b-form");
+      if (formEl) {
+        formEl.style.boxShadow = "0 0 0 3px rgba(31, 79, 59, 0.25)";
+        setTimeout(() => { formEl.style.boxShadow = ""; }, 1800);
+      }
+      const nameInput = document.getElementById("b-name");
+      if (nameInput) {
+        setTimeout(() => nameInput.focus({ preventScroll: true }), 350);
+      }
+    };
+
+    function syncAdm() {
+      const map = { "a-brand":"brand","a-sub":"sub","a-htitle":"heroTitle","a-hdesc":"heroDesc","a-himg":"heroImg","a-nimg":"nadiaImg","a-atitle":"aboutTitle","a-abio":"aboutBio","a-aher":"aboutHeritage","a-wa":"whatsapp","a-bank":"bankPaymentUrl","a-ph":"phone","a-addr":"address","a-hrs":"hours" };
+      Object.entries(map).forEach(([id, k]) => document.getElementById(id).value = st[k] || "");
+
+      const drawList = (id, arr, labelFn, delFn) => {
+        const box = document.getElementById(id);
+        box.innerHTML = "";
+        arr.forEach((item, idx) => {
+          const r = document.createElement("div");
+          r.className = "row-item";
+          r.innerHTML = `<span>${labelFn(item)}</span><button class="btn btn-outline btn-sm" style="color:#a12626;">حذف</button>`;
+          r.querySelector("button").onclick = () => { delFn(idx); save(); render(); };
+          box.appendChild(r);
+        });
+      };
+      drawList("a-srv-list", st.services, i => `<strong>${i.name}</strong> (${i.price})`, idx => st.services.splice(idx,1));
+      drawList("a-prd-list", st.products, i => `<strong>${i.name}</strong> (${i.price})`, idx => st.products.splice(idx,1));
+      drawList("a-sec-list", st.customSections || [], i => `<strong>${i.title}</strong>`, idx => st.customSections.splice(idx,1));
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(b => b.onclick = () => { st.lang = b.dataset.lang; save(); render(); });
+    document.getElementById("open-adm").onclick = () => {
+      const code = prompt("أدخل رمز الدخول للوحة التحكم / Code PIN Admin:");
+      if (code !== "1993") {
+        if (code !== null) alert("رمز الدخول غير صحيح.");
+        return;
+      }
+      document.getElementById("adm-bg").classList.add("open");
+    };
+    document.getElementById("close-adm").onclick = () => document.getElementById("adm-bg").classList.remove("open");
+    document.querySelectorAll(".t-btn").forEach(b => b.onclick = () => {
+      document.querySelectorAll(".t-btn").forEach(x => x.classList.remove("active"));
+      document.querySelectorAll(".pane").forEach(p => p.classList.remove("active"));
+      b.classList.add("active");
+      document.getElementById(b.dataset.p).classList.add("active");
+    });
+
+    [["u-himg","a-himg"],["u-nimg","a-nimg"],["u-simg","s-img"],["u-pimg","p-img"],["u-cimg","c-i"]].forEach(([u,t]) => {
+      document.getElementById(u).onchange = async e => { await readImg(e.target, url => { document.getElementById(t).value = url; }); };
+    });
+
+    document.getElementById("save-gen").onclick = () => {
+      const map = { "a-brand":"brand","a-sub":"sub","a-htitle":"heroTitle","a-hdesc":"heroDesc","a-himg":"heroImg","a-nimg":"nadiaImg","a-atitle":"aboutTitle","a-abio":"aboutBio","a-aher":"aboutHeritage","a-wa":"whatsapp","a-bank":"bankPaymentUrl","a-ph":"phone","a-addr":"address","a-hrs":"hours" };
+      Object.entries(map).forEach(([id, k]) => st[k] = document.getElementById(id).value.trim());
+      save(); render(); alert("تم الحفظ!");
+    };
+
+    document.getElementById("add-srv").onclick = () => {
+      const name = document.getElementById("s-name").value.trim();
+      if (!name) return;
+      st.services.push({ id: Date.now(), name, category: document.getElementById("s-cat").value.trim() || "Soins", duration: document.getElementById("s-dur").value.trim() || "1h", price: document.getElementById("s-price").value.trim() || "60€", desc: document.getElementById("s-desc").value.trim(), img: document.getElementById("s-img").value.trim() });
+      ["s-name","s-cat","s-dur","s-price","s-desc","s-img"].forEach(id => document.getElementById(id).value = "");
+      save(); render();
+    };
+
+    document.getElementById("add-prd").onclick = () => {
+      const name = document.getElementById("p-name").value.trim();
+      if (!name) return;
+      st.products.push({ id: Date.now(), name, price: document.getElementById("p-price").value.trim() || "25€", desc: document.getElementById("p-desc").value.trim(), img: document.getElementById("p-img").value.trim() });
+      ["p-name","p-price","p-desc","p-img"].forEach(id => document.getElementById(id).value = "");
+      save(); render();
+    };
+
+    document.getElementById("add-sec").onclick = () => {
+      const title = document.getElementById("c-t").value.trim();
+      if (!title) return;
+      st.customSections = st.customSections || [];
+      st.customSections.push({ kicker: document.getElementById("c-k").value.trim(), title, body: document.getElementById("c-b").value.trim(), img: document.getElementById("c-i").value.trim() });
+      ["c-k","c-t","c-b","c-i"].forEach(id => document.getElementById(id).value = "");
+      save(); render();
+    };
+
+    document.getElementById("exp-json").onclick = () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(st, null, 2)], { type: "application/json" }));
+      a.download = "nadia-ammari-france.json";
+      a.click();
+    };
+
+    document.getElementById("imp-json").onchange = e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => { st = JSON.parse(ev.target.result); save(); render(); alert("تم الاستيراد!"); };
+      r.readAsText(f);
+    };
+
+    document.getElementById("rst-json").onclick = () => {
+      st = structuredClone(window.SITE_DEFAULT); save(); render();
+    };
+
+    document.getElementById("b-form").onsubmit = async e => {
+      try {
+        const payload = {
+          client_name: (document.getElementById("b-name")?.value || "").trim(),
+          client_contact: (document.getElementById("b-phone")?.value || "").trim(),
+          service_name: (document.getElementById("b-item")?.value || "").trim(),
+          booking_date: (document.getElementById("b-date")?.value || "").trim(),
+          notes: (document.getElementById("b-notes")?.value || "").trim(),
+          status: "pending"
+        };
+        if (payload.client_name && payload.client_contact) {
+          await fetch(SB_URL + "/rest/v1/nadia_bookings", {
+            method: "POST",
+            headers: { ...SB_HEADERS, "Prefer": "return=minimal" },
+            body: JSON.stringify(payload)
+          });
+        }
+      } catch (err) {
+        console.warn("تعذر حفظ الحجز في قاعدة البيانات:", err);
+      }
+      e.preventDefault();
+      const txt = encodeURIComponent(`Bonjour ${st.brand}\nNom: ${document.getElementById("b-name").value}\nTél: ${document.getElementById("b-phone").value}\nDemande: ${document.getElementById("b-item").value}\nDate: ${document.getElementById("b-date").value}\nNotes: ${document.getElementById("b-notes").value}`);
+      window.open(`https://wa.me/${st.whatsapp}?text=${txt}`, "_blank");
+    };
+
+    render();
+    pullStateFromCloud();
+  </script>
+
+<div class="quick-modal-bg" id="quick-modal-bg" aria-hidden="true">
+  <div class="quick-modal" role="dialog" aria-modal="true" aria-labelledby="qm-title">
+    <div class="quick-modal-head">
+      <h3 class="quick-modal-title" id="qm-title">إتمام الحجز أو الطلب</h3>
+      <button type="button" class="quick-close-btn" id="qm-close">✕</button>
+    </div>
+
+    <div class="quick-summary-box" id="qm-summary">
+      <div><strong>العنصر المختار:</strong> <span id="qm-item-label">—</span></div>
+      <div><strong>معلومات التواصل:</strong> <span id="qm-contact-label"></span></div>
+    </div>
+
+    <div class="quick-bank-box" id="qm-bank-box">
+      <div class="quick-bank-title" id="qm-bank-title">حساب / رابط التحويل البنكي</div>
+      <div class="quick-bank-url" id="qm-bank-url"></div>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <a id="qm-bank-open" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm">فتح رابط التحويل البنكي</a>
+        <button type="button" id="qm-bank-copy" class="btn btn-outline btn-sm">نسخ الرابط</button>
+      </div>
+    </div>
+
+    <form class="quick-form" id="qm-form">
+      <div>
+        <label for="qm-name">الاسم الكامل / Nom complet *</label>
+        <input type="text" id="qm-name" required placeholder="أدخل الاسم" />
+      </div>
+      <div>
+        <label for="qm-phone">رقم الهاتف أو واتساب / Téléphone *</label>
+        <input type="tel" id="qm-phone" required placeholder="+33..." />
+      </div>
+      <div>
+        <label for="qm-date">التاريخ المفضل / Date souhaitée</label>
+        <input type="date" id="qm-date" />
+      </div>
+      <div>
+        <label for="qm-notes">ملاحظات إضافية / Notes</label>
+        <textarea id="qm-notes" rows="2" placeholder="أي ملاحظات للحجز أو الطلب أو التحويل البنكي"></textarea>
+      </div>
+      <div class="quick-status-msg" id="qm-status"></div>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:0.2rem;">
+        <button type="submit" class="btn" id="qm-submit" style="flex:1;">تأكيد وإرسال عبر واتساب</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+<script id="instant-booking-modal-js">
+(function() {
+  const bg = document.getElementById("quick-modal-bg");
+  const closeBtn = document.getElementById("qm-close");
+  const form = document.getElementById("qm-form");
+  const statusEl = document.getElementById("qm-status");
+  if (!bg || !closeBtn || !form) return;
+
+  function openQuickModal(itemVal) {
+    const isAr = (typeof st !== "undefined" && st && st.lang === "ar");
+    const titleEl = document.getElementById("qm-title");
+    const itemLabelEl = document.getElementById("qm-item-label");
+    const contactLabelEl = document.getElementById("qm-contact-label");
+    const bankBox = document.getElementById("qm-bank-box");
+    const bankTitle = document.getElementById("qm-bank-title");
+    const bankUrlEl = document.getElementById("qm-bank-url");
+    const bankOpen = document.getElementById("qm-bank-open");
+    const bankCopy = document.getElementById("qm-bank-copy");
+    const submitBtn = document.getElementById("qm-submit");
+
+    if (titleEl) {
+      titleEl.textContent = isAr ? "إتمام الحجز أو الطلب ومعلومات التحويل" : "Réservation / Commande & Paiement Bancaire";
+    }
+    if (itemLabelEl) {
+      itemLabelEl.textContent = itemVal || "";
+    }
+    if (contactLabelEl && typeof st !== "undefined" && st) {
+      const parts = [st.address, st.hours, st.phone].filter(Boolean);
+      contactLabelEl.textContent = parts.join(" • ");
+    }
+
+    // قراءة رابط الدفع البنكي من st مباشرة أو من حقل الأدمن #a-bank
+    const adminBankVal = (document.getElementById("a-bank")?.value || "").trim();
+    const stateBankVal = (typeof st !== "undefined" && st && st.bankPaymentUrl ? st.bankPaymentUrl : "").trim();
+    const bUrl = stateBankVal || adminBankVal;
+
+    if (bankBox && bankUrlEl && bankOpen) {
+      if (bUrl) {
+        bankBox.classList.add("active");
+        if (bankTitle) bankTitle.textContent = isAr ? "حساب / رابط التحويل البنكي" : "Compte / Lien de Virement Bancaire";
+        bankUrlEl.textContent = bUrl;
+        bankOpen.href = bUrl;
+        bankOpen.textContent = isAr ? "فتح رابط التحويل البنكي" : "Ouvrir le lien bancaire";
+        if (bankCopy) {
+          bankCopy.textContent = isAr ? "نسخ الرابط" : "Copier le lien";
+          bankCopy.onclick = () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(bUrl).catch(() => {});
+            }
+            bankCopy.textContent = isAr ? "تم النسخ ✓" : "Copié ✓";
+            setTimeout(() => {
+              bankCopy.textContent = isAr ? "نسخ الرابط" : "Copier le lien";
+            }, 1800);
+          };
+        }
+      } else {
+        bankBox.classList.remove("active");
+        bankOpen.href = "#";
+      }
+    }
+
+    if (submitBtn) {
+      submitBtn.textContent = isAr ? "تأكيد وإرسال عبر واتساب" : "Confirmer & Envoyer sur WhatsApp";
+    }
+    if (statusEl) {
+      statusEl.style.display = "none";
+      statusEl.textContent = "";
+    }
+
+    bg.classList.add("open");
+    bg.setAttribute("aria-hidden", "false");
+    setTimeout(() => {
+      const n = document.getElementById("qm-name");
+      if (n) n.focus();
+    }, 120);
+  }
+
+  function closeQuickModal() {
+    bg.classList.remove("open");
+    bg.setAttribute("aria-hidden", "true");
+  }
+
+  closeBtn.onclick = closeQuickModal;
+  bg.addEventListener("click", e => {
+    if (e.target === bg) closeQuickModal();
+  });
+
+  function installModalPickItem() {
+    window.pickItem = function(v) {
+      const sel = document.getElementById("b-item");
+      if (sel) {
+        const exists = Array.from(sel.options).some(o => o.value === v);
+        if (!exists && v) {
+          const opt = document.createElement("option");
+          opt.value = v;
+          opt.textContent = v;
+          sel.appendChild(opt);
+        }
+        sel.value = v;
+      }
+      openQuickModal(v);
+    };
+  }
+
+  installModalPickItem();
+  window.addEventListener("DOMContentLoaded", installModalPickItem);
+  setTimeout(installModalPickItem, 0);
+
+  form.onsubmit = async function(e) {
+    e.preventDefault();
+    const name = (document.getElementById("qm-name")?.value || "").trim();
+    const phone = (document.getElementById("qm-phone")?.value || "").trim();
+    const item = (document.getElementById("qm-item-label")?.textContent || document.getElementById("b-item")?.value || "").trim();
+    const date = (document.getElementById("qm-date")?.value || "").trim();
+    const notes = (document.getElementById("qm-notes")?.value || "").trim();
+    if (!name || !phone) return;
+
+    try {
+      if (typeof SB_URL !== "undefined" && typeof SB_HEADERS !== "undefined") {
+        await fetch(SB_URL + "/rest/v1/nadia_bookings", {
+          method: "POST",
+          headers: { ...SB_HEADERS, "Prefer": "return=minimal" },
+          body: JSON.stringify({
+            client_name: name,
+            client_contact: phone,
+            service_name: item,
+            booking_date: date,
+            notes: notes,
+            status: "pending"
+          })
+        });
+      }
+    } catch (err) {
+      console.warn("تعذر حفظ الطلب في قاعدة البيانات:", err);
+    }
+
+    if (statusEl) {
+      statusEl.style.display = "block";
+      statusEl.textContent = "تم تسجيل طلبك بنجاح، وسيتم فتح واتساب لإتمام التأكيد.";
+    }
+
+    const waNum = (typeof st !== "undefined" && st && st.whatsapp ? st.whatsapp : "33655565852").replace(/[^0-9]/g, "");
+    const bUrl = ((typeof st !== "undefined" && st && st.bankPaymentUrl ? st.bankPaymentUrl : "") || (document.getElementById("a-bank")?.value || "")).trim();
+    const lines = [
+      "Bonjour Nadia Ammari (Nays Massage)",
+      "Nom: " + name,
+      "Téléphone: " + phone,
+      "Choix: " + item,
+      date ? "Date: " + date : "",
+      notes ? "Notes: " + notes : "",
+      bUrl ? "Lien bancaire: " + bUrl : ""
+    ].filter(Boolean);
+
+    const waUrl = "https://wa.me/" + waNum + "?text=" + encodeURIComponent(lines.join("
+"));
+    window.open(waUrl, "_blank", "noopener,noreferrer");
+  };
+})();
+</script>
+
+
+<script id="direct-modal-trigger-js">
+(function() {
+  document.addEventListener("click", function(e) {
+    const btn = e.target && e.target.closest ? e.target.closest("[data-pick]") : null;
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const raw = btn.getAttribute("data-pick") || "";
+    const cleaned = raw.replace(/^['"]|['"]$/g, "");
+    const sel = document.getElementById("b-item");
+    if (sel && cleaned) {
+      const exists = Array.from(sel.options).some(o => o.value === cleaned);
+      if (!exists) {
+        const opt = document.createElement("option");
+        opt.value = cleaned;
+        opt.textContent = cleaned;
+        sel.appendChild(opt);
+      }
+      sel.value = cleaned;
+    }
+    const bg = document.getElementById("quick-modal-bg");
+    const itemLabelEl = document.getElementById("qm-item-label");
+    const contactLabelEl = document.getElementById("qm-contact-label");
+    const titleEl = document.getElementById("qm-title");
+    const bankBox = document.getElementById("qm-bank-box");
+    const bankTitle = document.getElementById("qm-bank-title");
+    const bankUrlEl = document.getElementById("qm-bank-url");
+    const bankOpen = document.getElementById("qm-bank-open");
+    const bankCopy = document.getElementById("qm-bank-copy");
+    const submitBtn = document.getElementById("qm-submit");
+    const statusEl = document.getElementById("qm-status");
+
+    const isAr = (typeof st !== "undefined" && st && st.lang === "ar");
+    if (titleEl) {
+      titleEl.textContent = isAr ? "إتمام الحجز أو الطلب ومعلومات التحويل" : "Réservation / Commande & Paiement Bancaire";
+    }
+    if (itemLabelEl) {
+      itemLabelEl.textContent = cleaned;
+    }
+    if (contactLabelEl && typeof st !== "undefined" && st) {
+      contactLabelEl.textContent = [st.address, st.hours, st.phone].filter(Boolean).join(" • ");
+    }
+
+    const adminBankVal = (document.getElementById("a-bank")?.value || "").trim();
+    const stateBankVal = (typeof st !== "undefined" && st && st.bankPaymentUrl ? st.bankPaymentUrl : "").trim();
+    const bUrl = stateBankVal || adminBankVal;
+
+    if (bankBox && bankUrlEl && bankOpen) {
+      if (bUrl) {
+        bankBox.classList.add("active");
+        if (bankTitle) bankTitle.textContent = isAr ? "حساب / رابط التحويل البنكي" : "Compte / Lien de Virement Bancaire";
+        bankUrlEl.textContent = bUrl;
+        bankOpen.href = bUrl;
+        bankOpen.textContent = isAr ? "فتح رابط التحويل البنكي" : "Ouvrir le lien bancaire";
+        if (bankCopy) {
+          bankCopy.textContent = isAr ? "نسخ الرابط" : "Copier le lien";
+          bankCopy.onclick = () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(bUrl).catch(() => {});
+            }
+            bankCopy.textContent = isAr ? "تم النسخ ✓" : "Copié ✓";
+            setTimeout(() => { bankCopy.textContent = isAr ? "نسخ الرابط" : "Copier le lien"; }, 1800);
+          };
+        }
+      } else {
+        bankBox.classList.remove("active");
+        bankOpen.href = "#";
+      }
+    }
+
+    if (submitBtn) {
+      submitBtn.textContent = isAr ? "تأكيد وإرسال عبر واتساب" : "Confirmer & Envoyer sur WhatsApp";
+    }
+    if (statusEl) {
+      statusEl.style.display = "none";
+      statusEl.textContent = "";
+    }
+
+    if (bg) {
+      bg.classList.add("open");
+      bg.setAttribute("aria-hidden", "false");
+      setTimeout(() => {
+        const n = document.getElementById("qm-name");
+        if (n) n.focus();
+      }, 120);
+    }
+  }, true);
+})();
+</script>
+
+
+
+<script id="explicit-booking-opener-js">
+(function() {
+  function getModalBg() {
+    return document.getElementById("quick-modal-bg");
+  }
+
+  window.closeBookingModal = function() {
+    const bg = getModalBg();
+    if (!bg) return;
+    bg.classList.remove("open");
+    bg.style.display = "none";
+    bg.setAttribute("aria-hidden", "true");
+  };
+
+  window.openBookingModal = function(itemVal) {
+    const sel = document.getElementById("b-item");
+    if (sel && itemVal) {
+      const exists = Array.from(sel.options).some(o => o.value === itemVal);
+      if (!exists) {
+        const opt = document.createElement("option");
+        opt.value = itemVal;
+        opt.textContent = itemVal;
+        sel.appendChild(opt);
+      }
+      sel.value = itemVal;
+    }
+
+    const bg = getModalBg();
+    const titleEl = document.getElementById("qm-title");
+    const itemLabelEl = document.getElementById("qm-item-label");
+    const contactLabelEl = document.getElementById("qm-contact-label");
+    const bankBox = document.getElementById("qm-bank-box");
+    const bankTitle = document.getElementById("qm-bank-title");
+    const bankUrlEl = document.getElementById("qm-bank-url");
+    const bankFrNote = document.getElementById("qm-bank-fr-note");
+    const bankOpen = document.getElementById("qm-bank-open");
+    const bankCopy = document.getElementById("qm-bank-copy");
+    const submitBtn = document.getElementById("qm-submit");
+    const statusEl = document.getElementById("qm-status");
+
+    const isAr = (typeof st !== "undefined" && st && st.lang === "ar");
+    if (titleEl) {
+      titleEl.textContent = isAr ? "إتمام الحجز أو الطلب ومعلومات التحويل" : "Réservation / Commande & Paiement Bancaire";
+    }
+    if (itemLabelEl) {
+      itemLabelEl.textContent = itemVal || "";
+    }
+    if (contactLabelEl && typeof st !== "undefined" && st) {
+      contactLabelEl.textContent = [st.address, st.hours, st.phone].filter(Boolean).join(" • ");
+    }
+
+    const bUrl = ((typeof st !== "undefined" && st && st.bankPaymentUrl ? st.bankPaymentUrl : "") || (document.getElementById("a-bank")?.value || "")).trim();
+    if (bankBox && bankUrlEl && bankOpen) {
+      if (bUrl) {
+        bankBox.classList.add("active");
+        bankBox.style.display = "grid";
+        if (bankTitle) bankTitle.textContent = isAr ? "حساب / رابط التحويل البنكي" : "Compte / Lien de Virement Bancaire";
+        bankUrlEl.textContent = bUrl;
+        if (bankFrNote) {
+          bankFrNote.textContent = "Merci d'envoyer le reçu de paiement après avoir effectué le virement sur le compte bancaire.";
+        }
+        bankOpen.href = bUrl;
+        bankOpen.textContent = isAr ? "فتح رابط التحويل البنكي" : "Ouvrir le lien bancaire";
+        if (bankCopy) {
+          bankCopy.textContent = isAr ? "نسخ الرابط" : "Copier le lien";
+          bankCopy.onclick = () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(bUrl).catch(() => {});
+            }
+            bankCopy.textContent = isAr ? "تم النسخ ✓" : "Copié ✓";
+            setTimeout(() => { bankCopy.textContent = isAr ? "نسخ الرابط" : "Copier le lien"; }, 1800);
+          };
+        }
+      } else {
+        bankBox.classList.remove("active");
+        bankBox.style.display = "none";
+        bankOpen.href = "#";
+      }
+    }
+
+    if (submitBtn) {
+      submitBtn.textContent = isAr ? "تأكيد وإرسال عبر واتساب" : "Confirmer & Envoyer sur WhatsApp";
+    }
+    if (statusEl) {
+      statusEl.style.display = "none";
+      statusEl.textContent = "";
+    }
+
+    if (bg) {
+      bg.style.display = "flex";
+      bg.classList.add("open");
+      bg.setAttribute("aria-hidden", "false");
+      setTimeout(() => {
+        const n = document.getElementById("qm-name");
+        if (n) n.focus();
+      }, 100);
+    }
+  };
+
+  window.pickItem = window.openBookingModal;
+
+  document.addEventListener("click", function(e) {
+    const closeEl = e.target && e.target.closest ? e.target.closest("#qm-close") : null;
+    if (closeEl) {
+      e.preventDefault();
+      e.stopPropagation();
+      window.closeBookingModal();
+      return;
+    }
+    const bg = getModalBg();
+    if (bg && e.target === bg) {
+      window.closeBookingModal();
+    }
+  }, true);
+
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") {
+      window.closeBookingModal();
+    }
+  });
+})();
+</script>
+
+
+<script id="default-cards-media-js">
+(function() {
+  const DEFAULT_SERVICE_IMGS = [
+    "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=80"
+  ];
+  const DEFAULT_PRODUCT_IMGS = [
+    "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=80"
+  ];
+
+  function applyDefaultImagesToState() {
+    if (typeof st === "undefined" || !st) return;
+    let changed = false;
+    if (Array.isArray(st.services)) {
+      st.services.forEach((s, idx) => {
+        if (!s.img || !String(s.img).trim()) {
+          s.img = DEFAULT_SERVICE_IMGS[idx % DEFAULT_SERVICE_IMGS.length];
+          changed = true;
+        }
+      });
+    }
+    if (Array.isArray(st.products)) {
+      st.products.forEach((p, idx) => {
+        if (!p.img || !String(p.img).trim()) {
+          p.img = DEFAULT_PRODUCT_IMGS[idx % DEFAULT_PRODUCT_IMGS.length];
+          changed = true;
+        }
+      });
+    }
+    return changed;
+  }
+
+  function enhanceAdminMediaControls() {
+    if (typeof st === "undefined" || !st) return;
+    const srvList = document.getElementById("a-srv-list");
+    const prdList = document.getElementById("a-prd-list");
+
+    if (srvList && Array.isArray(st.services)) {
+      srvList.innerHTML = "";
+      st.services.forEach((s, i) => {
+        const box = document.createElement("div");
+        box.className = "adm-item-box";
+        box.innerHTML = `
+          <div class="adm-item-grid">
+            <input type="text" value="${(s.name || "").replace(/"/g, "&quot;")}" placeholder="اسم الجلسة" data-s-idx="${i}" data-s-field="name" />
+            <input type="text" value="${(s.price || "").replace(/"/g, "&quot;")}" placeholder="السعر" data-s-idx="${i}" data-s-field="price" />
+            <input type="text" value="${(s.duration || "").replace(/"/g, "&quot;")}" placeholder="المدة" data-s-idx="${i}" data-s-field="duration" />
+            <input type="text" value="${(s.category || "").replace(/"/g, "&quot;")}" placeholder="التصنيف" data-s-idx="${i}" data-s-field="category" />
+          </div>
+          <input type="text" value="${(s.desc || "").replace(/"/g, "&quot;")}" placeholder="وصف الجلسة" data-s-idx="${i}" data-s-field="desc" />
+          <div class="adm-img-row">
+            ${s.img ? `<img src="${s.img}" class="adm-thumb" alt="">` : ""}
+            <input type="url" style="flex:1; min-width:180px;" value="${(s.img || "").replace(/"/g, "&quot;")}" placeholder="رابط صورة الجلسة" data-s-idx="${i}" data-s-field="img" />
+            <button type="button" class="btn btn-outline btn-sm" data-upload-target="service:${i}">رفع صورة</button>
+            <button type="button" class="btn btn-outline btn-sm" data-del-srv="${i}">حذف</button>
+          </div>
+        `;
+        srvList.appendChild(box);
+      });
+    }
+
+    if (prdList && Array.isArray(st.products)) {
+      prdList.innerHTML = "";
+      st.products.forEach((p, i) => {
+        const box = document.createElement("div");
+        box.className = "adm-item-box";
+        box.innerHTML = `
+          <div class="adm-item-grid">
+            <input type="text" value="${(p.name || "").replace(/"/g, "&quot;")}" placeholder="اسم المنتج" data-p-idx="${i}" data-p-field="name" />
+            <input type="text" value="${(p.price || "").replace(/"/g, "&quot;")}" placeholder="السعر" data-p-idx="${i}" data-p-field="price" />
+          </div>
+          <input type="text" value="${(p.desc || "").replace(/"/g, "&quot;")}" placeholder="وصف المنتج" data-p-idx="${i}" data-p-field="desc" />
+          <div class="adm-img-row">
+            ${p.img ? `<img src="${p.img}" class="adm-thumb" alt="">` : ""}
+            <input type="url" style="flex:1; min-width:180px;" value="${(p.img || "").replace(/"/g, "&quot;")}" placeholder="رابط صورة المنتج" data-p-idx="${i}" data-p-field="img" />
+            <button type="button" class="btn btn-outline btn-sm" data-upload-target="product:${i}">رفع صورة</button>
+            <button type="button" class="btn btn-outline btn-sm" data-del-prd="${i}">حذف</button>
+          </div>
+        `;
+        prdList.appendChild(box);
+      });
+    }
+  }
+
+  document.addEventListener("input", function(e) {
+    const t = e.target;
+    if (!t || typeof st === "undefined" || !st) return;
+    if (t.dataset && t.dataset.sIdx !== undefined) {
+      const idx = Number(t.dataset.sIdx);
+      const fld = t.dataset.sField;
+      if (st.services && st.services[idx] && fld) {
+        st.services[idx][fld] = t.value;
+      }
+    } else if (t.dataset && t.dataset.pIdx !== undefined) {
+      const idx = Number(t.dataset.pIdx);
+      const fld = t.dataset.pField;
+      if (st.products && st.products[idx] && fld) {
+        st.products[idx][fld] = t.value;
+      }
+    }
+  });
+
+  document.addEventListener("click", function(e) {
+    const delSrv = e.target && e.target.closest ? e.target.closest("[data-del-srv]") : null;
+    if (delSrv && typeof st !== "undefined" && Array.isArray(st.services)) {
+      const idx = Number(delSrv.getAttribute("data-del-srv"));
+      st.services.splice(idx, 1);
+      if (typeof render === "function") render();
+      enhanceAdminMediaControls();
+      return;
+    }
+    const delPrd = e.target && e.target.closest ? e.target.closest("[data-del-prd]") : null;
+    if (delPrd && typeof st !== "undefined" && Array.isArray(st.products)) {
+      const idx = Number(delPrd.getAttribute("data-del-prd"));
+      st.products.splice(idx, 1);
+      if (typeof render === "function") render();
+      enhanceAdminMediaControls();
+      return;
+    }
+    const upBtn = e.target && e.target.closest ? e.target.closest("[data-upload-target]") : null;
+    if (upBtn) {
+      const targetSpec = upBtn.getAttribute("data-upload-target");
+      const fileInp = document.createElement("input");
+      fileInp.type = "file";
+      fileInp.accept = "image/*";
+      fileInp.onchange = async () => {
+        const file = fileInp.files && fileInp.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = String(reader.result || "");
+          const [kind, idxStr] = targetSpec.split(":");
+          const idx = Number(idxStr);
+          if (kind === "service" && st.services && st.services[idx]) {
+            st.services[idx].img = dataUrl;
+          } else if (kind === "product" && st.products && st.products[idx]) {
+            st.products[idx].img = dataUrl;
+          }
+          if (typeof render === "function") render();
+          enhanceAdminMediaControls();
+        };
+        reader.readAsDataURL(file);
+      };
+      fileInp.click();
+    }
+  });
+
+  const origRender = window.render;
+  if (typeof origRender === "function") {
+    window.render = function() {
+      applyDefaultImagesToState();
+      origRender.apply(this, arguments);
+      enhanceAdminMediaControls();
+    };
+  }
+
+  setTimeout(() => {
+    applyDefaultImagesToState();
+    if (typeof render === "function") render();
+    enhanceAdminMediaControls();
+  }, 150);
+})();
+</script>
+
+</body>
+</html>

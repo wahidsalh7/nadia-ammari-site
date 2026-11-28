@@ -332,6 +332,46 @@
   }
 </style>
 
+
+  <style id="multipage-view-css">
+    
+      /* الرئيسية تعرض الواجهة + لمحة مختصرة + روابط للأقسام + أبرز الجلسات والمنتجات */
+      .page-banner { display: none; }
+    
+    .mp-quick-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.9rem;
+      margin: 1.5rem auto 0;
+      max-width: 1120px;
+      padding: 0 1.2rem;
+    }
+    .mp-link-card {
+      background: #ffffff;
+      border: 1px solid #cfe0d5;
+      border-radius: 16px;
+      padding: 1rem 1.1rem;
+      text-decoration: none;
+      color: #13221b;
+      display: grid;
+      gap: 0.3rem;
+      box-shadow: 0 6px 18px rgba(24, 58, 43, 0.04);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .mp-link-card:hover {
+      transform: translateY(-2px);
+      border-color: #1f4f3b;
+    }
+    .mp-link-card strong {
+      color: #1f4f3b;
+      font-size: 1rem;
+    }
+    .mp-link-card span {
+      color: #42574d;
+      font-size: 0.85rem;
+    }
+  </style>
+  
 </head>
 <body>
   <header>
@@ -371,6 +411,26 @@
         </div>
       </div>
     </section>
+
+    <div class="mp-quick-links" id="mp-quick-links">
+      <a href="soins.html" class="mp-link-card">
+        <strong>Soins & Tarifs • الجلسات</strong>
+        <span>Découvrez toutes nos séances énergétiques et massages</span>
+      </a>
+      <a href="produits.html" class="mp-link-card">
+        <strong>Produits Naturels • المنتجات</strong>
+        <span>Créations 100% naturelles inspirées du Maroc en France</span>
+      </a>
+      <a href="a-propos.html" class="mp-link-card">
+        <strong>Dr. Nadia Ammari • من نحن</strong>
+        <span>Biographie, approche holistique et expertise</span>
+      </a>
+      <a href="contact.html" class="mp-link-card">
+        <strong>Contact & RDV • تواصل وحجز</strong>
+        <span>Adresse à Toulouse, horaires et réservation directe</span>
+      </a>
+    </div>
+    
 
     <section id="about">
       <div class="container about-grid">

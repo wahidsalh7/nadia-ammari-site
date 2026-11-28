@@ -640,6 +640,29 @@
   }
 </style>
 
+
+<style id="stable-portrait-nav-css">
+  #about {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  #about img,
+  img[data-nadia-portrait="1"] {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100% !important;
+    max-width: 340px !important;
+    height: auto !important;
+    border-radius: 16px !important;
+    object-fit: cover !important;
+  }
+  .legacy-bio-card {
+    display: none !important;
+  }
+</style>
+
 </head>
 <body data-page="soins">
   <header>
@@ -2340,6 +2363,119 @@ Sans effets secondaires, en vente en France.") ||
 
   setTimeout(runAll, 150);
   setTimeout(runAll, 600);
+})();
+</script>
+
+
+<script id="stable-portrait-nav-js">
+(function() {
+  const PORTRAIT_URL = "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80";
+
+  function lockNadiaPortrait() {
+    const aboutSec = document.getElementById("about");
+    if (!aboutSec) return;
+
+    aboutSec.style.display = "block";
+    aboutSec.style.visibility = "visible";
+    aboutSec.style.opacity = "1";
+
+    // إخفاء البطاقات القديمة الثلاث فقط
+    aboutSec.querySelectorAll("div, article").forEach(el => {
+      if (
+        el.id === "about" ||
+        el.id === "fr-pillars-grid" ||
+        el.id === "nadia-social-bar" ||
+        el.id === "fr-open-booking-bar" ||
+        el.contains(document.getElementById("fr-pillars-grid"))
+      ) return;
+      const t = (el.textContent || "").trim();
+      if (
+        t.includes("Soin Énergétique") ||
+        t.includes("Techniques Fusionnées") ||
+        t.includes("100% Naturel & Marocain")
+      ) {
+        if (el.children.length <= 4 && !t.includes("Praticienne Access Bars")) {
+          el.classList.add("legacy-bio-card");
+        }
+      }
+    });
+
+    // العثور على صورة الدكتورة أو إنشاؤها وتثبيت رابطها حتى لا تختفي بعد render()
+    let img = aboutSec.querySelector("img");
+    if (!img) {
+      img = document.createElement("img");
+      img.alt = "Dr. Nadia Ammari";
+      aboutSec.prepend(img);
+    }
+    img.setAttribute("data-nadia-portrait", "1");
+
+    const customSrc = (typeof st !== "undefined" && st && (st.aboutImg || st.doctorImg || st.photo))
+      ? String(st.aboutImg || st.doctorImg || st.photo).trim()
+      : "";
+    const desiredSrc = customSrc || PORTRAIT_URL;
+
+    if (img.getAttribute("src") !== desiredSrc) {
+      img.setAttribute("src", desiredSrc);
+    }
+    img.style.display = "block";
+    img.style.visibility = "visible";
+    img.style.opacity = "1";
+
+    img.onerror = function() {
+      this.onerror = null;
+      this.setAttribute("src", PORTRAIT_URL);
+    };
+  }
+
+  function fixNavigationLinks() {
+    // السماح لروابط الصفحات بالانتقال المباشر دون اعتراضها
+    document.querySelectorAll("a[href]").forEach(a => {
+      const href = (a.getAttribute("href") || "").trim();
+      if (!href || href.startsWith("#") || href.startsWith("javascript:") || href.startsWith("mailto:") || href.startsWith("tel:")) {
+        return;
+      }
+      a.addEventListener("click", function(e) {
+        // لا نمنع الانتقال إلى الصفحات المستقلة أو الروابط الخارجية
+        if (this.target === "_blank") return;
+        e.stopImmediatePropagation();
+      }, true);
+    });
+
+    // جعل اسم الموقع أو الشعار يعود دائماً إلى index.html
+    document.querySelectorAll(".brand, .logo, .site-title, header .brand-name").forEach(el => {
+      const link = el.tagName === "A" ? el : el.closest("a");
+      const targetHref = "index.html";
+      if (link) {
+        link.setAttribute("href", targetHref);
+      } else {
+        el.style.cursor = "pointer";
+        el.addEventListener("click", function(e) {
+          e.stopImmediatePropagation();
+          window.location.href = targetHref;
+        }, true);
+      }
+    });
+  }
+
+  // مراقبة التغييرات في DOM لإعادة تثبيت الصورة فوراً إذا أعادت render() رسم القسم
+  const domObserver = new MutationObserver(() => {
+    lockNadiaPortrait();
+  });
+
+  function initStability() {
+    lockNadiaPortrait();
+    fixNavigationLinks();
+    if (document.body) {
+      domObserver.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["style", "class", "src"] });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initStability);
+  } else {
+    initStability();
+  }
+  window.addEventListener("load", initStability);
 })();
 </script>
 

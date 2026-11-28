@@ -596,6 +596,50 @@
   }
 </style>
 
+
+<style id="master-clean-fix-css">
+  /* إظهار السيرة الذاتية وصورة الدكتورة ناديا بوضوح ومنع أي إخفاء خاطئ */
+  #about {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  #about *,
+  #about img,
+  #fr-pillars-grid,
+  #fr-pillars-grid *,
+  #nadia-social-bar,
+  #nadia-social-bar *,
+  #fr-open-booking-bar,
+  #fr-open-booking-bar * {
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  #about img {
+    display: block !important;
+    width: 100% !important;
+    max-width: 340px !important;
+    border-radius: 16px !important;
+    object-fit: cover !important;
+  }
+
+  /* إخفاء الصناديق القديمة المكررة فقط داخل السيرة الذاتية */
+  .legacy-bio-card {
+    display: none !important;
+  }
+
+  /* ضمان أن كل الأزرار والروابط قابلة للنقر ولا تغطيها طبقة غير مرئية */
+  a, button, .btn, .nav a, .social-pill {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+  }
+
+  /* النافذة المنبثقة فوق كل شيء عند فتحها فقط */
+  .quick-modal-bg {
+    z-index: 999999 !important;
+  }
+</style>
+
 </head>
 <body data-page="soins">
   <header>
@@ -2126,6 +2170,176 @@ Sans effets secondaires, en vente en France.") ||
   }
 
   setTimeout(ensureNadiaBioAndPhoto, 250);
+})();
+</script>
+
+
+<script id="master-clean-fix-js">
+(function() {
+  const NADIA_IMG = "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80";
+  const CERT_IMG = "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80";
+
+  function forceBrandHomeLinks() {
+    // جعل شعار / اسم الموقع يعود دائماً إلى الصفحة الرئيسية index.html
+    const brandSelectors = [
+      ".brand", ".logo", ".site-title", ".navbar-brand",
+      "header a[href='#']", "header a[href='#top']", "header .brand-name"
+    ];
+    document.querySelectorAll(brandSelectors.join(",")).forEach(el => {
+      const targetLink = el.tagName === "A" ? el : el.closest("a");
+      if (targetLink) {
+        targetLink.setAttribute("href", "index.html");
+        targetLink.addEventListener("click", function(e) {
+          e.preventDefault();
+          window.location.href = "index.html";
+        });
+      } else {
+        el.style.cursor = "pointer";
+        el.addEventListener("click", function() {
+          window.location.href = "index.html";
+        });
+      }
+    });
+
+    // أي رابط نصه الرئيسية أو Accueil أو Home يشير إلى index.html
+    document.querySelectorAll("a").forEach(a => {
+      const txt = (a.textContent || "").trim().toLowerCase();
+      if (txt === "الرئيسية" || txt === "accueil" || txt === "home") {
+        a.setAttribute("href", "index.html");
+      }
+    });
+  }
+
+  function restoreBioAndPhotoCleanly() {
+    const aboutSec = document.getElementById("about");
+    if (!aboutSec) return;
+
+    aboutSec.style.display = "block";
+    aboutSec.style.visibility = "visible";
+    aboutSec.style.opacity = "1";
+
+    // إخفاء البطاقات القديمة الثلاث فقط
+    aboutSec.querySelectorAll("div, article").forEach(el => {
+      if (
+        el.id === "about" ||
+        el.id === "fr-pillars-grid" ||
+        el.id === "nadia-social-bar" ||
+        el.id === "fr-open-booking-bar" ||
+        el.contains(document.getElementById("fr-pillars-grid"))
+      ) return;
+
+      const t = (el.textContent || "").trim();
+      if (
+        t.includes("Soin Énergétique") ||
+        t.includes("Techniques Fusionnées") ||
+        t.includes("100% Naturel & Marocain")
+      ) {
+        if (el.children.length <= 4 && !t.includes("Praticienne Access Bars")) {
+          el.classList.add("legacy-bio-card");
+        }
+      }
+    });
+
+    // التأكد من وجود صورة الدكتورة ناديا
+    let img = aboutSec.querySelector("img");
+    if (!img) {
+      img = document.createElement("img");
+      img.alt = "Dr. Nadia Ammari";
+      aboutSec.prepend(img);
+    }
+    const customImg = (typeof st !== "undefined" && st && (st.aboutImg || st.doctorImg || st.photo))
+      ? (st.aboutImg || st.doctorImg || st.photo).trim()
+      : "";
+    if (!img.getAttribute("src") || img.getAttribute("src").trim() === "") {
+      img.src = customImg || NADIA_IMG;
+    }
+    img.onerror = function() {
+      this.onerror = null;
+      this.src = NADIA_IMG;
+    };
+
+    // التأكد من وجود نص السيرة الذاتية للدكتورة ناديا بالفرنسية
+    const hasBioText = Array.from(aboutSec.querySelectorAll("h1, h2, h3, p")).some(el => {
+      const txt = (el.textContent || "").toLowerCase();
+      return txt.includes("nadia ammari") || txt.includes("biographie") || txt.includes("énergéticienne");
+    });
+
+    if (!hasBioText) {
+      const bioBox = document.createElement("div");
+      bioBox.id = "nadia-bio-restored";
+      bioBox.style.marginBottom = "1rem";
+      bioBox.innerHTML = `
+        <div style="font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; color:#1f4f3b; font-weight:700;">BIOGRAPHIE & APPROCHE</div>
+        <h2 style="margin:0.35rem 0 0.6rem; color:#13221b;">Nadia Ammari — Énergéticienne & Praticienne Holistique</h2>
+        <p style="margin:0 0 0.6rem; color:#2f463b; line-height:1.65;">
+          Praticienne spécialisée en soins énergétiques et thérapies manuelles, Nadia Ammari propose une approche globale qui dépasse le massage traditionnel en fusionnant plusieurs techniques dans chaque séance.
+        </p>
+        <p style="margin:0; color:#2f463b; line-height:1.65;">
+          Inspirée par ses racines marocaines, elle travaille avec des produits 100% naturels sans effets secondaires qu'elle développe et propose en France.
+        </p>
+      `;
+      aboutSec.prepend(bioBox);
+    }
+
+    // إصلاح صورة الشهادة إذا كانت فارغة أو مكسورة
+    const certImg = document.querySelector("#fr-cert-section img");
+    if (certImg) {
+      if (!certImg.getAttribute("src") || certImg.getAttribute("src").includes("photo-1589330694653-ded6ba6915c3")) {
+        certImg.src = (typeof st !== "undefined" && st && st.certImg && st.certImg.trim()) ? st.certImg.trim() : CERT_IMG;
+      }
+      certImg.onerror = function() {
+        this.onerror = null;
+        this.src = CERT_IMG;
+      };
+    }
+  }
+
+  function wireAllActionButtons() {
+    // ربط أي زر حجز أو طلب بفتح النافذة المنبثقة مباشرة
+    document.querySelectorAll("button, a").forEach(btn => {
+      if (btn.dataset.modalWired) return;
+      const txt = (btn.textContent || "").trim().toLowerCase();
+      const href = (btn.getAttribute("href") || "").trim();
+      const isBookBtn =
+        txt.includes("réserver") ||
+        txt.includes("commander") ||
+        txt.includes("حجز") ||
+        txt.includes("طلب") ||
+        href === "#booking";
+
+      if (isBookBtn && !btn.closest("#quick-modal-bg") && !btn.closest("#admin-panel")) {
+        btn.dataset.modalWired = "1";
+        btn.addEventListener("click", function(e) {
+          if (href === "#booking" || btn.tagName === "BUTTON") {
+            e.preventDefault();
+            if (typeof window.openBookingModal === "function") {
+              const cardTitle = btn.closest(".card")?.querySelector("h3")?.textContent?.trim();
+              window.openBookingModal(cardTitle || "Réservation / Commande Dr. Nadia Ammari");
+            }
+          }
+        });
+      }
+    });
+  }
+
+  const prevRenderMaster = window.render;
+  if (typeof prevRenderMaster === "function") {
+    window.render = function() {
+      prevRenderMaster.apply(this, arguments);
+      forceBrandHomeLinks();
+      restoreBioAndPhotoCleanly();
+      wireAllActionButtons();
+    };
+  }
+
+  function runAll() {
+    forceBrandHomeLinks();
+    restoreBioAndPhotoCleanly();
+    wireAllActionButtons();
+  }
+
+  setTimeout(runAll, 150);
+  setTimeout(runAll, 600);
 })();
 </script>
 

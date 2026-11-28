@@ -373,6 +373,66 @@
   </style>
   
 
+  <style id="home-bio-social-css">
+  .nadia-social-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+  .social-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    background: #1f4f3b;
+    color: #ffffff !important;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+  .social-pill:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+  .social-pill.outline {
+    background: #eef5f0;
+    color: #1f4f3b !important;
+    border: 1px solid #bdd3c5;
+  }
+  .home-promo-banner {
+    max-width: 1120px;
+    margin: 2rem auto 0;
+    padding: 1.3rem 1.4rem;
+    background: linear-gradient(135deg, #eef6f1 0%, #ffffff 100%);
+    border: 1px solid #bfd7c8;
+    border-radius: 18px;
+    display: grid;
+    gap: 0.7rem;
+    box-shadow: 0 8px 24px rgba(24, 58, 43, 0.05);
+  }
+  .home-promo-banner h3 {
+    margin: 0;
+    color: #1f4f3b;
+    font-size: 1.15rem;
+  }
+  .home-promo-banner p {
+    margin: 0;
+    color: #384e43;
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+  .home-promo-actions {
+    display: flex;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    margin-top: 0.25rem;
+  }
+</style>
+
+
   <style id="distinct-multipage-css">
     
       .hero, #mp-quick-links, #about, #services, #booking, #custom-sections { display: none !important; }
@@ -383,19 +443,6 @@
       color: #ffffff !important;
       padding: 0.35rem 0.8rem;
       border-radius: 999px;
-    }
-    .mp-header-strip {
-      max-width: 1120px;
-      margin: 1.2rem auto 0;
-      padding: 0.85rem 1.2rem;
-      background: #f2f8f4;
-      border: 1px solid #cfe0d5;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
     }
   </style>
   
@@ -423,11 +470,6 @@
 
   <main>
 
-    <div class="mp-header-strip" id="mp-header-strip">
-      <strong>صفحة مستقلة: produits</strong>
-      <a href="index.html" class="btn btn-outline btn-sm">← العودة إلى الصفحة الرئيسية</a>
-    </div>
-    
     <section class="hero" style="border-bottom:none;">
       <div class="container hero-grid">
         <div>
@@ -563,6 +605,13 @@
           <div class="g2">
             <div><label>واتساب (دولي بدون +)</label><input id="a-wa" /></div>
             <div><label>رابط الدفع البنكي (Bank Payment Link)</label><input id="a-bank" type="url" placeholder="https://..." /></div>
+
+<div id="admin-social-fields" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:0.6rem; margin-top:0.6rem; padding:0.75rem; background:#f2f8f4; border:1px solid #cfe0d5; border-radius:12px;">
+  <div><label>رابط تيك توك (TikTok URL)</label><input id="a-tiktok" type="url" placeholder="https://tiktok.com/@..." /></div>
+  <div><label>رابط فيسبوك (Facebook URL)</label><input id="a-fb" type="url" placeholder="https://facebook.com/..." /></div>
+  <div><label>رابط إنستغرام (Instagram URL)</label><input id="a-ig" type="url" placeholder="https://instagram.com/..." /></div>
+</div>
+
             <div><label>الهاتف</label><input id="a-ph" /></div>
           </div>
           <div class="g2">
@@ -1541,6 +1590,74 @@
     if (typeof render === "function") render();
     enhanceAdminMediaControls();
   }, 150);
+})();
+</script>
+
+
+<script id="home-bio-social-js">
+(function() {
+  function syncSocialFieldsToAdmin() {
+    if (typeof st === "undefined" || !st) return;
+    const tk = document.getElementById("a-tiktok");
+    const fb = document.getElementById("a-fb");
+    const ig = document.getElementById("a-ig");
+    if (tk && !tk.dataset.bound) {
+      tk.value = st.tiktokUrl || "";
+      tk.addEventListener("input", () => { st.tiktokUrl = tk.value.trim(); });
+      tk.dataset.bound = "1";
+    }
+    if (fb && !fb.dataset.bound) {
+      fb.value = st.facebookUrl || "";
+      fb.addEventListener("input", () => { st.facebookUrl = fb.value.trim(); });
+      fb.dataset.bound = "1";
+    }
+    if (ig && !ig.dataset.bound) {
+      ig.value = st.instagramUrl || "";
+      ig.addEventListener("input", () => { st.instagramUrl = ig.value.trim(); });
+      ig.dataset.bound = "1";
+    }
+  }
+
+  function renderSocialBarInAbout() {
+    if (typeof st === "undefined" || !st) return;
+    const aboutSec = document.getElementById("about");
+    if (!aboutSec) return;
+
+    let bar = document.getElementById("nadia-social-bar");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "nadia-social-bar";
+      bar.className = "nadia-social-bar";
+      const targetContainer = aboutSec.querySelector(".about-text, .container, div") || aboutSec;
+      targetContainer.appendChild(bar);
+    }
+
+    const waNum = (st.whatsapp || "33655565852").replace(/[^0-9]/g, "");
+    const links = [
+      { label: "WhatsApp", url: waNum ? "https://wa.me/" + waNum : "", cls: "social-pill" },
+      { label: "TikTok", url: (st.tiktokUrl || "").trim(), cls: "social-pill outline" },
+      { label: "Facebook", url: (st.facebookUrl || "").trim(), cls: "social-pill outline" },
+      { label: "Instagram", url: (st.instagramUrl || "").trim(), cls: "social-pill outline" }
+    ].filter(x => x.url);
+
+    bar.innerHTML = links.map(l =>
+      `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="${l.cls}">${l.label}</a>`
+    ).join("");
+  }
+
+  const prevRender = window.render;
+  if (typeof prevRender === "function") {
+    window.render = function() {
+      prevRender.apply(this, arguments);
+      syncSocialFieldsToAdmin();
+      renderSocialBarInAbout();
+    };
+  }
+
+  setTimeout(() => {
+    syncSocialFieldsToAdmin();
+    renderSocialBarInAbout();
+  }, 200);
 })();
 </script>
 

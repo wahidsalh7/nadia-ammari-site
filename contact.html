@@ -667,33 +667,31 @@
 </style>
 
 
-<style id="bio-side-footer-social-css">
-  /* جعل صورة الدكتورة ناديا بجانب السيرة الذاتية على الشاشات الكبيرة والمتوسطة */
+
+<style id="fast-layout-css">
   .nadia-bio-flex-row {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: flex-start !important;
-    gap: 1.5rem !important;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1.5rem;
   }
   .nadia-bio-photo-col {
-    flex: 0 0 320px !important;
-    max-width: 100% !important;
+    flex: 0 0 320px;
+    max-width: 100%;
   }
   .nadia-bio-content-col {
-    flex: 1 1 360px !important;
-    min-width: 260px !important;
+    flex: 1 1 360px;
+    min-width: 260px;
   }
   #about img[data-nadia-portrait="1"] {
-    width: 100% !important;
-    max-width: 320px !important;
-    border-radius: 16px !important;
-    object-fit: cover !important;
-    display: block !important;
+    width: 100%;
+    max-width: 320px;
+    border-radius: 16px;
+    object-fit: cover;
+    display: block;
   }
-
-  /* إخفاء شريط السوشيال إذا بقي داخل #about ونقله إلى أسفل الصفحة (الفوتر) */
   #about #nadia-social-bar {
-    display: none !important;
+    display: none;
   }
   .footer-social-row {
     display: flex;
@@ -2521,18 +2519,22 @@ Sans effets secondaires, en vente en France.") ||
 </script>
 
 
-<script id="bio-side-footer-social-js">
+
+<script id="fast-layout-js">
 (function() {
-  function arrangeBioSideBySideAndFooterSocial() {
+  if (window.__fastLayoutApplied) return;
+  window.__fastLayoutApplied = true;
+
+  function applyOnce() {
     const aboutSec = document.getElementById("about");
-    if (aboutSec) {
-      let row = aboutSec.querySelector(".nadia-bio-flex-row");
+    if (aboutSec && !aboutSec.dataset.sideDone) {
       const portrait = aboutSec.querySelector('img[data-nadia-portrait="1"]') || aboutSec.querySelector("img");
       const pillars = document.getElementById("fr-pillars-grid");
       const openBtn = document.getElementById("fr-open-booking-bar");
 
-      if (!row && portrait) {
-        row = document.createElement("div");
+      if (portrait) {
+        aboutSec.dataset.sideDone = "1";
+        const row = document.createElement("div");
         row.className = "nadia-bio-flex-row";
 
         const photoCol = document.createElement("div");
@@ -2541,74 +2543,54 @@ Sans effets secondaires, en vente en France.") ||
         const contentCol = document.createElement("div");
         contentCol.className = "nadia-bio-content-col";
 
-        // نقل العناصر الموجودة داخل #about إلى العمود النصي ثم وضع الصورة في العمود الجانبي
-        const existingChildren = Array.from(aboutSec.children).filter(c => c.tagName !== "STYLE" && c.tagName !== "SCRIPT");
-        existingChildren.forEach(child => {
-          if (child === portrait) return;
-          if (child.id === "nadia-social-bar") {
-            child.style.display = "none";
-            return;
-          }
-          contentCol.appendChild(child);
+        const nodes = Array.from(aboutSec.childNodes).filter(n =>
+          !(n.nodeType === 1 && (n.tagName === "STYLE" || n.tagName === "SCRIPT"))
+        );
+
+        nodes.forEach(node => {
+          if (node === portrait) return;
+          if (node.nodeType === 1 && node.id === "nadia-social-bar") return;
+          contentCol.appendChild(node);
         });
 
         photoCol.appendChild(portrait);
         row.appendChild(photoCol);
         row.appendChild(contentCol);
         aboutSec.appendChild(row);
-      }
 
-      if (row) {
-        const contentCol = row.querySelector(".nadia-bio-content-col");
-        if (contentCol) {
-          if (pillars && pillars.parentElement !== contentCol) contentCol.appendChild(pillars);
-          if (openBtn && openBtn.parentElement !== contentCol) contentCol.appendChild(openBtn);
-        }
+        if (pillars && pillars.parentElement !== contentCol) contentCol.appendChild(pillars);
+        if (openBtn && openBtn.parentElement !== contentCol) contentCol.appendChild(openBtn);
       }
     }
 
-    // بناء أزرار السوشيال ميديا (واتساب، تيك توك، فيسبوك، إنستغرام) في أسفل الصفحة داخل footer
     const footerEl = document.querySelector("footer");
-    if (footerEl && typeof st !== "undefined" && st) {
-      let fSocial = document.getElementById("footer-social-bar");
-      if (!fSocial) {
-        fSocial = document.createElement("div");
-        fSocial.id = "footer-social-bar";
-        fSocial.className = "footer-social-row";
-        footerEl.prepend(fSocial);
-      }
+    if (footerEl && !footerEl.dataset.socialDone && typeof st !== "undefined" && st) {
+      footerEl.dataset.socialDone = "1";
+      const fSocial = document.createElement("div");
+      fSocial.id = "footer-social-bar";
+      fSocial.className = "footer-social-row";
 
       const waNum = String(st.whatsapp || st.phone || "33655565852").replace(/[^0-9]/g, "");
-      const items = [
+      const links = [
         { label: "WhatsApp", url: waNum ? "https://wa.me/" + waNum : "", cls: "social-pill" },
         { label: "TikTok", url: String(st.tiktokUrl || "").trim(), cls: "social-pill outline" },
         { label: "Facebook", url: String(st.facebookUrl || "").trim(), cls: "social-pill outline" },
         { label: "Instagram", url: String(st.instagramUrl || "").trim(), cls: "social-pill outline" }
       ].filter(x => x.url);
 
-      fSocial.innerHTML = items.map(it =>
-        '<a href="' + it.url + '" target="_blank" rel="noopener noreferrer" class="' + it.cls + '">' + it.label + '</a>'
+      fSocial.innerHTML = links.map(l =>
+        '<a href="' + l.url + '" target="_blank" rel="noopener noreferrer" class="' + l.cls + '">' + l.label + '</a>'
       ).join("");
-    }
-  }
 
-  const obs = new MutationObserver(() => {
-    arrangeBioSideBySideAndFooterSocial();
-  });
-
-  function bootLayoutFix() {
-    arrangeBioSideBySideAndFooterSocial();
-    if (document.body) {
-      obs.observe(document.body, { childList: true, subtree: true });
+      footerEl.prepend(fSocial);
     }
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", bootLayoutFix);
+    document.addEventListener("DOMContentLoaded", () => setTimeout(applyOnce, 120));
   } else {
-    bootLayoutFix();
+    setTimeout(applyOnce, 120);
   }
-  setTimeout(arrangeBioSideBySideAndFooterSocial, 400);
 })();
 </script>
 

@@ -1004,5 +1004,96 @@
 })();
 </script>
 
+
+<script id="direct-modal-trigger-js">
+(function() {
+  document.addEventListener("click", function(e) {
+    const btn = e.target && e.target.closest ? e.target.closest("[data-pick]") : null;
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const raw = btn.getAttribute("data-pick") || "";
+    const cleaned = raw.replace(/^['"]|['"]$/g, "");
+    const sel = document.getElementById("b-item");
+    if (sel && cleaned) {
+      const exists = Array.from(sel.options).some(o => o.value === cleaned);
+      if (!exists) {
+        const opt = document.createElement("option");
+        opt.value = cleaned;
+        opt.textContent = cleaned;
+        sel.appendChild(opt);
+      }
+      sel.value = cleaned;
+    }
+    const bg = document.getElementById("quick-modal-bg");
+    const itemLabelEl = document.getElementById("qm-item-label");
+    const contactLabelEl = document.getElementById("qm-contact-label");
+    const titleEl = document.getElementById("qm-title");
+    const bankBox = document.getElementById("qm-bank-box");
+    const bankTitle = document.getElementById("qm-bank-title");
+    const bankUrlEl = document.getElementById("qm-bank-url");
+    const bankOpen = document.getElementById("qm-bank-open");
+    const bankCopy = document.getElementById("qm-bank-copy");
+    const submitBtn = document.getElementById("qm-submit");
+    const statusEl = document.getElementById("qm-status");
+
+    const isAr = (typeof st !== "undefined" && st && st.lang === "ar");
+    if (titleEl) {
+      titleEl.textContent = isAr ? "إتمام الحجز أو الطلب ومعلومات التحويل" : "Réservation / Commande & Paiement Bancaire";
+    }
+    if (itemLabelEl) {
+      itemLabelEl.textContent = cleaned;
+    }
+    if (contactLabelEl && typeof st !== "undefined" && st) {
+      contactLabelEl.textContent = [st.address, st.hours, st.phone].filter(Boolean).join(" • ");
+    }
+
+    const adminBankVal = (document.getElementById("a-bank")?.value || "").trim();
+    const stateBankVal = (typeof st !== "undefined" && st && st.bankPaymentUrl ? st.bankPaymentUrl : "").trim();
+    const bUrl = stateBankVal || adminBankVal;
+
+    if (bankBox && bankUrlEl && bankOpen) {
+      if (bUrl) {
+        bankBox.classList.add("active");
+        if (bankTitle) bankTitle.textContent = isAr ? "حساب / رابط التحويل البنكي" : "Compte / Lien de Virement Bancaire";
+        bankUrlEl.textContent = bUrl;
+        bankOpen.href = bUrl;
+        bankOpen.textContent = isAr ? "فتح رابط التحويل البنكي" : "Ouvrir le lien bancaire";
+        if (bankCopy) {
+          bankCopy.textContent = isAr ? "نسخ الرابط" : "Copier le lien";
+          bankCopy.onclick = () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(bUrl).catch(() => {});
+            }
+            bankCopy.textContent = isAr ? "تم النسخ ✓" : "Copié ✓";
+            setTimeout(() => { bankCopy.textContent = isAr ? "نسخ الرابط" : "Copier le lien"; }, 1800);
+          };
+        }
+      } else {
+        bankBox.classList.remove("active");
+        bankOpen.href = "#";
+      }
+    }
+
+    if (submitBtn) {
+      submitBtn.textContent = isAr ? "تأكيد وإرسال عبر واتساب" : "Confirmer & Envoyer sur WhatsApp";
+    }
+    if (statusEl) {
+      statusEl.style.display = "none";
+      statusEl.textContent = "";
+    }
+
+    if (bg) {
+      bg.classList.add("open");
+      bg.setAttribute("aria-hidden", "false");
+      setTimeout(() => {
+        const n = document.getElementById("qm-name");
+        if (n) n.focus();
+      }, 120);
+    }
+  }, true);
+})();
+</script>
+
 </body>
 </html>

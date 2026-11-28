@@ -7,9 +7,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f5f0e8; --surface: #ffffff; --surface-alt: #ebe3d5;
-      --dark: #181512; --ink: #1e1a17; --muted: #686058;
-      --accent: #5e4b3a; --line: rgba(30,26,23,0.12); --radius: 16px;
+      --bg: #fbfaf7;
+      --surface: #ffffff;
+      --surface-soft: #f2f6f2;
+      --ink: #1b2822;
+      --muted: #55665e;
+      --line: #dde5df;
+      --accent: #2f5d46;
+      --accent-soft: #e6efe9;
+      --warm: #9e7b56;
+      --dark: #16241d;
+      --radius: 18px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -76,6 +84,20 @@
     .row-item { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.75rem; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
     .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
     @media (max-width: 600px) { .g2 { grid-template-columns: 1fr; } }
+  
+    body { background: linear-gradient(180deg, #f5f9f6 0%, var(--bg) 220px, var(--bg) 100%); }
+    header { background: rgba(251, 250, 247, 0.92); backdrop-filter: blur(8px); }
+    .hero { background: linear-gradient(135deg, #f2f7f4 0%, #fbfaf7 58%, #f6f2ec 100%); }
+    .kicker { color: var(--accent); }
+    .btn { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .btn:hover { opacity: 0.92; }
+    .btn-outline { background: transparent; color: var(--accent); border-color: #b8cbc0; }
+    .pill.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .badge { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .bank-pay-box { margin-top: 0.5rem; padding: 1rem; border-radius: 14px; background: var(--surface-soft); border: 1px dashed #9eb8a9; display: grid; gap: 0.55rem; }
+    .bank-pay-title { font-weight: 700; color: var(--accent); font-size: 0.95rem; }
+    .bank-pay-note { font-size: 0.88rem; color: var(--muted); }
+
   </style>
 </head>
 <body>
@@ -164,6 +186,11 @@
           <div><strong>Adresse:</strong> <span id="inf-addr"></span></div>
           <div><strong>Horaires:</strong> <span id="inf-hrs"></span></div>
           <div><strong>Téléphone:</strong> <span id="inf-ph"></span></div>
+          <div class="bank-pay-box" id="bank-pay-box">
+            <div class="bank-pay-title" id="bank-pay-title">Paiement par virement / lien bancaire — الدفع عبر الحساب البنكي</div>
+            <div class="bank-pay-note" id="bank-pay-desc">يمكنك إضافة رابط الدفع البنكي الخاص بناديا من لوحة التحكم ليظهر زر الدفع المباشر هنا.</div>
+            <a id="bank-pay-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="display:none; justify-self:start;">Procéder au paiement bancaire / الدفع البنكي</a>
+          </div>
         </div>
         <form class="b-form" id="b-form">
           <div><label data-i18n="lName">Nom</label><input type="text" id="b-name" required /></div>
@@ -214,6 +241,7 @@
           <div><label>المنتجات الطبيعية المغربية</label><textarea id="a-aher" rows="2"></textarea></div>
           <div class="g2">
             <div><label>واتساب (دولي بدون +)</label><input id="a-wa" /></div>
+            <div><label>رابط الدفع البنكي (Bank Payment Link)</label><input id="a-bank" type="url" placeholder="https://..." /></div>
             <div><label>الهاتف</label><input id="a-ph" /></div>
           </div>
           <div class="g2">
@@ -314,13 +342,81 @@
       }
     };
 
+    const SB_URL = "https://nwbzfpcdheqjuubpndep.supabase.co";
+    const SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im53YnpmcGNkaGVxanV1YnBuZGVwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUyMzU2MjUsImV4cCI6MjExMDgxMTYyNX0.mRfcmXBhDgWfDVQjOQgnx77mcdGNZHv5pX_znZlo5iY";
+    const SB_HEADERS = {
+      "apikey": SB_ANON,
+      "Authorization": "Bearer " + SB_ANON,
+      "Content-Type": "application/json"
+    };
+    const SITE_CLOUD_ID = "nadia-ammari-france";
+    const MEDIA_BUCKET = "nadia-media";
+
     let st = JSON.parse(localStorage.getItem(KEY) || "null") || structuredClone(window.SITE_DEFAULT);
     let catFilter = "ALL";
-    const save = () => localStorage.setItem(KEY, JSON.stringify(st));
 
-    function readImg(inp, cb) {
+    async function pushStateToCloud(nextState) {
+      try {
+        await fetch(SB_URL + "/rest/v1/nadia_site_state?on_conflict=id", {
+          method: "POST",
+          headers: { ...SB_HEADERS, "Prefer": "resolution=merge-duplicates,return=minimal" },
+          body: JSON.stringify({
+            id: SITE_CLOUD_ID,
+            state: nextState,
+            updated_at: new Date().toISOString()
+          })
+        });
+      } catch (err) {
+        console.warn("تعذر المزامنة الفورية مع السحابة:", err);
+      }
+    }
+
+    async function pullStateFromCloud() {
+      try {
+        const res = await fetch(SB_URL + "/rest/v1/nadia_site_state?id=eq." + encodeURIComponent(SITE_CLOUD_ID) + "&select=state", {
+          headers: SB_HEADERS
+        });
+        if (!res.ok) return;
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows[0] && rows[0].state && Object.keys(rows[0].state).length > 0) {
+          st = { ...structuredClone(window.SITE_DEFAULT), ...rows[0].state };
+          localStorage.setItem(KEY, JSON.stringify(st));
+          render();
+        }
+      } catch (err) {
+        console.warn("تعذر جلب أحدث نسخة من السحابة:", err);
+      }
+    }
+
+    const save = () => {
+      localStorage.setItem(KEY, JSON.stringify(st));
+      pushStateToCloud(st);
+    };
+
+    async function readImg(inp, cb) {
       const f = inp.files && inp.files[0];
       if (!f) return;
+      const safeName = (f.name || "file").replace(/[^a-zA-Z0-9._-]/g, "_");
+      const path = Date.now() + "-" + Math.random().toString(36).slice(2, 8) + "-" + safeName;
+      try {
+        const upRes = await fetch(SB_URL + "/storage/v1/object/" + MEDIA_BUCKET + "/" + encodeURIComponent(path), {
+          method: "POST",
+          headers: {
+            "apikey": SB_ANON,
+            "Authorization": "Bearer " + SB_ANON,
+            "Content-Type": f.type || "application/octet-stream",
+            "x-upsert": "true"
+          },
+          body: f
+        });
+        if (upRes.ok) {
+          const publicUrl = SB_URL + "/storage/v1/object/public/" + MEDIA_BUCKET + "/" + path;
+          cb(publicUrl);
+          return;
+        }
+      } catch (err) {
+        console.warn("فشل رفع الملف إلى Storage، سيتم التحويل المحلي:", err);
+      }
       const r = new FileReader();
       r.onload = e => cb(e.target.result);
       r.readAsDataURL(f);
@@ -389,7 +485,7 @@
     window.pickItem = v => { document.getElementById("b-item").value = v; };
 
     function syncAdm() {
-      const map = { "a-brand":"brand","a-sub":"sub","a-htitle":"heroTitle","a-hdesc":"heroDesc","a-himg":"heroImg","a-nimg":"nadiaImg","a-atitle":"aboutTitle","a-abio":"aboutBio","a-aher":"aboutHeritage","a-wa":"whatsapp","a-ph":"phone","a-addr":"address","a-hrs":"hours" };
+      const map = { "a-brand":"brand","a-sub":"sub","a-htitle":"heroTitle","a-hdesc":"heroDesc","a-himg":"heroImg","a-nimg":"nadiaImg","a-atitle":"aboutTitle","a-abio":"aboutBio","a-aher":"aboutHeritage","a-wa":"whatsapp","a-bank":"bankPaymentUrl","a-ph":"phone","a-addr":"address","a-hrs":"hours" };
       Object.entries(map).forEach(([id, k]) => document.getElementById(id).value = st[k] || "");
 
       const drawList = (id, arr, labelFn, delFn) => {
@@ -419,11 +515,11 @@
     });
 
     [["u-himg","a-himg"],["u-nimg","a-nimg"],["u-simg","s-img"],["u-pimg","p-img"],["u-cimg","c-i"]].forEach(([u,t]) => {
-      document.getElementById(u).onchange = e => readImg(e.target, url => document.getElementById(t).value = url);
+      document.getElementById(u).onchange = async e => { await readImg(e.target, url => { document.getElementById(t).value = url; }); };
     });
 
     document.getElementById("save-gen").onclick = () => {
-      const map = { "a-brand":"brand","a-sub":"sub","a-htitle":"heroTitle","a-hdesc":"heroDesc","a-himg":"heroImg","a-nimg":"nadiaImg","a-atitle":"aboutTitle","a-abio":"aboutBio","a-aher":"aboutHeritage","a-wa":"whatsapp","a-ph":"phone","a-addr":"address","a-hrs":"hours" };
+      const map = { "a-brand":"brand","a-sub":"sub","a-htitle":"heroTitle","a-hdesc":"heroDesc","a-himg":"heroImg","a-nimg":"nadiaImg","a-atitle":"aboutTitle","a-abio":"aboutBio","a-aher":"aboutHeritage","a-wa":"whatsapp","a-bank":"bankPaymentUrl","a-ph":"phone","a-addr":"address","a-hrs":"hours" };
       Object.entries(map).forEach(([id, k]) => st[k] = document.getElementById(id).value.trim());
       save(); render(); alert("تم الحفظ!");
     };
@@ -471,13 +567,33 @@
       st = structuredClone(window.SITE_DEFAULT); save(); render();
     };
 
-    document.getElementById("b-form").onsubmit = e => {
+    document.getElementById("b-form").onsubmit = async e => {
+      try {
+        const payload = {
+          client_name: (document.getElementById("b-name")?.value || "").trim(),
+          client_contact: (document.getElementById("b-phone")?.value || "").trim(),
+          service_name: (document.getElementById("b-item")?.value || "").trim(),
+          booking_date: (document.getElementById("b-date")?.value || "").trim(),
+          notes: (document.getElementById("b-notes")?.value || "").trim(),
+          status: "pending"
+        };
+        if (payload.client_name && payload.client_contact) {
+          await fetch(SB_URL + "/rest/v1/nadia_bookings", {
+            method: "POST",
+            headers: { ...SB_HEADERS, "Prefer": "return=minimal" },
+            body: JSON.stringify(payload)
+          });
+        }
+      } catch (err) {
+        console.warn("تعذر حفظ الحجز في قاعدة البيانات:", err);
+      }
       e.preventDefault();
       const txt = encodeURIComponent(`Bonjour ${st.brand}\nNom: ${document.getElementById("b-name").value}\nTél: ${document.getElementById("b-phone").value}\nDemande: ${document.getElementById("b-item").value}\nDate: ${document.getElementById("b-date").value}\nNotes: ${document.getElementById("b-notes").value}`);
       window.open(`https://wa.me/${st.whatsapp}?text=${txt}`, "_blank");
     };
 
     render();
+    pullStateFromCloud();
   </script>
 </body>
 </html>

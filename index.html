@@ -259,9 +259,9 @@
           <div><strong>Adresse:</strong> <span id="inf-addr"></span></div>
           <div><strong>Horaires:</strong> <span id="inf-hrs"></span></div>
           <div><strong>Téléphone:</strong> <span id="inf-ph"></span></div>
-          <div class="bank-pay-box" id="bank-pay-box">
+          <div class="bank-pay-box" id="bank-pay-box" style="display:none;">
             <div class="bank-pay-title" id="bank-pay-title">Paiement par virement / lien bancaire — الدفع عبر الحساب البنكي</div>
-            <div class="bank-pay-note" id="bank-pay-desc">يمكنك إضافة رابط الدفع البنكي الخاص بناديا من لوحة التحكم ليظهر زر الدفع المباشر هنا.</div>
+            <div class="bank-pay-note" id="bank-pay-desc">إتمام الدفع عبر الرابط البنكي المباشر لتأكيد الحجز أو الطلب.</div>
             <a id="bank-pay-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="display:none; justify-self:start;">Procéder au paiement bancaire / الدفع البنكي</a>
           </div>
         </div>
@@ -555,7 +555,32 @@
       syncAdm();
     }
 
-    window.pickItem = v => { document.getElementById("b-item").value = v; };
+    window.pickItem = v => {
+      const sel = document.getElementById("b-item");
+      if (sel) {
+        const exists = Array.from(sel.options).some(o => o.value === v);
+        if (!exists && v) {
+          const opt = document.createElement("option");
+          opt.value = v;
+          opt.textContent = v;
+          sel.appendChild(opt);
+        }
+        sel.value = v;
+      }
+      const bookingSec = document.getElementById("booking");
+      if (bookingSec) {
+        bookingSec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      const formEl = document.getElementById("b-form");
+      if (formEl) {
+        formEl.style.boxShadow = "0 0 0 3px rgba(31, 79, 59, 0.25)";
+        setTimeout(() => { formEl.style.boxShadow = ""; }, 1800);
+      }
+      const nameInput = document.getElementById("b-name");
+      if (nameInput) {
+        setTimeout(() => nameInput.focus({ preventScroll: true }), 350);
+      }
+    };
 
     function syncAdm() {
       const map = { "a-brand":"brand","a-sub":"sub","a-htitle":"heroTitle","a-hdesc":"heroDesc","a-himg":"heroImg","a-nimg":"nadiaImg","a-atitle":"aboutTitle","a-abio":"aboutBio","a-aher":"aboutHeritage","a-wa":"whatsapp","a-bank":"bankPaymentUrl","a-ph":"phone","a-addr":"address","a-hrs":"hours" };
@@ -578,7 +603,14 @@
     }
 
     document.querySelectorAll(".lang-btn").forEach(b => b.onclick = () => { st.lang = b.dataset.lang; save(); render(); });
-    document.getElementById("open-adm").onclick = () => document.getElementById("adm-bg").classList.add("open");
+    document.getElementById("open-adm").onclick = () => {
+      const code = prompt("أدخل رمز الدخول للوحة التحكم / Code PIN Admin:");
+      if (code !== "1993") {
+        if (code !== null) alert("رمز الدخول غير صحيح.");
+        return;
+      }
+      document.getElementById("adm-bg").classList.add("open");
+    };
     document.getElementById("close-adm").onclick = () => document.getElementById("adm-bg").classList.remove("open");
     document.querySelectorAll(".t-btn").forEach(b => b.onclick = () => {
       document.querySelectorAll(".t-btn").forEach(x => x.classList.remove("active"));

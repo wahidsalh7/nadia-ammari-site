@@ -285,6 +285,53 @@
   }
 </style>
 
+
+<style id="cards-media-admin-css">
+  .card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card-img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 0.75rem;
+    background: #e9f2ec;
+    display: block;
+  }
+  .adm-item-box {
+    background: #f5f9f6;
+    border: 1px solid #cfe0d5;
+    border-radius: 14px;
+    padding: 0.85rem;
+    display: grid;
+    gap: 0.55rem;
+    margin-bottom: 0.75rem;
+  }
+  .adm-item-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.5rem;
+  }
+  .adm-img-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .adm-thumb {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #c6dacd;
+    background: #fff;
+  }
+</style>
+
 </head>
 <body>
   <header>
@@ -1229,6 +1276,178 @@
       window.closeBookingModal();
     }
   });
+})();
+</script>
+
+
+<script id="default-cards-media-js">
+(function() {
+  const DEFAULT_SERVICE_IMGS = [
+    "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=80"
+  ];
+  const DEFAULT_PRODUCT_IMGS = [
+    "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=80"
+  ];
+
+  function applyDefaultImagesToState() {
+    if (typeof st === "undefined" || !st) return;
+    let changed = false;
+    if (Array.isArray(st.services)) {
+      st.services.forEach((s, idx) => {
+        if (!s.img || !String(s.img).trim()) {
+          s.img = DEFAULT_SERVICE_IMGS[idx % DEFAULT_SERVICE_IMGS.length];
+          changed = true;
+        }
+      });
+    }
+    if (Array.isArray(st.products)) {
+      st.products.forEach((p, idx) => {
+        if (!p.img || !String(p.img).trim()) {
+          p.img = DEFAULT_PRODUCT_IMGS[idx % DEFAULT_PRODUCT_IMGS.length];
+          changed = true;
+        }
+      });
+    }
+    return changed;
+  }
+
+  function enhanceAdminMediaControls() {
+    if (typeof st === "undefined" || !st) return;
+    const srvList = document.getElementById("a-srv-list");
+    const prdList = document.getElementById("a-prd-list");
+
+    if (srvList && Array.isArray(st.services)) {
+      srvList.innerHTML = "";
+      st.services.forEach((s, i) => {
+        const box = document.createElement("div");
+        box.className = "adm-item-box";
+        box.innerHTML = `
+          <div class="adm-item-grid">
+            <input type="text" value="${(s.name || "").replace(/"/g, "&quot;")}" placeholder="اسم الجلسة" data-s-idx="${i}" data-s-field="name" />
+            <input type="text" value="${(s.price || "").replace(/"/g, "&quot;")}" placeholder="السعر" data-s-idx="${i}" data-s-field="price" />
+            <input type="text" value="${(s.duration || "").replace(/"/g, "&quot;")}" placeholder="المدة" data-s-idx="${i}" data-s-field="duration" />
+            <input type="text" value="${(s.category || "").replace(/"/g, "&quot;")}" placeholder="التصنيف" data-s-idx="${i}" data-s-field="category" />
+          </div>
+          <input type="text" value="${(s.desc || "").replace(/"/g, "&quot;")}" placeholder="وصف الجلسة" data-s-idx="${i}" data-s-field="desc" />
+          <div class="adm-img-row">
+            ${s.img ? `<img src="${s.img}" class="adm-thumb" alt="">` : ""}
+            <input type="url" style="flex:1; min-width:180px;" value="${(s.img || "").replace(/"/g, "&quot;")}" placeholder="رابط صورة الجلسة" data-s-idx="${i}" data-s-field="img" />
+            <button type="button" class="btn btn-outline btn-sm" data-upload-target="service:${i}">رفع صورة</button>
+            <button type="button" class="btn btn-outline btn-sm" data-del-srv="${i}">حذف</button>
+          </div>
+        `;
+        srvList.appendChild(box);
+      });
+    }
+
+    if (prdList && Array.isArray(st.products)) {
+      prdList.innerHTML = "";
+      st.products.forEach((p, i) => {
+        const box = document.createElement("div");
+        box.className = "adm-item-box";
+        box.innerHTML = `
+          <div class="adm-item-grid">
+            <input type="text" value="${(p.name || "").replace(/"/g, "&quot;")}" placeholder="اسم المنتج" data-p-idx="${i}" data-p-field="name" />
+            <input type="text" value="${(p.price || "").replace(/"/g, "&quot;")}" placeholder="السعر" data-p-idx="${i}" data-p-field="price" />
+          </div>
+          <input type="text" value="${(p.desc || "").replace(/"/g, "&quot;")}" placeholder="وصف المنتج" data-p-idx="${i}" data-p-field="desc" />
+          <div class="adm-img-row">
+            ${p.img ? `<img src="${p.img}" class="adm-thumb" alt="">` : ""}
+            <input type="url" style="flex:1; min-width:180px;" value="${(p.img || "").replace(/"/g, "&quot;")}" placeholder="رابط صورة المنتج" data-p-idx="${i}" data-p-field="img" />
+            <button type="button" class="btn btn-outline btn-sm" data-upload-target="product:${i}">رفع صورة</button>
+            <button type="button" class="btn btn-outline btn-sm" data-del-prd="${i}">حذف</button>
+          </div>
+        `;
+        prdList.appendChild(box);
+      });
+    }
+  }
+
+  document.addEventListener("input", function(e) {
+    const t = e.target;
+    if (!t || typeof st === "undefined" || !st) return;
+    if (t.dataset && t.dataset.sIdx !== undefined) {
+      const idx = Number(t.dataset.sIdx);
+      const fld = t.dataset.sField;
+      if (st.services && st.services[idx] && fld) {
+        st.services[idx][fld] = t.value;
+      }
+    } else if (t.dataset && t.dataset.pIdx !== undefined) {
+      const idx = Number(t.dataset.pIdx);
+      const fld = t.dataset.pField;
+      if (st.products && st.products[idx] && fld) {
+        st.products[idx][fld] = t.value;
+      }
+    }
+  });
+
+  document.addEventListener("click", function(e) {
+    const delSrv = e.target && e.target.closest ? e.target.closest("[data-del-srv]") : null;
+    if (delSrv && typeof st !== "undefined" && Array.isArray(st.services)) {
+      const idx = Number(delSrv.getAttribute("data-del-srv"));
+      st.services.splice(idx, 1);
+      if (typeof render === "function") render();
+      enhanceAdminMediaControls();
+      return;
+    }
+    const delPrd = e.target && e.target.closest ? e.target.closest("[data-del-prd]") : null;
+    if (delPrd && typeof st !== "undefined" && Array.isArray(st.products)) {
+      const idx = Number(delPrd.getAttribute("data-del-prd"));
+      st.products.splice(idx, 1);
+      if (typeof render === "function") render();
+      enhanceAdminMediaControls();
+      return;
+    }
+    const upBtn = e.target && e.target.closest ? e.target.closest("[data-upload-target]") : null;
+    if (upBtn) {
+      const targetSpec = upBtn.getAttribute("data-upload-target");
+      const fileInp = document.createElement("input");
+      fileInp.type = "file";
+      fileInp.accept = "image/*";
+      fileInp.onchange = async () => {
+        const file = fileInp.files && fileInp.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = String(reader.result || "");
+          const [kind, idxStr] = targetSpec.split(":");
+          const idx = Number(idxStr);
+          if (kind === "service" && st.services && st.services[idx]) {
+            st.services[idx].img = dataUrl;
+          } else if (kind === "product" && st.products && st.products[idx]) {
+            st.products[idx].img = dataUrl;
+          }
+          if (typeof render === "function") render();
+          enhanceAdminMediaControls();
+        };
+        reader.readAsDataURL(file);
+      };
+      fileInp.click();
+    }
+  });
+
+  const origRender = window.render;
+  if (typeof origRender === "function") {
+    window.render = function() {
+      applyDefaultImagesToState();
+      origRender.apply(this, arguments);
+      enhanceAdminMediaControls();
+    };
+  }
+
+  setTimeout(() => {
+    applyDefaultImagesToState();
+    if (typeof render === "function") render();
+    enhanceAdminMediaControls();
+  }, 150);
 })();
 </script>
 

@@ -1,203 +1,75 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Nays Massage — Dr. Nadia Ammari</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#f7faf8;color:#1d3329;line-height:1.6}
-header{background:#ffffff;border-bottom:1px solid #dce9e1;padding:0.9rem 1.2rem;position:sticky;top:0;z-index:20}
-.hdr{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.8rem}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#f7faf8;color:#1d3329;line-height:1.6}
+header{background:#fff;border-bottom:1px solid #dce9e1;padding:.9rem 1.2rem;position:sticky;top:0;z-index:20}
+.hdr{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem}
 .brand{font-weight:800;font-size:1.1rem;color:#1f4f3b;text-decoration:none}
-.nav{display:flex;flex-wrap:wrap;gap:0.55rem}
-.nav a{text-decoration:none;color:#274739;font-size:0.88rem;font-weight:600;padding:0.35rem 0.7rem;border-radius:8px;background:#eef5f0}
-.nav a.active,.nav a:hover{background:#1f4f3b;color:#ffffff}
+.nav{display:flex;flex-wrap:wrap;gap:.55rem}
+.nav a{text-decoration:none;color:#274739;font-size:.88rem;font-weight:600;padding:.35rem .7rem;border-radius:8px;background:#eef5f0}
+.nav a.active,.nav a:hover{background:#1f4f3b;color:#fff}
 main{max-width:1100px;margin:0 auto;padding:1.5rem 1.2rem}
-.hero{background:#ffffff;border:1px solid #dce9e1;border-radius:18px;padding:1.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;align-items:center}
+.hero{background:#fff;border:1px solid #dce9e1;border-radius:18px;padding:1.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;align-items:center}
 .hero img{width:100%;height:300px;object-fit:cover;border-radius:14px;display:block}
-.btn{display:inline-block;background:#1f4f3b;color:#ffffff;text-decoration:none;border:none;padding:0.62rem 1.15rem;border-radius:10px;font-weight:600;cursor:pointer;font-size:0.9rem}
+.btn{display:inline-block;background:#1f4f3b;color:#fff;text-decoration:none;border:none;padding:.6rem 1.1rem;border-radius:10px;font-weight:600;cursor:pointer;font-size:.9rem}
 .btn.sec{background:#eef5f0;color:#1f4f3b;border:1px solid #c6ddd0}
-.btn.sm{padding:0.4rem 0.75rem;font-size:0.82rem}
-.sec-box{margin-top:1.4rem;background:#ffffff;border:1px solid #dce9e1;border-radius:18px;padding:1.4rem}
-.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.75rem;margin-top:0.9rem}
-.pillar{background:#f2f8f4;border:1px solid #cfe0d5;border-radius:12px;padding:0.8rem}
-.pillar strong{display:block;color:#1f4f3b;margin-bottom:0.25rem}
+.btn.sm{padding:.4rem .75rem;font-size:.82rem}.btn.del{background:#fbeaea;color:#9b1c1c;border:1px solid #f0bcbc}
+.sec-box{margin-top:1.4rem;background:#fff;border:1px solid #dce9e1;border-radius:18px;padding:1.4rem}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.75rem;margin-top:.9rem}
+.pillar{background:#f2f8f4;border:1px solid #cfe0d5;border-radius:12px;padding:.8rem}.pillar strong{display:block;color:#1f4f3b;margin-bottom:.25rem}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1rem}
-.card{background:#ffffff;border:1px solid #dce9e1;border-radius:16px;padding:1.1rem;display:flex;flex-direction:column;justify-content:space-between}
-.card img{width:100%;height:190px;object-fit:cover;border-radius:12px;margin-bottom:0.8rem;display:block}
-.price{font-weight:800;color:#1f4f3b;margin:0.25rem 0 0.6rem}
-.info-box{background:#f2f8f4;border:1px solid #cfe0d5;padding:0.75rem 1rem;border-radius:10px;font-weight:700;color:#1f4f3b;direction:ltr;text-align:left;margin-top:0.6rem}
-footer{margin-top:2.5rem;background:#ffffff;border-top:1px solid #dce9e1;padding:1.4rem 1.2rem;text-align:center}
-.socials{display:flex;flex-wrap:wrap;justify-content:center;gap:0.6rem;margin-bottom:0.8rem}
-.socials a{text-decoration:none;background:#1f4f3b;color:#ffffff;padding:0.4rem 0.85rem;border-radius:999px;font-size:0.85rem;font-weight:600}
+.card{background:#fff;border:1px solid #dce9e1;border-radius:16px;padding:1.1rem;display:flex;flex-direction:column;justify-content:space-between}
+.card img{width:100%;height:190px;object-fit:cover;border-radius:12px;margin-bottom:.8rem;display:block}
+.price{font-weight:800;color:#1f4f3b;margin:.25rem 0 .6rem}
+.bio-side{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-start}
+.bio-side img{width:280px;max-width:100%;height:340px;object-fit:cover;border-radius:14px;display:block}.bio-side-txt{flex:1 1 300px}
+.cert-box{margin-top:1.2rem;padding-top:1rem;border-top:1px solid #e1ece5;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;align-items:center}
+.cert-box img{width:100%;max-height:240px;object-fit:cover;border-radius:12px;display:block}
+.info-box{background:#f2f8f4;border:1px solid #cfe0d5;padding:.75rem 1rem;border-radius:10px;font-weight:700;color:#1f4f3b;direction:ltr;text-align:left;margin-top:.6rem;white-space:pre-line}
+footer{margin-top:2.5rem;background:#fff;border-top:1px solid #dce9e1;padding:1.4rem 1.2rem;text-align:center}
+.socials{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-bottom:.8rem}
+.socials a{text-decoration:none;background:#1f4f3b;color:#fff;padding:.4rem .85rem;border-radius:999px;font-size:.85rem;font-weight:600}
 .socials a.light{background:#eef5f0;color:#1f4f3b;border:1px solid #c6ddd0}
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.48);display:none;align-items:center;justify-content:center;padding:1rem;z-index:60}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.48);display:none;align-items:center;justify-content:center;padding:1rem;z-index:60}
 .modal-bg.open{display:flex}
-.modal-box{background:#ffffff;border-radius:16px;padding:1.3rem;width:100%;max-width:440px;display:grid;gap:0.65rem}
-.modal-box input,.modal-box textarea,.modal-box select{width:100%;padding:0.55rem 0.65rem;border:1px solid #c8dad0;border-radius:8px;font-family:inherit}
+.modal-box{background:#fff;border-radius:16px;padding:1.3rem;width:100%;max-width:560px;max-height:88vh;overflow:auto;display:grid;gap:.6rem}
+.modal-box label{font-size:.82rem;font-weight:700;color:#1f4f3b}
+.modal-box input,.modal-box textarea,.modal-box select{width:100%;padding:.55rem .65rem;border:1px solid #c8dad0;border-radius:8px;font-family:inherit}
+.adm-item{border:1px solid #dce9e1;background:#f7faf8;border-radius:10px;padding:.65rem;display:grid;gap:.45rem}
 </style>
 </head>
 <body>
-<header>
-  <div class="hdr">
-    <a href="index.html" class="brand">Nays Massage · Dr. Nadia Ammari</a>
-    <nav class="nav">
-      <a href="index.html" class="active">الرئيسية</a>
-      <a href="soins.html">الجلسات والأسعار</a>
-      <a href="produits.html">المنتجات الطبيعية</a>
-      <a href="a-propos.html">الدكتورة ناديا</a>
-      <a href="contact.html">تواصل وحجز</a>
-    </nav>
-  </div>
-</header>
-
+<header><div class="hdr"><a href="index.html" class="brand">Nays Massage · Dr. Nadia Ammari</a><nav class="nav"><a href="index.html" class="active">الرئيسية</a><a href="soins.html">الجلسات والأسعار</a><a href="produits.html">المنتجات الطبيعية</a><a href="a-propos.html">الدكتورة ناديا</a><a href="contact.html">تواصل وحجز</a></nav></div></header>
 <main>
-  <section class="hero">
-    <div>
-      <h1 style="margin:0 0 0.7rem;color:#1f4f3b;">L'harmonie du corps, de l'énergie et de la nature</h1>
-      <p style="margin:0 0 1rem;color:#334c40;">Dr. Nadia Ammari vous accompagne à travers l'Access Bars, la bio-énergie, le massage holistique et des soins naturels.</p>
-      <div style="display:flex;gap:0.7rem;flex-wrap:wrap;">
-        <button type="button" class="btn" onclick="openBk('Réservation Dr. Nadia Ammari')">Réserver / الحجز</button>
-        <a href="a-propos.html" class="btn sec">الدكتورة ناديا</a>
-      </div>
-    </div>
-    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80" alt="Dr. Nadia Ammari" />
-  </section>
-
-  <section class="sec-box">
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;">
-      <h2 style="margin:0;color:#1f4f3b;font-size:1.15rem;">Dr. Nadia Ammari — Spécialités</h2>
-      <a href="a-propos.html" class="btn sec sm">الملف الشخصي</a>
-    </div>
-    <div class="pillars">
-      <div class="pillar"><strong>Praticienne Access Bars</strong><span>Libération des blocages mentaux et émotionnels.</span></div>
-      <div class="pillar"><strong>Énergéticienne &amp; Bio-énergie</strong><span>Étude des sciences énergétiques et harmonisation.</span></div>
-      <div class="pillar"><strong>Experte en Massage</strong><span>Massages relaxants et soins naturels.</span></div>
-    </div>
-  </section>
-
-  <section class="sec-box">
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;">
-      <h2 style="margin:0;color:#1f4f3b;font-size:1.15rem;">الجلسات والأسعار — Séances &amp; Tarifs</h2>
-      <a href="soins.html" class="btn sec sm">عرض الكل</a>
-    </div>
-    <div class="grid3">
-      <div class="card">
-        <div>
-          <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80" alt="Access Bars" />
-          <h3 style="margin:0 0 0.25rem;color:#1f4f3b;">Access Bars</h3>
-          <div class="price">70€</div>
-          <p style="margin:0 0 0.8rem;font-size:0.9rem;">جلسة لطيفة لتهدئة الذهن وتخفيف الضغط النفسي.</p>
-        </div>
-        <button type="button" class="btn" onclick="openBk('Access Bars (70€)')">Réserver / الحجز</button>
-      </div>
-      <div class="card">
-        <div>
-          <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80" alt="Soin Énergétique & Bio-énergie" />
-          <h3 style="margin:0 0 0.25rem;color:#1f4f3b;">Soin Énergétique &amp; Bio-énergie</h3>
-          <div class="price">80€</div>
-          <p style="margin:0 0 0.8rem;font-size:0.9rem;">موازنة الطاقة وتجديد الحيوية والسكينة.</p>
-        </div>
-        <button type="button" class="btn" onclick="openBk('Soin Énergétique & Bio-énergie (80€)')">Réserver / الحجز</button>
-      </div>
-      <div class="card">
-        <div>
-          <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80" alt="Massage Holistique" />
-          <h3 style="margin:0 0 0.25rem;color:#1f4f3b;">Massage Holistique</h3>
-          <div class="price">85€</div>
-          <p style="margin:0 0 0.8rem;font-size:0.9rem;">استرخاء عميق وتخفيف التوتر العضلي.</p>
-        </div>
-        <button type="button" class="btn" onclick="openBk('Massage Holistique (85€)')">Réserver / الحجز</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec-box">
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;">
-      <h2 style="margin:0;color:#1f4f3b;font-size:1.15rem;">المنتجات الطبيعية — Produits Naturels</h2>
-      <a href="produits.html" class="btn sec sm">عرض الكل</a>
-    </div>
-    <div class="grid3">
-      <div class="card">
-        <div>
-          <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=80" alt="Huiles & Soins Naturels" />
-          <h3 style="margin:0 0 0.25rem;color:#1f4f3b;">Huiles &amp; Soins Naturels</h3>
-          <div class="price">35€</div>
-          <p style="margin:0 0 0.8rem;font-size:0.9rem;">عناية طبيعية لطيفة للبشرة والجسم.</p>
-        </div>
-        <button type="button" class="btn" onclick="openBk('Huiles & Soins Naturels (35€)')">Commander / طلب</button>
-      </div>
-      <div class="card">
-        <div>
-          <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=80" alt="Rituels Bien-être" />
-          <h3 style="margin:0 0 0.25rem;color:#1f4f3b;">Rituels Bien-être</h3>
-          <div class="price">45€</div>
-          <p style="margin:0 0 0.8rem;font-size:0.9rem;">منتجات مختارة بعناية لدعم الاسترخاء اليومي.</p>
-        </div>
-        <button type="button" class="btn" onclick="openBk('Rituels Bien-être (45€)')">Commander / طلب</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec-box">
-    <h2 style="margin:0 0 0.5rem;color:#1f4f3b;font-size:1.15rem;">التواصل والتحويل البنكي — Contact &amp; Virement</h2>
-    <div class="info-box">Téléphone : +33 6 55 56 58 52</div>
-    <div class="info-box" style="font-weight:600;font-size:0.88rem;">Virement bancaire / IBAN : disponible sur demande lors de la réservation.</div>
-    <div style="margin-top:0.8rem;">
-      <button type="button" class="btn" onclick="openBk('Réservation Dr. Nadia Ammari')">Réserver / الحجز</button>
-    </div>
+  <section class="hero"><div><h1 id="v-hero-title" style="margin:0 0 .7rem;color:#1f4f3b;"></h1><p id="v-hero-desc" style="margin:0 0 1rem;color:#334c40;"></p><div style="display:flex;gap:.7rem;flex-wrap:wrap;"><button type="button" class="btn" onclick="openBk('Réservation')">Réserver / الحجز</button><a href="a-propos.html" class="btn sec">الدكتورة ناديا</a></div></div><img id="v-hero-img" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80" alt="Dr. Nadia Ammari"/></section>
+  <section class="sec-box"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem;"><h2 style="margin:0;color:#1f4f3b;font-size:1.15rem;">الجلسات والأسعار — Séances &amp; Tarifs</h2><a href="soins.html" class="btn sec sm">عرض الكل</a></div><div id="v-services" class="grid3"></div></section>
+  <section class="sec-box"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem;"><h2 style="margin:0;color:#1f4f3b;font-size:1.15rem;">المنتجات الطبيعية — Produits Naturels</h2><a href="produits.html" class="btn sec sm">عرض الكل</a></div><div id="v-products" class="grid3"></div></section>
+  <section class="sec-box"><h2 style="margin:0 0 .5rem;color:#1f4f3b;font-size:1.15rem;">التواصل والتحويل البنكي — Contact &amp; Virement</h2><div id="v-phone" class="info-box"></div><div id="v-bank-info" class="info-box" style="font-weight:600;font-size:.88rem;"></div><div style="margin-top:.8rem;"><button type="button" class="btn" onclick="openBk('Réservation')">Réserver / الحجز</button></div></section>
+  <section id="bio-cert-bottom" class="sec-box">
+    <div class="bio-side"><img id="v-bio-img" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80" alt="Dr. Nadia Ammari"/><div class="bio-side-txt"><h2 id="v-bio-title" style="margin:0 0 .5rem;color:#1f4f3b;"></h2><p id="v-bio-desc" style="margin:0 0 .8rem;color:#2f473c;"></p><div class="pillars"><div class="pillar"><strong>Praticienne Access Bars</strong><span>Libération des blocages mentaux et émotionnels.</span></div><div class="pillar"><strong>Énergéticienne &amp; Bio-énergie</strong><span>Étude des sciences énergétiques et harmonisation.</span></div><div class="pillar"><strong>Experte en Massage</strong><span>Massages relaxants et soins naturels.</span></div></div></div></div>
+    <div class="cert-box"><div><h3 id="v-cert-title" style="margin:0 0 .4rem;color:#1f4f3b;"></h3><p id="v-cert-desc" style="margin:0;font-size:.9rem;color:#354c41;"></p></div><img id="v-cert-img" src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80" alt="Diplômes et Formations"/></div>
   </section>
 </main>
-
-<footer>
-  <div class="socials">
-    <a href="https://wa.me/33655565852" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-    <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="light">TikTok</a>
-    <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="light">Facebook</a>
-    <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="light">Instagram</a>
-  </div>
-  <div style="font-size:0.85rem;color:#4a6357;">Nays Massage — Dr. Nadia Ammari</div>
-</footer>
-
-<div id="bk-modal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('open')">
-  <div class="modal-box">
-    <h3 style="margin:0;color:#1f4f3b;">Réservation / الحجز</h3>
-    <select id="bk-item">
-      <option>Access Bars (70€)</option>
-      <option>Soin Énergétique &amp; Bio-énergie (80€)</option>
-      <option>Massage Holistique (85€)</option>
-      <option>Huiles &amp; Soins Naturels (35€)</option>
-      <option>Rituels Bien-être (45€)</option>
-    </select>
-    <input id="bk-name" type="text" placeholder="Nom complet / الاسم الكامل" />
-    <input id="bk-phone" type="tel" placeholder="Téléphone / رقم الهاتف" />
-    <textarea id="bk-note" rows="2" placeholder="Message / ملاحظة"></textarea>
-    <div style="display:flex;gap:0.5rem;justify-content:flex-end;">
-      <button type="button" class="btn sec sm" onclick="document.getElementById('bk-modal').classList.remove('open')">Fermer</button>
-      <button type="button" class="btn sm" onclick="sendBk()">Envoyer WhatsApp</button>
-    </div>
-  </div>
-</div>
-
+<footer><div class="socials"><a id="s-wa" href="https://wa.me/33655565852" target="_blank" rel="noopener noreferrer">WhatsApp</a><a id="s-tt" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="light">TikTok</a><a id="s-fb" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="light">Facebook</a><a id="s-ig" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="light">Instagram</a></div><div style="font-size:.85rem;color:#4a6357;margin-bottom:.5rem;">Nays Massage — Dr. Nadia Ammari</div><button type="button" class="btn sec sm" onclick="openAdm()">لوحة الأدمن · Admin</button></footer>
+<div id="bk-modal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('open')"><div class="modal-box"><h3 style="margin:0;color:#1f4f3b;">Réservation / الحجز</h3><label>الجلسة أو المنتج</label><select id="bk-item"></select><label>الاسم الكامل</label><input id="bk-name" type="text" placeholder="Nom complet"/><label>رقم الهاتف</label><input id="bk-phone" type="tel" placeholder="Téléphone"/><label>الحساب البنكي / Compte bancaire (IBAN / RIB)</label><textarea id="bk-bank-box" rows="2" readonly style="background:#f2f8f4;font-weight:700;color:#1f4f3b;"></textarea><label>ملاحظات</label><textarea id="bk-note" rows="2" placeholder="Message"></textarea><div style="display:flex;gap:.5rem;justify-content:flex-end;"><button type="button" class="btn sec sm" onclick="document.getElementById('bk-modal').classList.remove('open')">Fermer</button><button type="button" class="btn sm" onclick="sendBk()">Envoyer WhatsApp</button></div></div></div>
+<div id="adm-modal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('open')"><div class="modal-box"><h3 style="margin:0;color:#1f4f3b;">لوحة الأدمن الشاملة · Admin</h3><label>عنوان الرئيسية</label><input id="a-hero-title" type="text"/><label>وصف الرئيسية</label><textarea id="a-hero-desc" rows="2"></textarea><label>صورة الرئيسية</label><input id="a-hero-img" type="url"/><label>عنوان السيرة</label><input id="a-bio-title" type="text"/><label>السيرة الذاتية</label><textarea id="a-bio-desc" rows="2"></textarea><label>صورة السيرة</label><input id="a-bio-img" type="url"/><label>عنوان الشهادات</label><input id="a-cert-title" type="text"/><label>الشهادات والتكوين</label><textarea id="a-cert-desc" rows="2"></textarea><label>صورة الشهادات</label><input id="a-cert-img" type="url"/><label>الهاتف</label><input id="a-phone" type="text"/><label>الحساب البنكي (IBAN / RIB)</label><textarea id="a-bank" rows="2"></textarea><label>واتساب</label><input id="a-wa" type="text"/><label>TikTok / Facebook / Instagram</label><input id="a-tt" type="url"/><input id="a-fb" type="url"/><input id="a-ig" type="url"/><hr style="width:100%;border:none;border-top:1px solid #dce9e1"/><label>الجلسات</label><div id="a-srv-list" style="display:grid;gap:.5rem;"></div><div class="adm-item"><strong>+ إضافة جلسة</strong><input id="add-srv-name" type="text" placeholder="الاسم"/><input id="add-srv-price" type="text" placeholder="السعر"/><input id="add-srv-img" type="url" placeholder="رابط الصورة"/><textarea id="add-srv-desc" rows="2" placeholder="الوصف"></textarea><button type="button" class="btn sec sm" onclick="addEntry('services')">إضافة الجلسة</button></div><hr style="width:100%;border:none;border-top:1px solid #dce9e1"/><label>المنتجات</label><div id="a-prd-list" style="display:grid;gap:.5rem;"></div><div class="adm-item"><strong>+ إضافة منتج</strong><input id="add-prd-name" type="text" placeholder="الاسم"/><input id="add-prd-price" type="text" placeholder="السعر"/><input id="add-prd-img" type="url" placeholder="رابط الصورة"/><textarea id="add-prd-desc" rows="2" placeholder="الوصف"></textarea><button type="button" class="btn sec sm" onclick="addEntry('products')">إضافة المنتج</button></div><div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:space-between;margin-top:.5rem;"><button type="button" class="btn sec sm" onclick="resetAll()">استعادة الافتراضي</button><div style="display:flex;gap:.5rem;"><button type="button" class="btn sec sm" onclick="document.getElementById('adm-modal').classList.remove('open')">إغلاق</button><button type="button" class="btn sm" onclick="saveAllAdm()">حفظ الكل</button></div></div></div></div>
 <script>
-function openBk(val){
-  const sel=document.getElementById("bk-item");
-  if(sel&&val){
-    const opt=Array.from(sel.options).find(o=>o.text.includes(val.split(" (")[0]));
-    if(opt)sel.value=opt.value;
-  }
-  document.getElementById("bk-modal").classList.add("open");
-}
-function sendBk(){
-  const item=document.getElementById("bk-item").value;
-  const name=(document.getElementById("bk-name").value||"").trim();
-  const phone=(document.getElementById("bk-phone").value||"").trim();
-  const note=(document.getElementById("bk-note").value||"").trim();
-  const msg="Bonjour Dr. Nadia Ammari, demande de réservation : "+item+(name?" | Nom: "+name:"")+(phone?" | Tél: "+phone:"")+(note?" | Note: "+note:"");
-  window.open("https://wa.me/33655565852?text="+encodeURIComponent(msg),"_blank");
-  document.getElementById("bk-modal").classList.remove("open");
-}
+const DEF={heroTitle:"L'harmonie du corps, de l'énergie et de la nature",heroDesc:"Dr. Nadia Ammari vous accompagne à travers l'Access Bars, la bio-énergie, le massage holistique et des soins naturels.",heroImg:"https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80",bioTitle:"Dr. Nadia Ammari — Biographie",bioDesc:"Praticienne spécialisée dans l'accompagnement énergétique, l'Access Bars et le massage holistique, alliant écoute attentive et soins naturels.",bioImg:"https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80",certTitle:"Diplômes, Écoles & Formations",certDesc:"Formée au sein d'écoles spécialisées et centres de bien-être reconnus en sciences énergétiques, pratique Access Bars et massage holistique.",certImg:"https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80",phone:"+33 6 55 56 58 52",bankInfo:"IBAN : FR76 3000 0000 0000 0000 0000 000 — Compte Dr. Nadia Ammari",wa:"33655565852",tiktok:"https://www.tiktok.com",facebook:"https://www.facebook.com",instagram:"https://www.instagram.com",services:[{name:"Access Bars",price:"70€",desc:"جلسة لطيفة لتهدئة الذهن وتخفيف الضغط النفسي.",img:"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},{name:"Soin Énergétique & Bio-énergie",price:"80€",desc:"موازنة الطاقة وتجديد الحيوية والسكينة.",img:"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},{name:"Massage Holistique",price:"85€",desc:"استرخاء عميق وتخفيف التوتر العضلي.",img:"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"}],products:[{name:"Huiles & Soins Naturels",price:"35€",desc:"عناية طبيعية لطيفة للبشرة والجسم.",img:"https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=80"},{name:"Rituels Bien-être",price:"45€",desc:"منتجات مختارة بعناية لدعم الاسترخاء اليومي.",img:"https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=80"}]};
+function getSt(){try{const r=JSON.parse(localStorage.getItem("nays_full_v2")||"{}");return Object.assign({},DEF,r,{services:Array.isArray(r.services)?r.services:DEF.services.slice(),products:Array.isArray(r.products)?r.products:DEF.products.slice()});}catch(e){return Object.assign({},DEF);}}
+function setSt(s){localStorage.setItem("nays_full_v2",JSON.stringify(s));}
+function renderSite(){const s=getSt(),t=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;},im=(id,v,f)=>{const e=document.getElementById(id);if(e)e.src=v||f;};t("v-hero-title",s.heroTitle);t("v-hero-desc",s.heroDesc);im("v-hero-img",s.heroImg,DEF.heroImg);t("v-bio-title",s.bioTitle);t("v-bio-desc",s.bioDesc);im("v-bio-img",s.bioImg,DEF.bioImg);t("v-cert-title",s.certTitle);t("v-cert-desc",s.certDesc);im("v-cert-img",s.certImg,DEF.certImg);t("v-phone","Téléphone : "+s.phone);t("v-bank-info",s.bankInfo);const wa=document.getElementById("s-wa");if(wa)wa.href="https://wa.me/"+String(s.wa||"").replace(/[^0-9]/g,"");const tt=document.getElementById("s-tt");if(tt)tt.href=s.tiktok||"#";const fb=document.getElementById("s-fb");if(fb)fb.href=s.facebook||"#";const ig=document.getElementById("s-ig");if(ig)ig.href=s.instagram||"#";const sb=document.getElementById("v-services");if(sb)sb.innerHTML=s.services.map(x=>`<div class="card"><div><img src="${x.img||"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"}" alt="${x.name}"/><h3 style="margin:0 0 .25rem;color:#1f4f3b;">${x.name}</h3><div class="price">${x.price}</div><p style="margin:0 0 .8rem;font-size:.9rem;">${x.desc}</p></div><button type="button" class="btn" onclick="openBk('${x.name.replace(/'/g,"")}')">Réserver / الحجز</button></div>`).join("");const pb=document.getElementById("v-products");if(pb)pb.innerHTML=s.products.map(x=>`<div class="card"><div><img src="${x.img||"https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=80"}" alt="${x.name}"/><h3 style="margin:0 0 .25rem;color:#1f4f3b;">${x.name}</h3><div class="price">${x.price}</div><p style="margin:0 0 .8rem;font-size:.9rem;">${x.desc}</p></div><button type="button" class="btn" onclick="openBk('${x.name.replace(/'/g,"")}')">Commander / طلب</button></div>`).join("");}
+function openBk(val){const s=getSt(),sel=document.getElementById("bk-item"),bb=document.getElementById("bk-bank-box");if(sel){const opts=[...s.services.map(x=>x.name+" ("+x.price+")"),...s.products.map(x=>x.name+" ("+x.price+")")];sel.innerHTML=opts.map(o=>"<option>"+o+"</option>").join("");if(val){const m=opts.find(o=>o.toLowerCase().includes(String(val).split(" (")[0].toLowerCase()));if(m)sel.value=m;}}if(bb)bb.value=s.bankInfo;document.getElementById("bk-modal").classList.add("open");}
+function sendBk(){const s=getSt(),item=document.getElementById("bk-item").value,name=(document.getElementById("bk-name").value||"").trim(),phone=(document.getElementById("bk-phone").value||"").trim(),note=(document.getElementById("bk-note").value||"").trim(),msg="Bonjour Dr. Nadia Ammari, demande de réservation : "+item+(name?" | Nom: "+name:"")+(phone?" | Tél: "+phone:"")+(note?" | Note: "+note:"");window.open("https://wa.me/"+String(s.wa||"33655565852").replace(/[^0-9]/g,"")+"?text="+encodeURIComponent(msg),"_blank");document.getElementById("bk-modal").classList.remove("open");}
+function drawAdmLists(){const s=getSt(),fn=(t,id)=>{const e=document.getElementById(id);if(!e)return;e.innerHTML=s[t].map((it,i)=>`<div class="adm-item"><div style="display:grid;grid-template-columns:1fr 90px;gap:.4rem;"><input type="text" data-type="${t}" data-idx="${i}" data-f="name" value="${it.name.replace(/"/g,"&quot;")}"/><input type="text" data-type="${t}" data-idx="${i}" data-f="price" value="${it.price.replace(/"/g,"&quot;")}"/></div><input type="url" data-type="${t}" data-idx="${i}" data-f="img" value="${(it.img||"").replace(/"/g,"&quot;")}" placeholder="رابط الصورة"/><textarea rows="2" data-type="${t}" data-idx="${i}" data-f="desc">${it.desc}</textarea><div style="text-align:right;"><button type="button" class="btn del sm" onclick="removeEntry('${t}',${i})">حذف</button></div></div>`).join("");};fn("services","a-srv-list");fn("products","a-prd-list");}
+function syncListInputs(s){document.querySelectorAll("[data-type][data-idx][data-f]").forEach(inp=>{const t=inp.getAttribute("data-type"),i=Number(inp.getAttribute("data-idx")),f=inp.getAttribute("data-f");if(s[t]&&s[t][i])s[t][i][f]=inp.value;});}
+function addEntry(t){const s=getSt();syncListInputs(s);const p=t==="services"?"srv":"prd",name=(document.getElementById("add-"+p+"-name").value||"").trim(),price=(document.getElementById("add-"+p+"-price").value||"").trim()||"50€",img=(document.getElementById("add-"+p+"-img").value||"").trim()||(t==="services"?"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80":"https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=80"),desc=(document.getElementById("add-"+p+"-desc").value||"").trim()||"Description";if(!name)return alert("أدخل الاسم أولاً");s[t].push({name,price,img,desc});setSt(s);["name","price","img","desc"].forEach(k=>document.getElementById("add-"+p+"-"+k).value="");renderSite();drawAdmLists();}
+function removeEntry(t,i){const s=getSt();syncListInputs(s);s[t].splice(i,1);setSt(s);renderSite();drawAdmLists();}
+function openAdm(){const pass=prompt("كلمة مرور لوحة الأدمن:");if(pass!=="nadia2026"){if(pass!==null)alert("كلمة المرور غير صحيحة");return;}const s=getSt();["hero-title","hero-desc","hero-img","bio-title","bio-desc","bio-img","cert-title","cert-desc","cert-img","phone","bank","wa","tt","fb","ig"].forEach(k=>{const el=document.getElementById("a-"+k);const map={"hero-title":"heroTitle","hero-desc":"heroDesc","hero-img":"heroImg","bio-title":"bioTitle","bio-desc":"bioDesc","bio-img":"bioImg","cert-title":"certTitle","cert-desc":"certDesc","cert-img":"certImg","phone":"phone","bank":"bankInfo","wa":"wa","tt":"tiktok","fb":"facebook","ig":"instagram"};if(el)el.value=s[map[k]]||"";});drawAdmLists();document.getElementById("adm-modal").classList.add("open");}
+function saveAllAdm(){const s=getSt(),map={"a-hero-title":"heroTitle","a-hero-desc":"heroDesc","a-hero-img":"heroImg","a-bio-title":"bioTitle","a-bio-desc":"bioDesc","a-bio-img":"bioImg","a-cert-title":"certTitle","a-cert-desc":"certDesc","a-cert-img":"certImg","a-phone":"phone","a-bank":"bankInfo","a-wa":"wa","a-tt":"tiktok","a-fb":"facebook","a-ig":"instagram"};Object.keys(map).forEach(id=>{const el=document.getElementById(id);if(el&&el.value.trim())s[map[id]]=el.value.trim();});syncListInputs(s);setSt(s);renderSite();document.getElementById("adm-modal").classList.remove("open");alert("تم حفظ جميع التعديلات");}
+function resetAll(){localStorage.removeItem("nays_full_v2");renderSite();document.getElementById("adm-modal").classList.remove("open");alert("تمت استعادة الافتراضي");}
+renderSite();
 </script>
-</body>
-</html>
+</body></html>

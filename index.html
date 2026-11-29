@@ -332,6 +332,16 @@
   }
 </style>
 
+<style id="s1-css">
+  .bio-row { display:flex; flex-wrap:wrap; gap:1.5rem; align-items:flex-start; }
+  .bio-img { flex:0 0 300px; max-width:100%; border-radius:16px; object-fit:cover; }
+  .bio-txt { flex:1 1 300px; }
+  .fr-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:0.7rem; margin-top:1rem; }
+  .fr-card { background:#f3f9f5; border:1px solid #c9dfd1; border-radius:14px; padding:0.8rem; }
+  .fr-card strong { display:block; color:#1f4f3b; margin-bottom:0.25rem; }
+  .fr-card span { font-size:0.85rem; color:#364d42; }
+  .old-card { display:none !important; }
+</style>
 </head>
 <body>
   <header>
@@ -1451,5 +1461,31 @@
 })();
 </script>
 
+<script id="s1-js">
+setTimeout(() => {
+  const about = document.getElementById("about");
+  if (!about) return;
+  about.querySelectorAll("div").forEach(d => {
+    if (d.textContent.includes("Soin Énergétique") && d.textContent.includes("Techniques Fusionnées")) d.classList.add("old-card");
+  });
+  let img = about.querySelector("img") || document.createElement("img");
+  if (!img.src) img.src = "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80";
+  img.className = "bio-img";
+
+  const row = document.createElement("div"); row.className = "bio-row";
+  const txt = document.createElement("div"); txt.className = "bio-txt";
+  Array.from(about.children).forEach(c => { if (c !== img) txt.appendChild(c); });
+
+  const grid = document.createElement("div"); grid.className = "fr-grid";
+  grid.innerHTML = `
+    <div class="fr-card"><strong>Praticienne Access Bars</strong><span>Libération des blocages mentaux et émotionnels par stimulation douce.</span></div>
+    <div class="fr-card"><strong>Énergéticienne & Bio-énergie</strong><span>Étude des sciences énergétiques et harmonisation du champ vital.</span></div>
+    <div class="fr-card"><strong>Experte en Massage</strong><span>Massages relaxants et thérapeutiques alliés aux soins naturels.</span></div>
+  `;
+  txt.appendChild(grid);
+  row.append(img, txt);
+  about.appendChild(row);
+}, 200);
+</script>
 </body>
 </html>

@@ -342,6 +342,13 @@
   .fr-card span { font-size:0.85rem; color:#364d42; }
   .old-card { display:none !important; }
 </style>
+<style id="s2-css">
+  .clean-contact { background:#fff; border:1px solid #cfe0d5; border-radius:16px; padding:1.25rem; max-width:620px; margin:1rem auto 0; display:grid; gap:0.85rem; }
+  .clean-phone { font-weight:700; color:#1f4f3b; background:#f2f8f4; padding:0.75rem 1rem; border-radius:12px; border:1px solid #cfe0d5; direction:ltr; text-align:left; }
+  .foot-social { display:flex; flex-wrap:wrap; justify-content:center; gap:0.6rem; margin-bottom:0.8rem; }
+  .soc-btn { display:inline-flex; padding:0.4rem 0.85rem; border-radius:999px; background:#1f4f3b; color:#fff !important; text-decoration:none; font-size:0.85rem; font-weight:600; }
+  .soc-btn.alt { background:#eef5f0; color:#1f4f3b !important; border:1px solid #bdd3c5; }
+</style>
 </head>
 <body>
   <header>
@@ -1486,6 +1493,47 @@ setTimeout(() => {
   row.append(img, txt);
   about.appendChild(row);
 }, 200);
+</script>
+<script id="s2-js">
+setTimeout(() => {
+  if (typeof st === "undefined" || !st) return;
+
+  document.querySelectorAll(".brand, .logo, .site-title, header a[href='#']").forEach(el => {
+    const a = el.tagName === "A" ? el : el.closest("a");
+    if (a) a.setAttribute("href", "index.html");
+    else el.onclick = () => { window.location.href = "index.html"; };
+  });
+
+  const booking = document.getElementById("booking");
+  if (booking) {
+    const phone = (st.phone || "+33 6 55 56 58 52").trim();
+    booking.innerHTML = `
+      <div class="clean-contact">
+        <h2 style="margin:0; color:#1f4f3b;">Contact & Réservation</h2>
+        <div class="clean-phone">Téléphone : ${phone}</div>
+        <div><button type="button" class="btn" onclick="if(window.openBookingModal) window.openBookingModal('Réservation Dr. Nadia Ammari')">Réserver / الحجز</button></div>
+      </div>
+    `;
+  }
+
+  const footer = document.querySelector("footer");
+  if (footer && !footer.querySelector(".foot-social")) {
+    const wa = String(st.whatsapp || st.phone || "33655565852").replace(/[^0-9]/g, "");
+    const list = [
+      { label: "WhatsApp", url: wa ? "https://wa.me/" + wa : "", cls: "soc-btn" },
+      { label: "TikTok", url: (st.tiktokUrl || "").trim(), cls: "soc-btn alt" },
+      { label: "Facebook", url: (st.facebookUrl || "").trim(), cls: "soc-btn alt" },
+      { label: "Instagram", url: (st.instagramUrl || "").trim(), cls: "soc-btn alt" }
+    ].filter(x => x.url);
+
+    if (list.length) {
+      const box = document.createElement("div");
+      box.className = "foot-social";
+      box.innerHTML = list.map(x => '<a href="' + x.url + '" target="_blank" rel="noopener noreferrer" class="' + x.cls + '">' + x.label + '</a>').join("");
+      footer.prepend(box);
+    }
+  }
+}, 320);
 </script>
 </body>
 </html>

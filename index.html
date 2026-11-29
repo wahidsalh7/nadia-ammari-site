@@ -349,6 +349,12 @@
   .soc-btn { display:inline-flex; padding:0.4rem 0.85rem; border-radius:999px; background:#1f4f3b; color:#fff !important; text-decoration:none; font-size:0.85rem; font-weight:600; }
   .soc-btn.alt { background:#eef5f0; color:#1f4f3b !important; border:1px solid #bdd3c5; }
 </style>
+<style id="anti-freeze-img-css">
+  .bio-row { display:flex; flex-wrap:wrap; gap:1.5rem; align-items:flex-start; }
+  .bio-img { flex:0 0 300px; max-width:100%; width:300px; min-height:320px; border-radius:16px; object-fit:cover; background:#e8f2ec; display:block; }
+  .bio-txt { flex:1 1 300px; }
+  html { scroll-behavior: auto !important; }
+</style>
 </head>
 <body>
   <header>
@@ -1534,6 +1540,51 @@ setTimeout(() => {
     }
   }
 }, 320);
+</script>
+<script id="anti-freeze-img-js">
+(function() {
+  const SAFE_IMG = "data:image/svg+xml;utf8,%0A%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22720%22%20viewBox%3D%220%200%20600%20720%22%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22720%22%20rx%3D%2224%22%20fill%3D%22%23e8f2ec%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22255%22%20r%3D%22105%22%20fill%3D%22%231f4f3b%22%20opacity%3D%220.16%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M145%20570c15-95%2085-150%20155-150s140%2055%20155%20150%22%20fill%3D%22%231f4f3b%22%20opacity%3D%220.22%22%2F%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22625%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20font-weight%3D%22bold%22%20fill%3D%22%231f4f3b%22%3EDr.%20Nadia%20Ammari%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22660%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2218%22%20fill%3D%22%23365748%22%3ESoins%20%C3%89nerg%C3%A9tiques%20%26amp%3B%20Massage%3C%2Ftext%3E%0A%3C%2Fsvg%3E%0A";
+
+  function repairImagesOnce() {
+    document.querySelectorAll("img").forEach(img => {
+      const src = (img.getAttribute("src") || "").trim();
+      if (!src || src === "undefined" || src === "null" || (!img.complete && img.naturalWidth === 0 && src.startsWith("http"))) {
+        img.setAttribute("src", SAFE_IMG);
+      }
+      img.onerror = function() {
+        this.onerror = null;
+        this.setAttribute("src", SAFE_IMG);
+      };
+    });
+  }
+
+  // جعل الضغط على اسم الموقع يعود لأعلى الصفحة / الرئيسية بسلاسة
+  document.querySelectorAll("header a, .brand, .logo, .site-title").forEach(el => {
+    const txt = (el.textContent || "").toLowerCase();
+    if (txt.includes("nays") || txt.includes("nadia") || el.classList.contains("brand") || el.classList.contains("logo")) {
+      el.addEventListener("click", function(e) {
+        if (this.tagName === "A") e.preventDefault();
+        window.scrollTo({ top: 0, behavior: "auto" });
+      });
+    }
+  });
+
+  // تنقل سريع ومباشر للأقسام دون تأخير أو تعليق
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener("click", function(e) {
+      const targetId = this.getAttribute("href").slice(1);
+      if (!targetId) return;
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        e.preventDefault();
+        targetEl.scrollIntoView({ behavior: "auto", block: "start" });
+      }
+    });
+  });
+
+  setTimeout(repairImagesOnce, 100);
+  setTimeout(repairImagesOnce, 600);
+})();
 </script>
 </body>
 </html>

@@ -101,262 +101,20 @@
 
   </style>
 
-<style id="contrast-green-fix">
-  body {
-    background: linear-gradient(180deg, #e7f1ea 0%, #f6f9f6 280px, #ffffff 100%) !important;
-    color: var(--ink) !important;
-  }
-  header {
-    background: rgba(235, 244, 238, 0.96) !important;
-    border-bottom: 1px solid #c6dacd !important;
-  }
-  header a, .nav a, nav a {
-    color: var(--accent) !important;
-    font-weight: 600;
-  }
-  .hero {
-    background: linear-gradient(135deg, #dfeee4 0%, #f3f8f4 55%, #e8f2ec 100%) !important;
-    border-bottom: 1px solid #cfe0d5;
-  }
-  #hero-title, .hero h1, h1, h2, h3 {
-    color: #12241c !important;
-  }
-  #hero-desc, .hero p, p, .desc, .meta {
-    color: #3d5248 !important;
-  }
-  .kicker {
-    color: #1f543e !important;
-    font-weight: 700;
-  }
-  .btn {
-    background: #1f4f3b !important;
-    border-color: #1f4f3b !important;
-    color: #ffffff !important;
-  }
-  .btn-outline {
-    background: #ffffff !important;
-    color: #1f4f3b !important;
-    border-color: #2f6b52 !important;
-  }
-  .pill {
-    background: #ffffff !important;
-    color: #1f4f3b !important;
-    border-color: #c2d6c9 !important;
-  }
-  .pill.active {
-    background: #1f4f3b !important;
-    border-color: #1f4f3b !important;
-    color: #ffffff !important;
-  }
-  .badge {
-    background: #dff0e5 !important;
-    color: #184432 !important;
-    font-weight: 700;
-  }
-  .card, .box-card, form.b-form {
-    background: #ffffff !important;
-    border-color: #cfe0d5 !important;
-    box-shadow: 0 8px 24px rgba(24, 58, 43, 0.05);
-  }
-  footer {
-    background: #163326 !important;
-    color: #e9f3ec !important;
-  }
-  footer p, footer a {
-    color: #e9f3ec !important;
-  }
-  footer .btn-outline {
-    background: #234d3a !important;
-    color: #ffffff !important;
-    border-color: #558971 !important;
-  }
+<style id="clean-v1">
+.bio-row{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-start}
+.bio-img{flex:0 0 300px;max-width:100%;width:300px;height:360px;object-fit:cover;border-radius:16px;display:block}
+.bio-txt{flex:1 1 300px}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:.7rem;margin-top:1rem}
+.pillar{background:#f3f9f5;border:1px solid #c9dfd1;border-radius:14px;padding:.75rem}
+.foot-soc{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-bottom:.8rem}
+.soc-a{display:inline-flex;padding:.4rem .85rem;border-radius:999px;background:#1f4f3b;color:#fff!important;text-decoration:none;font-size:.85rem;font-weight:600}
+.soc-a.o{background:#eef5f0;color:#1f4f3b!important;border:1px solid #bdd3c5}
+.old-dup{display:none!important}
 </style>
-
-
-<style id="instant-booking-modal-css">
-  .quick-modal-bg {
-    position: fixed;
-    inset: 0;
-    background: rgba(16, 36, 27, 0.65);
-    backdrop-filter: blur(4px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 1rem;
-    z-index: 99999;
-  }
-  .quick-modal-bg.open {
-    display: flex !important;
-  }
-  .quick-modal {
-    width: 100%;
-    max-width: 520px;
-    max-height: 92vh;
-    overflow-y: auto;
-    background: #ffffff;
-    border: 1px solid #cfe0d5;
-    border-radius: 20px;
-    padding: 1.4rem;
-    box-shadow: 0 20px 50px rgba(15, 39, 28, 0.25);
-    display: grid;
-    gap: 1rem;
-    color: #13221b;
-    position: relative;
-    z-index: 100000;
-  }
-  .quick-modal-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    border-bottom: 1px solid #e1ece5;
-    padding-bottom: 0.75rem;
-  }
-  .quick-modal-title {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: #1f4f3b;
-    margin: 0;
-  }
-  .quick-close-btn {
-    background: #eef5f0;
-    color: #1f4f3b;
-    border: 1px solid #c6dacd;
-    border-radius: 10px;
-    padding: 0.4rem 0.85rem;
-    font-weight: 700;
-    cursor: pointer;
-    font-size: 1rem;
-  }
-  .quick-close-btn:hover {
-    background: #dcebe1;
-  }
-  .quick-summary-box {
-    background: #f2f8f4;
-    border: 1px solid #cde0d4;
-    border-radius: 14px;
-    padding: 0.9rem 1rem;
-    display: grid;
-    gap: 0.35rem;
-    font-size: 0.92rem;
-  }
-  .quick-bank-box {
-    background: #e9f4ed;
-    border: 1px solid #8cb99d;
-    border-radius: 14px;
-    padding: 0.9rem 1rem;
-    display: none;
-    gap: 0.5rem;
-  }
-  .quick-bank-box.active {
-    display: grid !important;
-  }
-  .quick-bank-title {
-    font-weight: 700;
-    color: #194734;
-    font-size: 0.95rem;
-  }
-  .quick-bank-url {
-    font-size: 0.85rem;
-    color: #1f4f3b;
-    word-break: break-all;
-    background: #ffffff;
-    padding: 0.55rem 0.7rem;
-    border-radius: 8px;
-    border: 1px solid #cfe0d5;
-  }
-  .quick-bank-fr-note {
-    font-size: 0.84rem;
-    color: #264d3b;
-    font-style: italic;
-    line-height: 1.45;
-  }
-  .quick-form {
-    display: grid;
-    gap: 0.75rem;
-  }
-  .quick-status-msg {
-    font-size: 0.88rem;
-    color: #1f543e;
-    background: #e8f3ec;
-    padding: 0.6rem 0.8rem;
-    border-radius: 10px;
-    display: none;
-  }
-</style>
-
-
-<style id="cards-media-admin-css">
-  .card {
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-  .card-img {
-    width: 100%;
-    height: 175px;
-    object-fit: cover;
-    border-radius: 12px;
-    margin-bottom: 0.75rem;
-    background: #e9f2ec;
-    display: block;
-  }
-  .adm-item-box {
-    background: #f5f9f6;
-    border: 1px solid #cfe0d5;
-    border-radius: 14px;
-    padding: 0.85rem;
-    display: grid;
-    gap: 0.55rem;
-    margin-bottom: 0.75rem;
-  }
-  .adm-item-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 0.5rem;
-  }
-  .adm-img-row {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-  }
-  .adm-thumb {
-    width: 48px;
-    height: 48px;
-    object-fit: cover;
-    border-radius: 8px;
-    border: 1px solid #c6dacd;
-    background: #fff;
-  }
-</style>
-
-<style id="s1-css">
-  .bio-row { display:flex; flex-wrap:wrap; gap:1.5rem; align-items:flex-start; }
-  .bio-img { flex:0 0 300px; max-width:100%; border-radius:16px; object-fit:cover; }
-  .bio-txt { flex:1 1 300px; }
-  .fr-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:0.7rem; margin-top:1rem; }
-  .fr-card { background:#f3f9f5; border:1px solid #c9dfd1; border-radius:14px; padding:0.8rem; }
-  .fr-card strong { display:block; color:#1f4f3b; margin-bottom:0.25rem; }
-  .fr-card span { font-size:0.85rem; color:#364d42; }
-  .old-card { display:none !important; }
-</style>
-<style id="s2-css">
-  .clean-contact { background:#fff; border:1px solid #cfe0d5; border-radius:16px; padding:1.25rem; max-width:620px; margin:1rem auto 0; display:grid; gap:0.85rem; }
-  .clean-phone { font-weight:700; color:#1f4f3b; background:#f2f8f4; padding:0.75rem 1rem; border-radius:12px; border:1px solid #cfe0d5; direction:ltr; text-align:left; }
-  .foot-social { display:flex; flex-wrap:wrap; justify-content:center; gap:0.6rem; margin-bottom:0.8rem; }
-  .soc-btn { display:inline-flex; padding:0.4rem 0.85rem; border-radius:999px; background:#1f4f3b; color:#fff !important; text-decoration:none; font-size:0.85rem; font-weight:600; }
-  .soc-btn.alt { background:#eef5f0; color:#1f4f3b !important; border:1px solid #bdd3c5; }
-</style>
-<style id="anti-freeze-img-css">
-  .bio-row { display:flex; flex-wrap:wrap; gap:1.5rem; align-items:flex-start; }
-  .bio-img { flex:0 0 300px; max-width:100%; width:300px; min-height:320px; border-radius:16px; object-fit:cover; background:#e8f2ec; display:block; }
-  .bio-txt { flex:1 1 300px; }
-  html { scroll-behavior: auto !important; }
-</style>
+<style id="p-home">#custom-sections{display:none!important}#srv-grid .card:nth-child(n+3),#prd-grid .card:nth-child(n+3){display:none!important}</style>
 </head>
-<body>
+<body data-page="home">
   <header>
     <div class="container nav-bar">
       <a href="#" class="brand" style="text-decoration:none;color:var(--ink);">
@@ -1474,116 +1232,34 @@
 })();
 </script>
 
-<script id="s1-js">
-setTimeout(() => {
-  const about = document.getElementById("about");
-  if (!about) return;
-  about.querySelectorAll("div").forEach(d => {
-    if (d.textContent.includes("Soin Énergétique") && d.textContent.includes("Techniques Fusionnées")) d.classList.add("old-card");
-  });
-  let img = about.querySelector("img") || document.createElement("img");
-  if (!img.src) img.src = "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80";
-  img.className = "bio-img";
-
-  const row = document.createElement("div"); row.className = "bio-row";
-  const txt = document.createElement("div"); txt.className = "bio-txt";
-  Array.from(about.children).forEach(c => { if (c !== img) txt.appendChild(c); });
-
-  const grid = document.createElement("div"); grid.className = "fr-grid";
-  grid.innerHTML = `
-    <div class="fr-card"><strong>Praticienne Access Bars</strong><span>Libération des blocages mentaux et émotionnels par stimulation douce.</span></div>
-    <div class="fr-card"><strong>Énergéticienne & Bio-énergie</strong><span>Étude des sciences énergétiques et harmonisation du champ vital.</span></div>
-    <div class="fr-card"><strong>Experte en Massage</strong><span>Massages relaxants et thérapeutiques alliés aux soins naturels.</span></div>
-  `;
-  txt.appendChild(grid);
-  row.append(img, txt);
-  about.appendChild(row);
-}, 200);
-</script>
-<script id="s2-js">
-setTimeout(() => {
-  if (typeof st === "undefined" || !st) return;
-
-  document.querySelectorAll(".brand, .logo, .site-title, header a[href='#']").forEach(el => {
-    const a = el.tagName === "A" ? el : el.closest("a");
-    if (a) a.setAttribute("href", "index.html");
-    else el.onclick = () => { window.location.href = "index.html"; };
-  });
-
-  const booking = document.getElementById("booking");
-  if (booking) {
-    const phone = (st.phone || "+33 6 55 56 58 52").trim();
-    booking.innerHTML = `
-      <div class="clean-contact">
-        <h2 style="margin:0; color:#1f4f3b;">Contact & Réservation</h2>
-        <div class="clean-phone">Téléphone : ${phone}</div>
-        <div><button type="button" class="btn" onclick="if(window.openBookingModal) window.openBookingModal('Réservation Dr. Nadia Ammari')">Réserver / الحجز</button></div>
-      </div>
-    `;
-  }
-
-  const footer = document.querySelector("footer");
-  if (footer && !footer.querySelector(".foot-social")) {
-    const wa = String(st.whatsapp || st.phone || "33655565852").replace(/[^0-9]/g, "");
-    const list = [
-      { label: "WhatsApp", url: wa ? "https://wa.me/" + wa : "", cls: "soc-btn" },
-      { label: "TikTok", url: (st.tiktokUrl || "").trim(), cls: "soc-btn alt" },
-      { label: "Facebook", url: (st.facebookUrl || "").trim(), cls: "soc-btn alt" },
-      { label: "Instagram", url: (st.instagramUrl || "").trim(), cls: "soc-btn alt" }
-    ].filter(x => x.url);
-
-    if (list.length) {
-      const box = document.createElement("div");
-      box.className = "foot-social";
-      box.innerHTML = list.map(x => '<a href="' + x.url + '" target="_blank" rel="noopener noreferrer" class="' + x.cls + '">' + x.label + '</a>').join("");
-      footer.prepend(box);
-    }
-  }
-}, 320);
-</script>
-<script id="anti-freeze-img-js">
-(function() {
-  const SAFE_IMG = "data:image/svg+xml;utf8,%0A%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22720%22%20viewBox%3D%220%200%20600%20720%22%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22720%22%20rx%3D%2224%22%20fill%3D%22%23e8f2ec%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22255%22%20r%3D%22105%22%20fill%3D%22%231f4f3b%22%20opacity%3D%220.16%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M145%20570c15-95%2085-150%20155-150s140%2055%20155%20150%22%20fill%3D%22%231f4f3b%22%20opacity%3D%220.22%22%2F%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22625%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20font-weight%3D%22bold%22%20fill%3D%22%231f4f3b%22%3EDr.%20Nadia%20Ammari%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22660%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2218%22%20fill%3D%22%23365748%22%3ESoins%20%C3%89nerg%C3%A9tiques%20%26amp%3B%20Massage%3C%2Ftext%3E%0A%3C%2Fsvg%3E%0A";
-
-  function repairImagesOnce() {
-    document.querySelectorAll("img").forEach(img => {
-      const src = (img.getAttribute("src") || "").trim();
-      if (!src || src === "undefined" || src === "null" || (!img.complete && img.naturalWidth === 0 && src.startsWith("http"))) {
-        img.setAttribute("src", SAFE_IMG);
-      }
-      img.onerror = function() {
-        this.onerror = null;
-        this.setAttribute("src", SAFE_IMG);
-      };
-    });
-  }
-
-  // جعل الضغط على اسم الموقع يعود لأعلى الصفحة / الرئيسية بسلاسة
-  document.querySelectorAll("header a, .brand, .logo, .site-title").forEach(el => {
-    const txt = (el.textContent || "").toLowerCase();
-    if (txt.includes("nays") || txt.includes("nadia") || el.classList.contains("brand") || el.classList.contains("logo")) {
-      el.addEventListener("click", function(e) {
-        if (this.tagName === "A") e.preventDefault();
-        window.scrollTo({ top: 0, behavior: "auto" });
-      });
-    }
-  });
-
-  // تنقل سريع ومباشر للأقسام دون تأخير أو تعليق
-  document.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener("click", function(e) {
-      const targetId = this.getAttribute("href").slice(1);
-      if (!targetId) return;
-      const targetEl = document.getElementById(targetId);
-      if (targetEl) {
-        e.preventDefault();
-        targetEl.scrollIntoView({ behavior: "auto", block: "start" });
-      }
-    });
-  });
-
-  setTimeout(repairImagesOnce, 100);
-  setTimeout(repairImagesOnce, 600);
+<script id="clean-v1-js">
+(function(){
+if(window.__cleanV1)return;window.__cleanV1=1;
+const ab=document.getElementById("about");
+if(ab){
+ab.querySelectorAll("div").forEach(d=>{if(d.textContent.includes("Soin Énergétique")&&d.textContent.includes("Techniques Fusionnées"))d.classList.add("old-dup")});
+let im=ab.querySelector("img");if(!im){im=document.createElement("img");im.alt="Dr. Nadia Ammari"}
+im.src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80";im.className="bio-img";im.onerror=function(){this.onerror=null;this.src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80"};
+const row=document.createElement("div");row.className="bio-row";
+const txt=document.createElement("div");txt.className="bio-txt";
+Array.from(ab.children).forEach(c=>{if(c!==im&&c.tagName!=="STYLE"&&c.tagName!=="SCRIPT")txt.appendChild(c)});
+const p=document.createElement("div");p.className="pillars";
+p.innerHTML='<div class="pillar"><strong>Praticienne Access Bars</strong><div>Libération des blocages mentaux et émotionnels.</div></div><div class="pillar"><strong>Énergéticienne & Bio-énergie</strong><div>Sciences énergétiques et harmonisation globale.</div></div><div class="pillar"><strong>Experte en Massage</strong><div>Massages relaxants et soins naturels.</div></div>';
+txt.appendChild(p);row.append(im,txt);ab.appendChild(row);
+}
+document.querySelectorAll("header a,.brand,.logo,.site-title").forEach(el=>{
+const t=(el.textContent||"").toLowerCase();
+if(t.includes("nays")||t.includes("nadia")||el.classList.contains("brand")||el.classList.contains("logo")){
+if(el.tagName==="A")el.setAttribute("href","index.html");
+else{el.style.cursor="pointer";el.onclick=()=>{location.href="index.html"}}
+}
+});
+const ft=document.querySelector("footer");
+if(ft&&!ft.querySelector(".foot-soc")){
+const wa=(typeof st!=="undefined"&&st&&(st.whatsapp||st.phone))?String(st.whatsapp||st.phone).replace(/[^0-9]/g,""):"33655565852";
+const arr=[{l:"WhatsApp",u:wa?"https://wa.me/"+wa:"",c:"soc-a"},{l:"TikTok",u:(typeof st!=="undefined"&&st&&st.tiktokUrl||"").trim(),c:"soc-a o"},{l:"Facebook",u:(typeof st!=="undefined"&&st&&st.facebookUrl||"").trim(),c:"soc-a o"},{l:"Instagram",u:(typeof st!=="undefined"&&st&&st.instagramUrl||"").trim(),c:"soc-a o"}].filter(x=>x.u);
+if(arr.length){const b=document.createElement("div");b.className="foot-soc";b.innerHTML=arr.map(x=>'<a href="'+x.u+'" target="_blank" rel="noopener noreferrer" class="'+x.c+'">'+x.l+'</a>').join("");ft.prepend(b)}
+}
 })();
 </script>
 </body>

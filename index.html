@@ -437,8 +437,10 @@ window.NAYS_DEF = {
     const s = getSt();
     const t = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v || ""; };
     const m = (id, v, fb) => { const e = document.getElementById(id); if (e) e.src = v || fb; };
-    const hero = document.getElementById("logo-hero");
-    if (hero) hero.style.backgroundImage = "url('" + (s.logoBg || DEF.logoBg) + "')";
+    const banner = document.getElementById("logo-banner");
+   if (banner) banner.style.setProperty("--logo-url", "url('" + (s.logoBg || DEF.logoBg) + "')");
+   const mini = document.getElementById("v-logo-mini");
+   if (mini) mini.src = s.logoBg || DEF.logoBg;
     m("v-logo-img", s.logoBg, DEF.logoBg);
     t("v-site-title", s.siteTitle); t("v-site-intro", s.siteIntro);
     t("v-bio-title", s.bioTitle); t("v-bio-desc", s.bioDesc);

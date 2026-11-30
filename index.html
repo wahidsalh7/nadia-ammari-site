@@ -199,7 +199,14 @@ function getSt(){
     });
   }catch(e){ return Object.assign({}, DEF); }
 }
-function setSt(s){ localStorage.setItem("nays_full_v7", JSON.stringify(s)); }
+function setSt(s){
+    const raw = JSON.stringify(s);
+    localStorage.setItem("nays_full_v7", raw);
+    localStorage.setItem("nays_v11", raw);
+    if (typeof window.cloudSaveState === "function") {
+      window.cloudSaveState({ state: s, nays_full_v7: raw, nays_v11: raw });
+    }
+  }
 function esc(v){ return String(v || "").replace(/"/g, "&quot;"); }
 function renderSite(){
   const s = getSt();
@@ -417,7 +424,14 @@ window.NAYS_DEF = {
       });
     }catch(e){ return Object.assign({}, DEF); }
   }
-  function setSt(st){ localStorage.setItem('nays_v11', JSON.stringify(st)); }
+  function setSt(s){
+    const raw = JSON.stringify(s);
+    localStorage.setItem("nays_full_v7", raw);
+    localStorage.setItem("nays_v11", raw);
+    if (typeof window.cloudSaveState === "function") {
+      window.cloudSaveState({ state: s, nays_full_v7: raw, nays_v11: raw });
+    }
+  }
   function esc(v){ return String(v || "").replace(/"/g, "&quot;"); }
   function renderSite(){
     const s = getSt();
@@ -719,21 +733,15 @@ window.SUPABASE_CONFIG = {
   };
   async function syncFromCloud() {
     const cloudData = await window.cloudLoadState();
-    if (cloudData && cloudData.allKeys && typeof cloudData.allKeys === "object") {
+    if (!cloudData) return;
+    const raw = cloudData.nays_v11 || cloudData.nays_full_v7 || (cloudData.state ? JSON.stringify(cloudData.state) : null);
+    if (raw) {
       syncingFromCloud = true;
-      Object.keys(cloudData.allKeys).forEach(k => {
-        if (!/supabase/i.test(k)) origSetItem(k, cloudData.allKeys[k]);
-      });
+      origSetItem("nays_full_v7", raw);
+      origSetItem("nays_v11", raw);
       syncingFromCloud = false;
-      const mergedJson = localStorage.getItem("nays_v11") || localStorage.getItem("nays_full_v7");
-      if (mergedJson) {
-        origSetItem("nays_v11", mergedJson);
-        origSetItem("nays_full_v7", mergedJson);
-      }
       if (typeof renderSite === "function") renderSite();
       if (typeof window.setLang === "function") window.setLang(localStorage.getItem("nays_lang") || "fr");
-      const curLang = localStorage.getItem("nays_lang") || "fr";
-      if (typeof window.setLang === "function") setTimeout(() => window.setLang(curLang), 50);
     }
   }
   window.syncStateFromCloudOnce = syncFromCloud;

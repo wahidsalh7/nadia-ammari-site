@@ -725,8 +725,15 @@ window.SUPABASE_CONFIG = {
         if (!/supabase/i.test(k)) origSetItem(k, cloudData.allKeys[k]);
       });
       syncingFromCloud = false;
+      const mergedJson = localStorage.getItem("nays_v11") || localStorage.getItem("nays_full_v7");
+      if (mergedJson) {
+        origSetItem("nays_v11", mergedJson);
+        origSetItem("nays_full_v7", mergedJson);
+      }
       if (typeof renderSite === "function") renderSite();
       if (typeof window.setLang === "function") window.setLang(localStorage.getItem("nays_lang") || "fr");
+      const curLang = localStorage.getItem("nays_lang") || "fr";
+      if (typeof window.setLang === "function") setTimeout(() => window.setLang(curLang), 50);
     }
   }
   window.syncStateFromCloudOnce = syncFromCloud;

@@ -2,34 +2,37 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Nays Massage — Dr. Nadia Ammari</title>
+<title>Nays Massage — Nadia Amri | Massage Thérapeutique & Énergie</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#f7faf8;color:#1d3329;line-height:1.6}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#f7faf8;color:#1d3329;line-height:1.7}
 header{background:#fff;border-bottom:1px solid #dce9e1;padding:.9rem 1.2rem;position:sticky;top:0;z-index:20}
 .hdr{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem}
-.brand{font-weight:800;font-size:1.1rem;color:#1f4f3b;text-decoration:none}
+.brand{font-weight:800;font-size:1.08rem;color:#1f4f3b;text-decoration:none}
 .nav{display:flex;flex-wrap:wrap;gap:.55rem}
 .nav a{text-decoration:none;color:#274739;font-size:.88rem;font-weight:600;padding:.35rem .7rem;border-radius:8px;background:#eef5f0}
 .nav a.active,.nav a:hover{background:#1f4f3b;color:#fff}
 main{max-width:1100px;margin:0 auto;padding:1.5rem 1.2rem}
-.top-bio-hero{position:relative;overflow:hidden;background:#163829;color:#fff;border:1px solid #dce9e1;border-radius:18px;padding:1.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.5rem;align-items:center}
-.top-bio-hero::before{content:"";position:absolute;inset:0;background-image:var(--logo-bg);background-size:210px;background-repeat:repeat;opacity:.14;pointer-events:none}
-.top-bio-hero>*{position:relative;z-index:1}
-.top-bio-hero img{width:100%;height:320px;object-fit:cover;border-radius:14px;display:block;border:2px solid rgba(255,255,255,.28)}
+.logo-banner{position:relative;overflow:hidden;border-radius:20px;border:1px solid #cfe0d5;min-height:290px;display:flex;align-items:flex-end;background:#143326 var(--logo-url) center/cover no-repeat}
+.logo-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,36,27,.22) 0%,rgba(14,36,27,.84) 100%)}
+.logo-banner-inner{position:relative;z-index:2;padding:1.6rem;color:#fff;width:100%}
+.logo-chip{display:inline-flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.16);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.3);padding:.35rem .85rem;border-radius:999px;font-size:.86rem;font-weight:700;margin-bottom:.65rem}
+.logo-chip img{width:28px;height:28px;border-radius:50%;object-fit:cover}
 .btn{display:inline-block;background:#1f4f3b;color:#fff;text-decoration:none;border:none;padding:.58rem 1.05rem;border-radius:10px;font-weight:600;cursor:pointer;font-size:.88rem}
-.btn.light-btn{background:#ffffff;color:#163829}
+.btn.light-btn{background:#ffffff;color:#143326}
 .btn.sec{background:#eef5f0;color:#1f4f3b;border:1px solid #c6ddd0}
 .btn.sm{padding:.38rem .72rem;font-size:.82rem}.btn.del{background:#fbeaea;color:#9b1c1c;border:1px solid #f0bcbc}
 .sec-box{margin-top:1.4rem;background:#fff;border:1px solid #dce9e1;border-radius:18px;padding:1.4rem}
-.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:.7rem;margin-top:.85rem}
-.pillar{background:rgba(255,255,255,.94);color:#1d3329;border-radius:12px;padding:.75rem}.pillar strong{display:block;color:#1f4f3b;margin-bottom:.2rem;font-size:.94rem}.pillar span{font-size:.84rem;color:#2f473c}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1rem}
+.bio-card{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.5rem;align-items:center}
+.bio-card img{width:100%;height:330px;object-fit:cover;border-radius:14px;display:block}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:.75rem;margin-top:.9rem}
+.pillar{background:#f2f8f4;border:1px solid #cfe0d5;border-radius:12px;padding:.8rem}.pillar strong{display:block;color:#1f4f3b;margin-bottom:.25rem;font-size:.94rem}.pillar span{font-size:.84rem;color:#2f473c}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:1rem;margin-top:1rem}
 .card{background:#fff;border:1px solid #dce9e1;border-radius:16px;padding:1.1rem;display:flex;flex-direction:column;justify-content:space-between}
 .card img{width:100%;height:175px;object-fit:cover;border-radius:12px;margin-bottom:.75rem;display:block}
 .meta-row{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin:.25rem 0 .55rem;font-size:.88rem}
-.price{font-weight:800;color:#1f4f3b;font-size:1.05rem}.dur{color:#4a6357;font-weight:600}
+.price{font-weight:800;color:#1f4f3b;font-size:1.08rem}.dur{color:#4a6357;font-weight:600}
 .cert-bottom{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;align-items:center}
-.cert-bottom img{width:100%;max-height:260px;object-fit:cover;border-radius:14px;display:block}
+.cert-bottom img{width:100%;max-height:270px;object-fit:cover;border-radius:14px;display:block}
 .info-box{background:#f2f8f4;border:1px solid #cfe0d5;padding:.75rem 1rem;border-radius:10px;font-weight:700;color:#1f4f3b;direction:ltr;text-align:left;margin-top:.6rem;white-space:pre-line}
 footer{margin-top:2.5rem;background:#fff;border-top:1px solid #dce9e1;padding:1.4rem 1.2rem;text-align:center}
 .socials{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-bottom:.8rem}
@@ -44,133 +47,54 @@ footer{margin-top:2.5rem;background:#fff;border-top:1px solid #dce9e1;padding:1.
 </style>
 </head>
 <body>
-<header><div class="hdr"><a href="index.html" class="brand">Nays Massage · Dr. Nadia Ammari</a><nav class="nav"><a href="index.html" class="active">الرئيسية</a><a href="soins.html">الجلسات والأسعار</a><a href="produits.html">المنتجات الطبيعية</a><a href="a-propos.html">الدكتورة ناديا</a><a href="contact.html">تواصل</a></nav></div></header>
+<header><div class="hdr"><a href="index.html" class="brand">Nays Massage · Nadia Amri</a><nav class="nav"><a href="index.html" class="active">الرئيسية</a><a href="soins.html">الجلسات والأسعار</a><a href="produits.html">المنتجات الطبيعية</a><a href="a-propos.html">ناديا عمري</a><a href="contact.html">تواصل</a></nav></div></header>
 <main>
-  <section id="top-bio-hero" class="top-bio-hero" style="--logo-bg:url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80')">
-    <div>
-      <h1 id="v-bio-title" style="margin:0 0 .45rem;color:#ffffff;font-size:1.35rem;"></h1>
-      <p id="v-bio-desc" style="margin:0 0 .85rem;color:#e6f2eb;font-size:.95rem;"></p>
-      <div class="pillars">
-        <div class="pillar"><strong>ممارسة أكسس بارز معتمدة</strong><span>تهدئة الذهن وتحرير الضغوط واستعادة التوازن الداخلي.</span></div>
-        <div class="pillar"><strong>معالجة معتمدة</strong><span>دمج العلاج بالطاقة مع المساج كمنهج متكامل وليس جلسة عادية.</span></div>
-        <div class="pillar"><strong>خبيرة مساج</strong><span>تقنيات تدليك وعناية متخصصة لتخفيف التوتر واستعادة النشاط.</span></div>
-      </div>
-      <div style="display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.95rem;"><a href="#v-services" class="btn light-btn">لائحة الأسعار والجلسات</a><a href="#cert-bottom" class="btn sec">الشهادة بالأسفل</a></div>
+  <section id="logo-banner" class="logo-banner" style="--logo-url:url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80')">
+    <div class="logo-banner-inner">
+      <div class="logo-chip"><img id="v-logo-mini" src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80" alt="Nays Massage Logo"/><span id="v-logo-tag">Nays Massage · مساج علاجي وتوازن الروح والجسد</span></div>
+      <h1 id="v-site-title" style="margin:0 0 .5rem;color:#fff;font-size:1.4rem;"></h1>
+      <p id="v-site-intro" style="margin:0 0 1rem;color:#eef7f1;max-width:780px;font-size:.96rem;"></p>
+      <div style="display:flex;gap:.7rem;flex-wrap:wrap;"><a href="#bio-section" class="btn light-btn">عن ناديا عمري وسيرتها</a><a href="#v-services" class="btn sec">الخدمات العلاجية والأسعار</a></div>
     </div>
-    <img id="v-bio-img" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80" alt="Dr. Nadia Ammari"/>
   </section>
 
-  <section class="sec-box"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem;"><h2 style="margin:0;color:#1f4f3b;font-size:1.15rem;">لائحة الأسعار والخدمات — Nays Massage</h2><a href="soins.html" class="btn sec sm">عرض الكل</a></div><div id="v-services" class="grid3"></div></section>
+  <section id="bio-section" class="sec-box">
+    <div class="bio-card">
+      <img id="v-bio-img" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80" alt="Nadia Amri"/>
+      <div>
+        <h2 id="v-bio-title" style="margin:0 0 .45rem;color:#1f4f3b;font-size:1.25rem;"></h2>
+        <p id="v-bio-desc" style="margin:0;color:#2c4439;font-size:.95rem;"></p>
+        <div class="pillars">
+          <div class="pillar"><strong>ممارسة أكسس بارز معتمدة</strong><span>تهدئة الفكر وتحرير الأثقال الذهنية والطاقية واستعادة الصفاء الداخلي.</span></div>
+          <div class="pillar"><strong>علاج بالمساج ومراكز الطاقة</strong><span>تتعامل مع الجسد بوعي عميق يربط الجسد بالنفس والروح لا كجلسة عادية.</span></div>
+          <div class="pillar"><strong>طب بديل وطاقة حيوية</strong><span>معتمدة في العلاج بالطاقة الحيوية وتقنيات المساج العلاجي المتكامل.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-box">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem;">
+      <div>
+        <h2 style="margin:0;color:#1f4f3b;font-size:1.15rem;">الخدمات العلاجية والأسعار — Grille Tarifaire</h2>
+        <p style="margin:.2rem 0 0;font-size:.86rem;color:#4a6357;">كل خدمة مرفقة بنبذة تعريفية، المدة، السعر، وحجز مباشر عبر واتساب.</p>
+      </div>
+      <a href="soins.html" class="btn sec sm">عرض الكل</a>
+    </div>
+    <div id="v-services" class="grid3"></div>
+  </section>
 
   <section class="sec-box"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem;"><h2 style="margin:0;color:#1f4f3b;font-size:1.15rem;">المنتجات الطبيعية — Produits Naturels</h2><a href="produits.html" class="btn sec sm">عرض الكل</a></div><div id="v-products" class="grid3"></div></section>
 
   <section id="cert-bottom" class="sec-box">
     <div class="cert-bottom">
       <div><h2 id="v-cert-title" style="margin:0 0 .45rem;color:#1f4f3b;font-size:1.15rem;"></h2><p id="v-cert-desc" style="margin:0 0 .6rem;color:#354c41;"></p><div id="v-phone" class="info-box"></div><div id="v-bank-info" class="info-box" style="font-weight:600;font-size:.88rem;"></div></div>
-      <img id="v-cert-img" src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80" alt="الشهادة والاعتماد"/>
+      <img id="v-cert-img" src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80" alt="شهادة العلاج بالطاقة الحيوية"/>
     </div>
   </section>
 </main>
 <footer><div class="socials"><a id="s-wa" href="https://wa.me/33655565852" target="_blank" rel="noopener noreferrer">WhatsApp</a><a id="s-tt" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="light">TikTok</a><a id="s-fb" href="https://www.facebook.com/share/1KgiVgoH3U/" target="_blank" rel="noopener noreferrer" class="light">Facebook</a><a id="s-ig" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="light">Instagram</a></div><div style="font-size:.85rem;color:#4a6357;margin-bottom:.5rem;">Nays Massage — 80 chemin des Courses, 31100 Toulouse · 10:00 - 19:00 (Lun-Sam)</div><button type="button" class="btn sec sm" onclick="openAdm()">لوحة الأدمن · Admin</button></footer>
-<div id="bk-modal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('open')"><div class="modal-box"><h3 style="margin:0;color:#1f4f3b;">حجز الخدمة / Réservation</h3><label>الخدمة المختارة</label><input id="bk-selected-label" type="text" readonly style="background:#f2f8f4;font-weight:700;color:#1f4f3b;"/><label>الاسم الكامل</label><input id="bk-name" type="text" placeholder="Nom complet"/><label>رقم الهاتف</label><input id="bk-phone" type="tel" placeholder="Téléphone"/><label>الحساب البنكي / Compte bancaire (IBAN / RIB)</label><textarea id="bk-bank-box" rows="2" readonly style="background:#f2f8f4;font-weight:700;color:#1f4f3b;"></textarea><label>ملاحظات</label><textarea id="bk-note" rows="2" placeholder="Message"></textarea><div style="display:flex;gap:.5rem;justify-content:flex-end;"><button type="button" class="btn sec sm" onclick="document.getElementById('bk-modal').classList.remove('open')">إغلاق</button><button type="button" class="btn sm" onclick="sendBk()">إرسال عبر واتساب</button></div></div></div>
-<div id="adm-modal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('open')"><div class="modal-box"><h3 style="margin:0;color:#1f4f3b;">لوحة الأدمن الشاملة · Admin</h3><label>صورة خلفية اللوجو في الأعلى</label>
-<div style="display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;">
-  <input id="a-logo-bg" type="text" placeholder="رابط أو صورة من الهاتف" style="flex:1 1 180px;"/>
-  <label class="btn sec sm" style="margin:0;">اختر من الهاتف <input type="file" accept="image/*" hidden onchange="pickFile(this,'a-logo-bg')"/></label>
-</div><label>عنوان السيرة والعلاجات بالأعلى</label><input id="a-bio-title" type="text"/><label>السيرة الذاتية ومنهج العلاج بالطاقة والمساج</label><textarea id="a-bio-desc" rows="2"></textarea><label>صورة الدكتورة بالأعلى</label><div style="display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;"><input id="a-bio-img" type="text" placeholder="رابط أو صورة من الهاتف" style="flex:1 1 180px;"/><label class="btn sec sm" style="margin:0;">اختر من الهاتف <input type="file" accept="image/*" hidden onchange="pickFile(this,'a-bio-img')"/></label></div><label>عنوان الشهادة بالأسفل</label><input id="a-cert-title" type="text"/><label>وصف الشهادة</label><textarea id="a-cert-desc" rows="2"></textarea><label>صورة الشهادة بالأسفل</label><div style="display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;"><input id="a-cert-img" type="text" placeholder="رابط أو صورة من الهاتف" style="flex:1 1 180px;"/><label class="btn sec sm" style="margin:0;">اختر من الهاتف <input type="file" accept="image/*" hidden onchange="pickFile(this,'a-cert-img')"/></label></div><label>الهاتف</label><input id="a-phone" type="text"/><label>الحساب البنكي (IBAN / RIB)</label><textarea id="a-bank" rows="2"></textarea><label>واتساب</label><input id="a-wa" type="text"/><label>TikTok / Facebook / Instagram</label><input id="a-tt" type="url"/><input id="a-fb" type="url"/><input id="a-ig" type="url"/><hr style="width:100%;border:none;border-top:1px solid #dce9e1"/><label>الخدمات والأسعار</label><div id="a-srv-list" style="display:grid;gap:.5rem;"></div><div class="adm-item"><strong>+ إضافة خدمة</strong><input id="add-srv-name" type="text" placeholder="اسم الخدمة"/><div style="display:grid;grid-template-columns:1fr 1fr;gap:.4rem;"><input id="add-srv-price" type="text" placeholder="السعر"/><input id="add-srv-dur" type="text" placeholder="المدة"/></div><div style="display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;"><input id="add-srv-img" type="text" placeholder="رابط أو صورة من الهاتف" style="flex:1 1 160px;"/><label class="btn sec sm" style="margin:0;">صورة من الهاتف <input type="file" accept="image/*" hidden onchange="pickFile(this,'add-srv-img')"/></label></div><textarea id="add-srv-desc" rows="2" placeholder="الوصف"></textarea><button type="button" class="btn sec sm" onclick="addEntry('services')">إضافة الخدمة</button></div><hr style="width:100%;border:none;border-top:1px solid #dce9e1"/><label>المنتجات</label><div id="a-prd-list" style="display:grid;gap:.5rem;"></div><div class="adm-item"><strong>+ إضافة منتج</strong><input id="add-prd-name" type="text" placeholder="اسم المنتج"/><div style="display:grid;grid-template-columns:1fr 1fr;gap:.4rem;"><input id="add-prd-price" type="text" placeholder="السعر"/><input id="add-prd-dur" type="text" placeholder="الحجم/المدة"/></div><div style="display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;"><input id="add-prd-img" type="text" placeholder="رابط أو صورة من الهاتف" style="flex:1 1 160px;"/><label class="btn sec sm" style="margin:0;">صورة من الهاتف <input type="file" accept="image/*" hidden onchange="pickFile(this,'add-prd-img')"/></label></div><textarea id="add-prd-desc" rows="2" placeholder="الوصف"></textarea><button type="button" class="btn sec sm" onclick="addEntry('products')">إضافة المنتج</button></div><div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:space-between;margin-top:.5rem;"><button type="button" class="btn sec sm" onclick="resetAll()">استعادة الافتراضي</button><div style="display:flex;gap:.5rem;"><button type="button" class="btn sec sm" onclick="document.getElementById('adm-modal').classList.remove('open')">إغلاق</button><button type="button" class="btn sm" onclick="saveAllAdm()">حفظ الكل</button></div></div></div></div>
-<script>
-const DEF={
-  logoBg:"https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80",
-  bioTitle:"Nays Massage — الدكتورة ناديا العماري",
-  bioDesc:"ممارسة أكسس بارز معتمدة، معالجة معتمدة، وخبيرة مساج؛ تقدم علاجاً بالطاقة مدمجاً مع المساج كمنهج متكامل وليس جلسة عادية — 80 chemin des Courses, 31100 Toulouse (10:00 - 19:00 من الاثنين إلى السبت).",
-  bioImg:"https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80",
-  certTitle:"الشهادات والاعتمادات — Certificats & Formations",
-  certDesc:"شهادات وتكوينات معتمدة في أكسس بارز، العلاج الطاقي المتكامل، وتقنيات التدليك والعناية بالجسم.",
-  certImg:"https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80",
-  phone:"06 55 56 58 52",
-  bankInfo:"IBAN : FR76 3000 0000 0000 0000 0000 000 — Compte Dr. Nadia Ammari",
-  wa:"33655565852",
-  tiktok:"https://www.tiktok.com",
-  facebook:"https://www.facebook.com/share/1KgiVgoH3U/",
-  instagram:"https://www.instagram.com",
-  services:[
-    {name:"باقة الترحيب",price:"60€",dur:"المدة: ساعة",desc:"جلسة متكاملة تساعد على الاسترخاء وتهدئة الجسم، مثالية كأول تجربة منعشة ومريحة.",img:"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},
-    {name:"ماديورثيرابي للوجه",price:"30€",dur:"المدة: 30 دقيقة",desc:"يساعد على تنشيط البشرة ومنحها نضارة وشداً طبيعياً.",img:"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},
-    {name:"الماديورثيرابي للجسم",price:"70€",dur:"المدة: ساعة",desc:"تقنية طبيعية بأدوات خشبية لتحفيز الدورة الدموية، نحت القوام وتقليل مظهر السيلوليت.",img:"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},
-    {name:"الليفتينغ الكولومبي",price:"50€",dur:"المدة: ساعة",desc:"تقنية غير جراحية لتحسين شكل الأرداف وشدها بشكل طبيعي.",img:"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},
-    {name:"تدليك بالمناشف الساخنة",price:"40€",dur:"المدة: 45 دقيقة",desc:"حرارة المناشف تساعد على إرخاء العضلات بعمق وتخفيف التوتر ومنح إحساس بالراحة.",img:"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},
-    {name:"أكسس بارز",price:"70€",dur:"المدة: ساعة",desc:"جلسة تساعد على تهدئة الذهن وتخفيف التوتر واستعادة التوازن الداخلي.",img:"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},
-    {name:"إضافة الأحجار البركانية الساخنة",price:"30€",dur:"المدة: 20 دقيقة",desc:"حرارة الأحجار تخفف التشنج العضلي وتساعد على الاسترخاء العميق.",img:"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},
-    {name:"تدليك فروة الرأس",price:"30€",dur:"المدة: 30 دقيقة",desc:"ينشط الدورة الدموية، يخفف التوتر ويساعد على الاسترخاء.",img:"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},
-    {name:"تدليك بالأكياس العطرية الساخنة",price:"30€",dur:"المدة: 20 دقيقة",desc:"أكياس عشبية دافئة تساعد على تهدئة الجسم وتخفيف الألم والتوتر.",img:"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},
-    {name:"التصريف اللمفاوي",price:"70€",dur:"المدة: ساعة",desc:"تدليك لطيف يساعد على تحفيز الجهاز اللمفاوي، تقليل احتباس السوائل ودعم راحة الجسم.",img:"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},
-    {name:"الحجامة الجافة مع التدليك العلاجي",price:"50€",dur:"المدة: 45 دقيقة",desc:"جلسة تساعد على تنشيط الدورة الدموية وتخفيف التشنجات ومنح الجسم شعوراً بالراحة.",img:"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"}
-  ],
-  products:[
-    {name:"Huiles & Soins Naturels",price:"35€",dur:"عناية طبيعية",desc:"منتجات طبيعية لطيفة للعناية بالجسم والبشرة.",img:"https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=80"},
-    {name:"Rituels Bien-être",price:"45€",dur:"توازن واسترخاء",desc:"تركيبات مختارة لدعم الاسترخاء والسكينة اليومية.",img:"https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=80"}
-  ]
-};
-function getSt(){try{const r=JSON.parse(localStorage.getItem("nays_full_v4")||"{}");return Object.assign({},DEF,r,{services:Array.isArray(r.services)?r.services:DEF.services.slice(),products:Array.isArray(r.products)?r.products:DEF.products.slice()});}catch(e){return Object.assign({},DEF);}}
-function setSt(s){localStorage.setItem("nays_full_v4",JSON.stringify(s));}
-function renderSite(){const s=getSt(),t=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;},im=(id,v,f)=>{const e=document.getElementById(id);if(e)e.src=v||f;};const hero=document.getElementById("top-bio-hero");if(hero)hero.style.setProperty("--logo-bg","url('"+(s.logoBg||DEF.logoBg)+"')");t("v-bio-title",s.bioTitle);t("v-bio-desc",s.bioDesc);im("v-bio-img",s.bioImg,DEF.bioImg);t("v-cert-title",s.certTitle);t("v-cert-desc",s.certDesc);im("v-cert-img",s.certImg,DEF.certImg);t("v-phone","Téléphone : "+s.phone);t("v-bank-info",s.bankInfo);const wa=document.getElementById("s-wa");if(wa)wa.href="https://wa.me/"+String(s.wa||"").replace(/[^0-9]/g,"");const tt=document.getElementById("s-tt");if(tt)tt.href=s.tiktok||"#";const fb=document.getElementById("s-fb");if(fb)fb.href=s.facebook||"https://www.facebook.com/share/1KgiVgoH3U/";const ig=document.getElementById("s-ig");if(ig)ig.href=s.instagram||"#";const sb=document.getElementById("v-services");if(sb)sb.innerHTML=s.services.map(x=>`<div class="card"><div><img src="${x.img||"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"}" alt="${x.name}"/><h3 style="margin:0 0 .2rem;color:#1f4f3b;">${x.name}</h3><div class="meta-row"><span class="price">${x.price}</span><span class="dur">${x.dur||""}</span></div><p style="margin:0 0 .8rem;font-size:.88rem;">${x.desc}</p></div><button type="button" class="btn" onclick="openBk('${(x.name+" — "+x.price+(x.dur?" ("+x.dur+")":"")).replace(/'/g,"")}')">حجز هذه الخدمة / Réserver</button></div>`).join("");const pb=document.getElementById("v-products");if(pb)pb.innerHTML=s.products.map(x=>`<div class="card"><div><img src="${x.img||"https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=80"}" alt="${x.name}"/><h3 style="margin:0 0 .2rem;color:#1f4f3b;">${x.name}</h3><div class="meta-row"><span class="price">${x.price}</span><span class="dur">${x.dur||""}</span></div><p style="margin:0 0 .8rem;font-size:.88rem;">${x.desc}</p></div><button type="button" class="btn" onclick="openBk('${(x.name+" — "+x.price).replace(/'/g,"")}')">طلب المنتج / Commander</button></div>`).join("");}
-function openBk(label){const s=getSt(),lbl=document.getElementById("bk-selected-label"),bb=document.getElementById("bk-bank-box");if(lbl)lbl.value=label||"خدمة من Nays Massage";if(bb)bb.value=s.bankInfo;document.getElementById("bk-modal").classList.add("open");}
-function sendBk(){const s=getSt(),item=document.getElementById("bk-selected-label").value,name=(document.getElementById("bk-name").value||"").trim(),phone=(document.getElementById("bk-phone").value||"").trim(),note=(document.getElementById("bk-note").value||"").trim(),msg="مرحباً Nays Massage، طلب حجز: "+item+(name?" | الاسم: "+name:"")+(phone?" | الهاتف: "+phone:"")+(note?" | ملاحظة: "+note:"");window.open("https://wa.me/"+String(s.wa||"33655565852").replace(/[^0-9]/g,"")+"?text="+encodeURIComponent(msg),"_blank");document.getElementById("bk-modal").classList.remove("open");}
-
-function compressImgDataUrl(dataUrl, maxW, q, cb){
-  const img = new Image();
-  img.onload = function(){
-    let w = img.width || maxW, hgt = img.height || maxW;
-    if (w > maxW) { hgt = Math.round((hgt * maxW) / w); w = maxW; }
-    const cv = document.createElement("canvas");
-    cv.width = w; cv.height = hgt;
-    const ctx = cv.getContext("2d");
-    ctx.drawImage(img, 0, 0, w, hgt);
-    cb(cv.toDataURL("image/jpeg", q));
-  };
-  img.onerror = function(){ cb(dataUrl); };
-  img.src = dataUrl;
-}
-function pickFile(inp, targetId){
-  const f = inp.files && inp.files[0];
-  if (!f) return;
-  const rd = new FileReader();
-  rd.onload = function(ev){
-    compressImgDataUrl(ev.target.result, 760, 0.72, function(small){
-      const el = document.getElementById(targetId);
-      if (el) el.value = small;
-      inp.value = "";
-    });
-  };
-  rd.readAsDataURL(f);
-}
-function pickListFile(inp, t, idx){
-  const f = inp.files && inp.files[0];
-  if (!f) return;
-  const rd = new FileReader();
-  rd.onload = function(ev){
-    compressImgDataUrl(ev.target.result, 700, 0.7, function(small){
-      const s = getSt();
-      syncListInputs(s);
-      if (s[t] && s[t][idx]) {
-        s[t][idx].img = small;
-        setSt(s);
-        renderSite();
-        drawAdmLists();
-      }
-      inp.value = "";
-    });
-  };
-  rd.readAsDataURL(f);
-}
-
-function drawAdmLists(){const s=getSt(),fn=(t,id)=>{const e=document.getElementById(id);if(!e)return;e.innerHTML=s[t].map((it,i)=>`<div class="adm-item"><div style="display:grid;grid-template-columns:1fr 90px;gap:.4rem;"><input type="text" data-type="${t}" data-idx="${i}" data-f="name" value="${it.name.replace(/"/g,"&quot;")}"/><input type="text" data-type="${t}" data-idx="${i}" data-f="price" value="${it.price.replace(/"/g,"&quot;")}"/></div><input type="text" data-type="${t}" data-idx="${i}" data-f="dur" value="${(it.dur||"").replace(/"/g,"&quot;")}" placeholder="المدة"/><div style="display:flex;gap:.35rem;align-items:center;flex-wrap:wrap;"><input type="text" data-type="${t}" data-idx="${i}" data-f="img" value="${(it.img||"").replace(/"/g,"&quot;")}" placeholder="رابط أو صورة من الهاتف" style="flex:1 1 150px;"/><label class="btn sec sm" style="margin:0;">من الهاتف<input type="file" accept="image/*" hidden onchange="pickListFile(this,'${t}',${i})"/></label></div><textarea rows="2" data-type="${t}" data-idx="${i}" data-f="desc">${it.desc}</textarea><div style="text-align:right;"><button type="button" class="btn del sm" onclick="removeEntry('${t}',${i})">حذف</button></div></div>`).join("");};fn("services","a-srv-list");fn("products","a-prd-list");}
-function syncListInputs(s){document.querySelectorAll("[data-type][data-idx][data-f]").forEach(inp=>{const t=inp.getAttribute("data-type"),i=Number(inp.getAttribute("data-idx")),f=inp.getAttribute("data-f");if(s[t]&&s[t][i])s[t][i][f]=inp.value;});}
-function addEntry(t){const s=getSt();syncListInputs(s);const p=t==="services"?"srv":"prd",name=(document.getElementById("add-"+p+"-name").value||"").trim(),price=(document.getElementById("add-"+p+"-price").value||"").trim()||"50€",dur=(document.getElementById("add-"+p+"-dur").value||"").trim()||"",img=(document.getElementById("add-"+p+"-img").value||"").trim()||(t==="services"?"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80":"https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=80"),desc=(document.getElementById("add-"+p+"-desc").value||"").trim()||"تفاصيل الخدمة";if(!name)return alert("أدخل الاسم أولاً");s[t].push({name,price,dur,img,desc});setSt(s);["name","price","dur","img","desc"].forEach(k=>document.getElementById("add-"+p+"-"+k).value="");renderSite();drawAdmLists();}
-function removeEntry(t,i){const s=getSt();syncListInputs(s);s[t].splice(i,1);setSt(s);renderSite();drawAdmLists();}
-function openAdm(){const pass=prompt("كلمة مرور لوحة الأدمن:");if(pass!=="1993"){if(pass!==null)alert("كلمة المرور غير صحيحة");return;}const s=getSt(),map={"a-logo-bg":"logoBg","a-bio-title":"bioTitle","a-bio-desc":"bioDesc","a-bio-img":"bioImg","a-cert-title":"certTitle","a-cert-desc":"certDesc","a-cert-img":"certImg","a-phone":"phone","a-bank":"bankInfo","a-wa":"wa","a-tt":"tiktok","a-fb":"facebook","a-ig":"instagram"};Object.keys(map).forEach(id=>{const el=document.getElementById(id);if(el)el.value=s[map[id]]||"";});drawAdmLists();document.getElementById("adm-modal").classList.add("open");}
-function saveAllAdm(){const s=getSt(),map={"a-logo-bg":"logoBg","a-bio-title":"bioTitle","a-bio-desc":"bioDesc","a-bio-img":"bioImg","a-cert-title":"certTitle","a-cert-desc":"certDesc","a-cert-img":"certImg","a-phone":"phone","a-bank":"bankInfo","a-wa":"wa","a-tt":"tiktok","a-fb":"facebook","a-ig":"instagram"};Object.keys(map).forEach(id=>{const el=document.getElementById(id);if(el&&el.value.trim())s[map[id]]=el.value.trim();});syncListInputs(s);setSt(s);renderSite();document.getElementById("adm-modal").classList.remove("open");alert("تم حفظ جميع التعديلات");}
-function resetAll(){localStorage.removeItem("nays_full_v4");renderSite();document.getElementById("adm-modal").classList.remove("open");alert("تمت استعادة الافتراضي");}
-renderSite();
-</script>
+<div id="bk-modal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('open')"><div class="modal-box"><h3 style="margin:0;color:#1f4f3b;">حجز الجلسة العلاجية / Réservation</h3><label>الخدمة المختارة</label><input id="bk-selected-label" type="text" readonly style="background:#f2f8f4;font-weight:700;color:#1f4f3b;"/><label>الاسم الكامل</label><input id="bk-name" type="text" placeholder="Nom complet"/><label>رقم الهاتف</label><input id="bk-phone" type="tel" placeholder="Téléphone"/><label>الحساب البنكي / Compte bancaire (IBAN / RIB)</label><textarea id="bk-bank-box" rows="2" readonly style="background:#f2f8f4;font-weight:700;color:#1f4f3b;"></textarea><label>ملاحظات</label><textarea id="bk-note" rows="2" placeholder="Message"></textarea><div style="display:flex;gap:.5rem;justify-content:flex-end;"><button type="button" class="btn sec sm" onclick="document.getElementById('bk-modal').classList.remove('open')">إغلاق</button><button type="button" class="btn sm" onclick="sendBk()">إرسال عبر واتساب</button></div></div></div>
+<div id="adm-modal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('open')"><div class="modal-box"><h3 style="margin:0;color:#1f4f3b;">لوحة الأدمن الشاملة · Admin</h3><label>صورة شعار اللوجو في الخلفية العلوية</label><div style="display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;"><input id="a-logo-bg" type="text" placeholder="رابط أو صورة من الهاتف" style="flex:1 1 180px;"/><label class="btn sec sm" style="margin:0;">اختر من الهاتف <input type="file" accept="image/*" hidden onchange="pickFile(this,'a-logo-bg')"/></label></div><label>عنوان المركز في الأعلى</label><input id="a-site-title" type="text"/><label>نبذة روحية عميقة عن المركز والدمج بين الجسد والروح</label><textarea id="a-site-intro" rows="3"></textarea><label>اسم ناديا عمري وعنوان السيرة</label><input id="a-bio-title" type="text"/><label>السيرة الذاتية (المساج العلاجي، الطب البديل، العلاج بالطاقة، البعد النفسي والروحي)</label><textarea id="a-bio-desc" rows="3"></textarea><label>صورة ناديا عمري الشخصية</label><div style="display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;"><input id="a-bio-img" type="text" placeholder="رابط أو صورة من الهاتف" style="flex:1 1 180px;"/><label class="btn sec sm" style="margin:0;">اختر من الهاتف <input type="file" accept="image/*" hidden onchange="pickFile(this,'a-bio-img')"/></label></div><label>عنوان الشهادة بالأسفل</label><input id="a-cert-title" type="text"/><label>وصف الشهادة</label><textarea id="a-cert-desc" rows="2"></textarea><label>صورة الشهادة بالأسفل</label><div style="display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;"><input id="a-cert-img" type="text" placeholder="رابط أو صورة من الهاتف" style="flex:1 1 180px;"/><label class="btn sec sm" style="margin:0;">اختر من الهاتف <input type="file" accept="image/*" hidden onchange="pickFile(this,'a-cert-img')"/></label></div><label>الهاتف</label><input id="a-phone" type="text"/><label>الحساب البنكي (IBAN / RIB)</label><textarea id="a-bank" rows="2"></textarea><label>واتساب</label><input id="a-wa" type="text"/><label>TikTok / Facebook / Instagram</label><input id="a-tt" type="url"/><input id="a-fb" type="url"/><input id="a-ig" type="url"/><hr style="width:100%;border:none;border-top:1px solid #dce9e1"/><label>الخدمات العلاجية والأسعار</label><div id="a-srv-list" style="display:grid;gap:.5rem;"></div><div class="adm-item"><strong>+ إضافة خدمة</strong><input id="add-srv-name" type="text" placeholder="اسم الخدمة"/><div style="display:grid;grid-template-columns:1fr 1fr;gap:.4rem;"><input id="add-srv-price" type="text" placeholder="السعر"/><input id="add-srv-dur" type="text" placeholder="المدة"/></div><div style="display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;"><input id="add-srv-img" type="text" placeholder="رابط أو صورة من الهاتف" style="flex:1 1 160px;"/><label class="btn sec sm" style="margin:0;">صورة من الهاتف <input type="file" accept="image/*" hidden onchange="pickFile(this,'add-srv-img')"/></label></div><textarea id="add-srv-desc" rows="2" placeholder="نبذة تعريفية عن الخدمة"></textarea><button type="button" class="btn sec sm" onclick="addEntry('services')">إضافة الخدمة</button></div><hr style="width:100%;border:none;border-top:1px solid #dce9e1"/><label>المنتجات</label><div id="a-prd-list" style="display:grid;gap:.5rem;"></div><div class="adm-item"><strong>+ إضافة منتج</strong><input id="add-prd-name" type="text" placeholder="اسم المنتج"/><div style="display:grid;grid-template-columns:1fr 1fr;gap:.4rem;"><input id="add-prd-price" type="text" placeholder="السعر"/><input id="add-prd-dur" type="text" placeholder="الحجم/المدة"/></div><div style="display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;"><input id="add-prd-img" type="text" placeholder="رابط أو صورة من الهاتف" style="flex:1 1 160px;"/><label class="btn sec sm" style="margin:0;">صورة من الهاتف <input type="file" accept="image/*" hidden onchange="pickFile(this,'add-prd-img')"/></label></div><textarea id="add-prd-desc" rows="2" placeholder="الوصف"></textarea><button type="button" class="btn sec sm" onclick="addEntry('products')">إضافة المنتج</button></div><div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:space-between;margin-top:.5rem;"><button type="button" class="btn sec sm" onclick="resetAll()">استعادة الافتراضي</button><div style="display:flex;gap:.5rem;"><button type="button" class="btn sec sm" onclick="document.getElementById('adm-modal').classList.remove('open')">إغلاق</button><button type="button" class="btn sm" onclick="saveAllAdm()">حفظ الكل</button></div></div></div></div>
+<div id="r2-mount"></div>
 </body></html>

@@ -722,28 +722,45 @@ window.SUPABASE_CONFIG = {
   let saveTimer = null;
   localStorage.setItem = function(k, v) {
     origSetItem(k, v);
-    if (!syncingFromCloud && /nays|site|state|content/i.test(k)) {
+    if (!syncingFromCloud && !/supabase|token|auth/i.test(k)) {
+      const n11 = localStorage.getItem("nays_v11");
+      const n7 = localStorage.getItem("nays_full_v7");
+      if (!n11 && !n7) return;
+      const chosen = n11 || n7;
       clearTimeout(saveTimer);
       saveTimer = setTimeout(() => {
-        const snapshot = {};
-        Object.keys(localStorage).forEach(key => {
-          if (!/supabase/i.test(key)) snapshot[key] = localStorage.getItem(key);
+        window.cloudSaveState({
+          state: chosen,
+          nays_v11: chosen,
+          nays_full_v7: chosen,
+          allKeys: {
+            nays_v11: chosen,
+            nays_full_v7: chosen,
+            nays_lang: localStorage.getItem("nays_lang") || "fr"
+          },
+          lastKey: k
         });
-        window.cloudSaveState({ allKeys: snapshot });
-      }, 300);
+      }, 150);
     }
   };
   async function syncFromCloud() {
     const cloudData = await window.cloudLoadState();
     if (!cloudData) return;
-    const raw = cloudData.nays_v11 || cloudData.nays_full_v7 || (cloudData.state ? JSON.stringify(cloudData.state) : null);
-    if (raw) {
-      syncingFromCloud = true;
-      origSetItem("nays_full_v7", raw);
-      origSetItem("nays_v11", raw);
-      syncingFromCloud = false;
-      if (typeof renderSite === "function") renderSite();
-      if (typeof window.setLang === "function") window.setLang(localStorage.getItem("nays_lang") || "fr");
+    const raw =
+      cloudData.nays_v11 ||
+      cloudData.nays_full_v7 ||
+      (cloudData.allKeys && (cloudData.allKeys.nays_v11 || cloudData.allKeys.nays_full_v7)) ||
+      (typeof cloudData.state === "string" ? cloudData.state : (cloudData.state ? JSON.stringify(cloudData.state) : null));
+    if (!raw || raw === "null") return;
+    syncingFromCloud = true;
+    origSetItem("nays_v11", raw);
+    origSetItem("nays_full_v7", raw);
+    syncingFromCloud = false;
+    if (typeof renderSite === "function") renderSite();
+    if (typeof window.setLang === "function") {
+      const lang = localStorage.getItem("nays_lang") || "fr";
+      window.setLang(lang);
+      setTimeout(() => { window.setLang(lang); if (typeof renderSite === "function") renderSite(); }, 80);
     }
   }
   window.syncStateFromCloudOnce = syncFromCloud;

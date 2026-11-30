@@ -52,7 +52,7 @@ footer{margin-top:2.4rem;background:#fff;border-top:1px solid #dce9e1;padding:1.
   <section id="logo-banner" class="logo-banner" style="--logo-url:url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80')">
     <div class="logo-banner-inner">
       <div class="logo-chip"><img id="v-logo-mini" src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80" alt="Nays Massage Logo"/><span id="v-logo-tag">Nays Massage · مساج علاجي وتوازن الروح والجسد</span></div>
-      <h1 id="v-site-title" style="margin:0 0 .5rem;color:#fff;font-size:1.35rem;"></h1>
+      <svg width="96" height="42" viewBox="0 0 180 70" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;margin-bottom:.4rem;"><circle cx="32" cy="35" r="24" fill="rgba(255,255,255,.16)" stroke="#ffffff" stroke-width="2"/><path d="M32 16C28 23 27 28 32 33C37 28 36 23 32 16Z" fill="#ffffff"/><path d="M18 36C23 32 28 33 32 37C27 40 22 40 18 36Z" fill="#cde8d8"/><path d="M46 36C41 32 36 33 32 37C37 40 42 40 46 36Z" fill="#cde8d8"/><path d="M18 44C23 50 41 50 46 44H18Z" fill="#ffffff"/><text x="65" y="34" fill="#ffffff" font-family="serif" font-size="22" font-weight="700">Nays</text><text x="65" y="53" fill="#d8eee1" font-family="sans-serif" font-size="13" letter-spacing="1.5">MASSAGE</text></svg><h1 id="v-site-title" style="margin:0 0 .5rem;color:#fff;font-size:1.32rem;">حيث يلتقي المساج العلاجي بصفاء الروح وطمأنينة النفس</h1>
       <p id="v-site-intro" style="margin:0 0 1rem;color:#eef7f1;max-width:780px;font-size:.95rem;"></p>
       <div style="display:flex;gap:.7rem;flex-wrap:wrap;"><a href="#bio-section" class="btn light-btn">سيرة ناديا عمري</a><a href="#v-services" class="btn sec">الخدمات العلاجية والأسعار</a></div>
     </div>
@@ -88,12 +88,12 @@ footer{margin-top:2.4rem;background:#fff;border-top:1px solid #dce9e1;padding:1.
 
   <section id="cert-bottom" class="sec-box">
     <div class="cert-bottom">
-      <div><h2 id="v-cert-title" style="margin:0 0 .45rem;color:#1f4f3b;font-size:1.15rem;"></h2><p id="v-cert-desc" style="margin:0 0 .6rem;color:#354c41;"></p><div id="v-phone" class="info-box"></div><div id="v-bank-info" class="info-box" style="font-weight:600;font-size:.88rem;"></div></div>
+      <div><h2 id="v-cert-title" style="margin:0 0 .45rem;color:#1f4f3b;font-size:1.15rem;"></h2><p id="v-cert-desc" style="margin:0 0 .6rem;color:#354c41;"></p><div id="v-phone" class="info-box"></div></div>
       <img id="v-cert-img" src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80" alt="الشهادات والتكوين"/>
     </div>
   </section>
 </main>
-<footer><div class="socials"><a id="s-wa" href="https://wa.me/33655565852" target="_blank" rel="noopener noreferrer">WhatsApp</a><a id="s-tt" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="light">TikTok</a><a id="s-fb" href="https://www.facebook.com/share/1KgiVgoH3U/" target="_blank" rel="noopener noreferrer" class="light">Facebook</a><a id="s-ig" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="light">Instagram</a></div><div style="font-size:.85rem;color:#4a6357;margin-bottom:.5rem;">Nays Massage — 80 chemin des Courses, 31100 Toulouse · 10:00 - 19:00 (Lun-Sam)</div><button type="button" class="btn sec sm" onclick="openAdm()">لوحة الأدمن · Admin (1993)</button></footer>
+<footer><div class="socials"><a id="s-wa" href="https://wa.me/33655565852" target="_blank" rel="noopener noreferrer">WhatsApp</a><a id="s-tt" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="light">TikTok</a><a id="s-fb" href="https://www.facebook.com/share/1KgiVgoH3U/" target="_blank" rel="noopener noreferrer" class="light">Facebook</a><a id="s-ig" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="light">Instagram</a></div><div style="font-size:.85rem;color:#4a6357;margin-bottom:.5rem;">Nays Massage — 80 chemin des Courses, 31100 Toulouse · 10:00 - 19:00 (Lun-Sam)</div><button type="button" class="btn sec sm" onclick="openAdm()">لوحة الأدمن · Admin</button></footer>
 
 <div id="bk-modal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('open')"><div class="modal-box">
   <h3 style="margin:0;color:#1f4f3b;">تأكيد الحجز / Réservation</h3>
@@ -217,7 +217,7 @@ function renderSite(){
   txt("v-cert-desc", s.certDesc);
   img("v-cert-img", s.certImg, DEF.certImg);
   txt("v-phone", "Téléphone : " + (s.phone || ""));
-  txt("v-bank-info", s.bankInfo || "");
+  
   const wa = document.getElementById("s-wa"); if (wa) wa.href = "https://wa.me/" + String(s.wa || "").replace(/[^0-9]/g, "");
   const tt = document.getElementById("s-tt"); if (tt) tt.href = s.tiktok || "#";
   const fb = document.getElementById("s-fb"); if (fb) fb.href = s.facebook || DEF.facebook;
@@ -357,21 +357,21 @@ window.NAYS_DEF = {
   facebook: FB,
   instagram: "https://www.instagram.com",
   services: [
-    {name:"باقة الترحيب — Pack de Bienvenue",price:"60€",dur:"المدة: ساعة",desc:"جلسة علاجية متكاملة تجمع بين تهدئة الجسد وطمأنينة النفس، مثالية كأول تجربة منعشة ومريحة وموازنة للروح.",img:C1},
-    {name:"ماديورثيرابي للوجه — Madérothérapie Faciale",price:"30€",dur:"المدة: 30 دقيقة",desc:"علاج لطيف ينشط الدورة الدموية ويمنح البشرة إشراقة وحيوية وشداً طبيعياً مع إحساس بالسكينة.",img:C1},
-    {name:"الماديورثيرابي للجسم — Madérothérapie Corporelle",price:"70€",dur:"المدة: ساعة",desc:"تقنية علاجية طبيعية بأدوات خشبية تحفز الدورة الدموية ومراكز الجريان وتنحت القوام وتقلل السيلوليت.",img:C1},
-    {name:"الليفتينغ الكولومبي — Lifting Colombien",price:"50€",dur:"المدة: ساعة",desc:"تقنية غير جراحية تمنح الأرداف شكلاً متناسقاً وشداً طبيعياً وتعزز الحيوية والتوازن.",img:C1},
-    {name:"تدليك بالمناشف الساخنة — Massage Serviettes Chaudes",price:"40€",dur:"المدة: 45 دقيقة",desc:"دفء المناشف يرخّي العضلات بعمق ويخفف التوتر النفسي والجسدي ويمنح راحة وهدوءاً.",img:C1},
-    {name:"أكسس بارز — Access Bars",price:"70€",dur:"المدة: ساعة",desc:"جلسة علاجية طاقية تعمل على نقاط الرأس لتهدئة الذهن وتحرير الضغوط الذهنية واستعادة التوازن الداخلي.",img:C1},
-    {name:"إضافة الأحجار البركانية الساخنة — Pierres Chaudes",price:"30€",dur:"المدة: 20 دقيقة",desc:"حرارة الأحجار البركانية تخفف التشنج العضلي ومراكز التوتر وتساعد على الاسترخاء العميق.",img:C1},
-    {name:"تدليك فروة الرأس — Massage Cuir Chevelu",price:"30€",dur:"المدة: 30 دقيقة",desc:"ينشط الدورة الدموية ويخفف الثقل الذهني والتوتر النفسي ويساعد على الصفاء والاسترخاء.",img:C1},
-    {name:"تدليك بالأكياس العطرية الساخنة — Pochons Aromatiques",price:"30€",dur:"المدة: 20 دقيقة",desc:"أكياس عشبية دافئة تساعد على تهدئة الجسد وتخفيف الألم والتوتر وتناغم الطاقة الداخلية.",img:C1},
-    {name:"التصريف اللمفاوي — Drainage Lymphatique",price:"70€",dur:"المدة: ساعة",desc:"تدليك علاجي لطيف يحفز الجهاز اللمفاوي، يقلل احتباس السوائل ويدعم راحة الجسد وتوازنه.",img:C1},
-    {name:"الحجامة الجافة مع التدليك العلاجي — Hijama Sèche & Massage",price:"50€",dur:"المدة: 45 دقيقة",desc:"جلسة تجمع بين الحجامة الجافة والمساج العلاجي لتنشيط الدورة الدموية وتخفيف التشنجات ومنح الراحة.",img:C1}
+    {name:"باقة الترحيب — Pack de Bienvenue",price:"60€",dur:"المدة: ساعة",desc:"جلسة علاجية متكاملة تجمع بين تهدئة الجسد وطمأنينة النفس، مثالية كأول تجربة منعشة ومريحة وموازنة للروح.",img:'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80'},
+    {name:"ماديورثيرابي للوجه — Madérothérapie Faciale",price:"30€",dur:"المدة: 30 دقيقة",desc:"علاج لطيف ينشط الدورة الدموية ويمنح البشرة إشراقة وحيوية وشداً طبيعياً مع إحساس بالسكينة.",img:'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80'},
+    {name:"الماديورثيرابي للجسم — Madérothérapie Corporelle",price:"70€",dur:"المدة: ساعة",desc:"تقنية علاجية طبيعية بأدوات خشبية تحفز الدورة الدموية ومراكز الجريان وتنحت القوام وتقلل السيلوليت.",img:'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=80'},
+    {name:"الليفتينغ الكولومبي — Lifting Colombien",price:"50€",dur:"المدة: ساعة",desc:"تقنية غير جراحية تمنح الأرداف شكلاً متناسقاً وشداً طبيعياً وتعزز الحيوية والتوازن.",img:'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80'},
+    {name:"تدليك بالمناشف الساخنة — Massage Serviettes Chaudes",price:"40€",dur:"المدة: 45 دقيقة",desc:"دفء المناشف يرخّي العضلات بعمق ويخفف التوتر النفسي والجسدي ويمنح راحة وهدوءاً.",img:'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80'},
+    {name:"أكسس بارز — Access Bars",price:"70€",dur:"المدة: ساعة",desc:"جلسة علاجية طاقية تعمل على نقاط الرأس لتهدئة الذهن وتحرير الضغوط الذهنية واستعادة التوازن الداخلي.",img:'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=80'},
+    {name:"إضافة الأحجار البركانية الساخنة — Pierres Chaudes",price:"30€",dur:"المدة: 20 دقيقة",desc:"حرارة الأحجار البركانية تخفف التشنج العضلي ومراكز التوتر وتساعد على الاسترخاء العميق.",img:'https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=800&q=80'},
+    {name:"تدليك فروة الرأس — Massage Cuir Chevelu",price:"30€",dur:"المدة: 30 دقيقة",desc:"ينشط الدورة الدموية ويخفف الثقل الذهني والتوتر النفسي ويساعد على الصفاء والاسترخاء.",img:'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=800&q=80'},
+    {name:"تدليك بالأكياس العطرية الساخنة — Pochons Aromatiques",price:"30€",dur:"المدة: 20 دقيقة",desc:"أكياس عشبية دافئة تساعد على تهدئة الجسد وتخفيف الألم والتوتر وتناغم الطاقة الداخلية.",img:'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=80'},
+    {name:"التصريف اللمفاوي — Drainage Lymphatique",price:"70€",dur:"المدة: ساعة",desc:"تدليك علاجي لطيف يحفز الجهاز اللمفاوي، يقلل احتباس السوائل ويدعم راحة الجسد وتوازنه.",img:'https://images.unsplash.com/photo-1591343395082-e120087004b4?auto=format&fit=crop&w=800&q=80'},
+    {name:"الحجامة الجافة مع التدليك العلاجي — Hijama Sèche & Massage",price:"50€",dur:"المدة: 45 دقيقة",desc:"جلسة تجمع بين الحجامة الجافة والمساج العلاجي لتنشيط الدورة الدموية وتخفيف التشنجات ومنح الراحة.",img:'https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=800&q=80'}
   ],
   products: [
-    {name:"Huiles & Soins Naturels",price:"35€",dur:"عناية طبيعية",desc:"منتجات طبيعية مختارة بلطف للعناية بالجسد والبشرة ودعم التوازن والسكينة.",img:C3},
-    {name:"Rituels Bien-être",price:"45€",dur:"توازن وروحانية",desc:"تركيبات طبيعية لطيفة تعزز الهدوء النفسي والطاقي وتكمل جلسات المساج العلاجي.",img:C3}
+    {name:"Huiles & Soins Naturels",price:"35€",dur:"عناية طبيعية",desc:"منتجات طبيعية مختارة بلطف للعناية بالجسد والبشرة ودعم التوازن والسكينة.",img:'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80'},
+    {name:"Rituels Bien-être",price:"45€",dur:"توازن وروحانية",desc:"تركيبات طبيعية لطيفة تعزز الهدوء النفسي والطاقي وتكمل جلسات المساج العلاجي.",img:'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80'}
   ]
 };
 
@@ -410,14 +410,14 @@ window.NAYS_DEF = {
   };
   function getSt(){
     try{
-      const r = JSON.parse(localStorage.getItem("nays_v9") || "{}");
+      const r = JSON.parse(localStorage.getItem('nays_v11') || "{}");
       return Object.assign({}, DEF, r, {
         services: Array.isArray(r.services) && r.services.length ? r.services : (DEF.services || []).slice(),
         products: Array.isArray(r.products) && r.products.length ? r.products : (DEF.products || []).slice()
       });
     }catch(e){ return Object.assign({}, DEF); }
   }
-  function setSt(st){ localStorage.setItem("nays_v9", JSON.stringify(st)); }
+  function setSt(st){ localStorage.setItem('nays_v11', JSON.stringify(st)); }
   function esc(v){ return String(v || "").replace(/"/g, "&quot;"); }
   function renderSite(){
     const s = getSt();
@@ -512,7 +512,7 @@ window.NAYS_DEF = {
     Object.keys(map).forEach(function(id){ const el = document.getElementById(id); if (el && el.value.trim()) s[map[id]] = el.value.trim(); });
     syncListInputs(s); setSt(s); renderSite(); document.getElementById("adm-modal").classList.remove("open"); alert("تم حفظ جميع التعديلات");
   };
-  window.resetAll = function(){ localStorage.removeItem("nays_v9"); renderSite(); document.getElementById("adm-modal").classList.remove("open"); alert("تمت استعادة الافتراضي"); };
+  window.resetAll = function(){ localStorage.removeItem('nays_v11'); renderSite(); document.getElementById("adm-modal").classList.remove("open"); alert("تمت استعادة الافتراضي"); };
   renderSite();
 })();
 

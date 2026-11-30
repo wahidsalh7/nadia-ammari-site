@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr" dir="ltr">
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Nays Massage — Nadia Amri | مساج علاجي وطاقة</title>
@@ -47,7 +47,7 @@ footer{margin-top:2.4rem;background:#fff;border-top:1px solid #dce9e1;padding:1.
 </style>
 </head>
 <body>
-<header><div class="hdr"><a href="index.html" class="brand">Nays Massage · Nadia Amri</a><nav class="nav"><a href="index.html" class="active">الرئيسية</a><a href="#v-services">الخدمات والأسعار</a><a href="#v-products">المنتجات</a><a href="#bio-section">ناديا عمري</a><a href="#cert-bottom">الشهادات</a></nav></div></header>
+<header><div class="hdr"><a href="index.html" class="brand">Nays Massage · Nadia Amri</a><nav class="nav"><a href="#logo-hero" id="n-home">Accueil</a><a href="#services-sec" id="n-srv">Soins & Tarifs</a><a href="#products-sec" id="n-prd">Produits</a><a href="#bio-sec" id="n-bio">Nadia Amri</a><a href="#cert-sec" id="n-cert">Certificats</a><button type="button" class="btn sec sm" onclick="setLang('fr')">FR</button><button type="button" class="btn sec sm" onclick="setLang('ar')">العربية</button></nav></div></header>
 <main>
   <section id="logo-banner" class="logo-banner" style="--logo-url:url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80')">
     <div class="logo-banner-inner">
@@ -516,5 +516,87 @@ window.NAYS_DEF = {
   renderSite();
 })();
 
+</script>
+
+<script>
+const LANGS = {
+  fr: {
+    dir: "ltr", lang: "fr",
+    home: "Accueil", srv: "Soins & Tarifs", prd: "Produits", bio: "Nadia Amri", cert: "Certificats",
+    title: "Là où le massage thérapeutique rencontre la paix de l'âme et la sérénité",
+    intro: "Chez Nays Massage, nous proposons un massage thérapeutique profond qui unit avec amour le corps et l'âme, agissant sur les plans physique, émotionnel et énergétique pour offrir un soin unique et de grande qualité à Toulouse (80 chemin des Courses, 31100 Toulouse · Lun–Sam 10:00–19:00).",
+    btnSrv: "Découvrir les soins & tarifs", btnBio: "Parcours de Nadia Amri",
+    bioTitle: "Nadia Amri — Praticienne en Massage Thérapeutique & Énergie",
+    bioDesc: "Praticienne spécialisée en massage thérapeutique, Access Bars et bio-énergie, titulaire de certifications en médecines alternatives et soins énergétiques. Elle unit avec amour le corps et l'âme pour accompagner la personne dans sa globalité physique, émotionnelle et énergétique.",
+    p1t: "Praticienne Access Bars", p1d: "Apaisement du mental, libération des tensions et clarté intérieure.",
+    p2t: "Massage & Centres d'Énergie", p2d: "Alliance bienveillante du corps, de l'âme et de l'équilibre énergétique.",
+    p3t: "Médecines Douces & Bio-Énergie", p3d: "Formations et certifications en soin énergétique et massage thérapeutique.",
+    srvHead: "Soins Thérapeutiques & Tarifs — Nays Massage",
+    srvSub: "Chaque soin inclut sa présentation, sa durée, son tarif et une réservation directe avec date, heure et IBAN.",
+    prdHead: "Produits Naturels — Nays Massage",
+    certTitle: "Certificats & Formations",
+    certDesc: "Certifications et formations en bio-énergie, médecines alternatives, Access Bars et techniques de massage thérapeutique.",
+    bookBtn: "Réserver ce soin", ordBtn: "Commander", admBtn: "Espace Admin",
+    bkTitle: "Réservation / حجز الجلسة", bkSrv: "Soin, tarif et durée", bkName: "Nom et prénom", bkPhone: "Téléphone",
+    bkDate: "Date souhaitée", bkTime: "Heure souhaitée", bkBank: "Compte bancaire (IBAN / RIB)", bkNote: "Notes / Remarques",
+    close: "Fermer", sendWa: "Envoyer sur WhatsApp"
+  },
+  ar: {
+    dir: "rtl", lang: "ar",
+    home: "الرئيسية", srv: "الخدمات والأسعار", prd: "المنتجات", bio: "ناديا عمري", cert: "الشهادات",
+    title: "حيث يلتقي المساج العلاجي بصفاء الروح وطمأنينة النفس",
+    intro: "في مركز Nays Massage نقدم مساجاً علاجياً عميقاً يدمج بحب ووعي بين الجسد والروح، ليعمل على البعد الجسدي والنفسي ومراكز الطاقة معاً، بعيداً عن الجلسات التقليدية العابرة، بجودة عالية وفريدة في تولوز (80 chemin des Courses, 31100 Toulouse · من الاثنين إلى السبت من 10:00 إلى 19:00).",
+    btnSrv: "تصفح الخدمات والأسعار", btnBio: "سيرة ناديا عمري",
+    bioTitle: "ناديا عمري — Nadia Amri",
+    bioDesc: "ممارسة متخصصة في المساج العلاجي وتقنيات أكسس بارز والعلاج بالطاقة الحيوية، تحمل شهادات في علوم الطب البديل والعلاج بالطاقة. تدمج بحب بين الجسد والروح لتتعامل مع الجسد ليس مادياً فحسب، بل نفسياً وطاقياً ومراكز الطاقة بتوازن وسكينة.",
+    p1t: "ممارسة أكسس بارز معتمدة", p1d: "تهدئة الذهن وتحرير الضغوط والأفكار المثقلة واستعادة التوازن الداخلي.",
+    p2t: "مساج علاجي ومراكز الطاقة", p2d: "دمج محب بين الجسد والروح والجانب النفسي والطاقي في كل جلسة.",
+    p3t: "طب بديل وطاقة حيوية", p3d: "شهادات وتكوينات في العلاج بالطاقة الحيوية والتدليك العلاجي.",
+    srvHead: "الخدمات العلاجية والأسعار — Grille Tarifaire",
+    srvSub: "كل خدمة مرفقة بنبذة تعريفية، المدة، السعر، وحجز مباشر يضم التاريخ والوقت والحساب البنكي.",
+    prdHead: "المنتجات الطبيعية — Produits Naturels",
+    certTitle: "الشهادات والتكوين — Certificats & Formations",
+    certDesc: "شهادات وتكوينات في العلاج بالطاقة الحيوية، علوم الطب البديل، أكسس بارز، وتقنيات المساج العلاجي والعناية المتكاملة.",
+    bookBtn: "حجز هذه الجلسة", ordBtn: "طلب المنتج", admBtn: "لوحة الأدمن · Admin",
+    bkTitle: "حجز الجلسة / Réservation", bkSrv: "الخدمة والسعر والمدة", bkName: "الاسم واللقب", bkPhone: "رقم الهاتف",
+    bkDate: "تاريخ الحجز", bkTime: "الوقت", bkBank: "الحساب البنكي (IBAN / RIB)", bkNote: "ملاحظات",
+    close: "إغلاق", sendWa: "إرسال عبر واتساب"
+  }
+};
+window.setLang = function(code){
+  const l = LANGS[code] || LANGS.fr;
+  localStorage.setItem("nays_lang", l.lang);
+  document.documentElement.lang = l.lang;
+  document.documentElement.dir = l.dir;
+  const setT = (sel, val) => { const el = document.querySelector(sel); if (el) el.textContent = val; };
+  setT("#n-home", l.home); setT("#n-srv", l.srv); setT("#n-prd", l.prd); setT("#n-bio", l.bio); setT("#n-cert", l.cert);
+  setT("#v-site-title", l.title); setT("#v-site-intro", l.intro);
+  setT("#logo-hero .btn.light", l.btnSrv); setT("#logo-hero .btn.sec", l.btnBio);
+  setT("#v-bio-title", l.bioTitle); setT("#v-bio-desc", l.bioDesc);
+  const pills = document.querySelectorAll("#bio-sec .pillar");
+  if (pills[0]) { pills[0].querySelector("strong").textContent = l.p1t; pills[0].querySelector("span").textContent = l.p1d; }
+  if (pills[1]) { pills[1].querySelector("strong").textContent = l.p2t; pills[1].querySelector("span").textContent = l.p2d; }
+  if (pills[2]) { pills[2].querySelector("strong").textContent = l.p3t; pills[2].querySelector("span").textContent = l.p3d; }
+  setT("#services-sec h2", l.srvHead); setT("#services-sec p", l.srvSub);
+  setT("#products-sec h2", l.prdHead);
+  setT("#v-cert-title", l.certTitle); setT("#v-cert-desc", l.certDesc);
+  setT("footer .btn.sec", l.admBtn);
+  document.querySelectorAll("#v-services .card .btn").forEach(b => b.textContent = l.bookBtn);
+  document.querySelectorAll("#v-products .card .btn").forEach(b => b.textContent = l.ordBtn);
+  const mb = document.querySelectorAll("#bk-modal .modal-box label");
+  setT("#bk-modal .modal-box h3", l.bkTitle);
+  if (mb[0]) mb[0].textContent = l.bkSrv; if (mb[1]) mb[1].textContent = l.bkName;
+  if (mb[2]) mb[2].textContent = l.bkPhone; if (mb[3]) mb[3].textContent = l.bkDate;
+  if (mb[4]) mb[4].textContent = l.bkTime; if (mb[5]) mb[5].textContent = l.bkBank;
+  if (mb[6]) mb[6].textContent = l.bkNote;
+  const bBtns = document.querySelectorAll("#bk-modal .modal-box .btn");
+  if (bBtns[0]) bBtns[0].textContent = l.close;
+  if (bBtns[1]) bBtns[1].textContent = l.sendWa;
+};
+document.addEventListener("DOMContentLoaded", function(){
+  const saved = localStorage.getItem("nays_lang") || "fr";
+  setLang(saved);
+});
+setTimeout(function(){ setLang(localStorage.getItem("nays_lang") || "fr"); }, 80);
 </script>
 </body></html>

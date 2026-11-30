@@ -182,7 +182,8 @@ window.pickListFile = function(inp, kind, idx){
       if (s[kind] && s[kind][idx]) {
         s[kind][idx].img = small;
         setSt(s);
-        renderSite();
+  try { localStorage.setItem("nays_v11", JSON.stringify(s)); localStorage.setItem("nays_full_v7", JSON.stringify(s)); window.pushNadiaCloudNow(s); } catch (e) {}
+  renderSite();
         drawAdmLists();
       }
       inp.value = "";
@@ -316,6 +317,42 @@ window.openAdm = function(){
   drawAdmLists();
   document.getElementById("adm-modal").classList.add("open");
 };
+
+window.pushNadiaCloudNow = async function(stateObj) {
+  try {
+    const raw = typeof stateObj === "string" ? stateObj : JSON.stringify(stateObj);
+    if (!raw || raw === "null") return false;
+    const url = "https://wzqtknhakarrsthodybq.supabase.co/rest/v1/site_state?on_conflict=id";
+    const key = "sb_publishable_G7AzsYBvaGEFEHUugx-GSw_j9eqguYj";
+    const res = await fetch(url, {
+      method: "POST",
+      headers: {
+        "apikey": key,
+        "Authorization": "Bearer " + key,
+        "Content-Type": "application/json",
+        "Prefer": "resolution=merge-duplicates,return=representation"
+      },
+      body: JSON.stringify({
+        id: "nadia-main",
+        data: {
+          state: raw,
+          nays_v11: raw,
+          nays_full_v7: raw,
+          allKeys: {
+            nays_v11: raw,
+            nays_full_v7: raw,
+            nays_lang: localStorage.getItem("nays_lang") || "fr"
+          }
+        },
+        updated_at: new Date().toISOString()
+      })
+    });
+    return res.ok;
+  } catch (e) {
+    return false;
+  }
+};
+
 window.saveAllAdm = function(){
   const s = getSt();
   const map = {

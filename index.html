@@ -644,4 +644,97 @@ window.setLang = function(code){
 };
 setTimeout(() => window.setLang(localStorage.getItem("nays_lang") || "fr"), 120);
 </script>
+
+<script>
+window.SUPABASE_CONFIG = {
+  url: "https://wzqtknhakarrsthodybq.supabase.co",
+  anonKey: "sb_publishable_G7AzsYBvaGEFEHUugx-GSw_j9eqguYj",
+  table: "site_state",
+  bucket: "site-media",
+  adminPin: "1993"
+};
+</script>
+
+<script id="cloud-sync-engine">
+(function() {
+  const cfg = window.SUPABASE_CONFIG;
+  if (!cfg || !cfg.url || !cfg.anonKey) return;
+  const restBase = cfg.url.replace(/\/+$/, "") + "/rest/v1/" + cfg.table;
+  const storageBase = cfg.url.replace(/\/+$/, "") + "/storage/v1/object/" + cfg.bucket;
+  const headers = {
+    "apikey": cfg.anonKey,
+    "Authorization": "Bearer " + cfg.anonKey,
+    "Content-Type": "application/json"
+  };
+  window.cloudSaveState = async function(payloadObj) {
+    try {
+      const body = JSON.stringify({ id: "nadia-main", data: payloadObj, updated_at: new Date().toISOString() });
+      const res = await fetch(restBase + "?on_conflict=id", {
+        method: "POST",
+        headers: Object.assign({}, headers, { "Prefer": "resolution=merge-duplicates,return=representation" }),
+        body
+      });
+      return res.ok;
+    } catch (e) { return false; }
+  };
+  window.cloudLoadState = async function() {
+    try {
+      const res = await fetch(restBase + "?id=eq.nadia-main&select=data,updated_at", { method: "GET", headers });
+      if (!res.ok) return null;
+      const rows = await res.json();
+      return (rows && rows[0] && rows[0].data) ? rows[0].data : null;
+    } catch (e) { return null; }
+  };
+  window.cloudUploadFile = async function(file) {
+    if (!file) return null;
+    const safeName = Date.now() + "_" + file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const res = await fetch(storageBase + "/" + encodeURIComponent(safeName), {
+      method: "POST",
+      headers: {
+        "apikey": cfg.anonKey,
+        "Authorization": "Bearer " + cfg.anonKey,
+        "Content-Type": file.type || "application/octet-stream",
+        "x-upsert": "true"
+      },
+      body: file
+    });
+    if (!res.ok) return null;
+    return cfg.url.replace(/\/+$/, "") + "/storage/v1/object/public/" + cfg.bucket + "/" + encodeURIComponent(safeName);
+  };
+  const origSetItem = localStorage.setItem.bind(localStorage);
+  let syncingFromCloud = false;
+  let saveTimer = null;
+  localStorage.setItem = function(k, v) {
+    origSetItem(k, v);
+    if (!syncingFromCloud && /nays|site|state|content/i.test(k)) {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        const snapshot = {};
+        Object.keys(localStorage).forEach(key => {
+          if (!/supabase/i.test(key)) snapshot[key] = localStorage.getItem(key);
+        });
+        window.cloudSaveState({ allKeys: snapshot });
+      }, 300);
+    }
+  };
+  async function syncFromCloud() {
+    const cloudData = await window.cloudLoadState();
+    if (cloudData && cloudData.allKeys && typeof cloudData.allKeys === "object") {
+      syncingFromCloud = true;
+      Object.keys(cloudData.allKeys).forEach(k => {
+        if (!/supabase/i.test(k)) origSetItem(k, cloudData.allKeys[k]);
+      });
+      syncingFromCloud = false;
+      if (typeof renderSite === "function") renderSite();
+      if (typeof window.setLang === "function") window.setLang(localStorage.getItem("nays_lang") || "fr");
+    }
+  }
+  window.syncStateFromCloudOnce = syncFromCloud;
+  if (document.readyState === "loading") {
+    window.addEventListener("DOMContentLoaded", syncFromCloud);
+  } else {
+    syncFromCloud();
+  }
+})();
+</script>
 </body></html>

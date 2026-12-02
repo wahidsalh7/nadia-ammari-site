@@ -1068,4 +1068,69 @@ window.SUPABASE_CONFIG = {
   setInterval(function(){mountDyn();applyDyn();},700);
 })();
 </script>
+<script id="nadia-sync-all-js">
+(function(){
+  function getSt(){
+    try{return JSON.parse(localStorage.getItem("nays_v11")||"{}");}catch(e){return {};}
+  }
+  function saveSt(cur){
+    var raw=JSON.stringify(cur);
+    localStorage.setItem("nays_v11",raw);
+    localStorage.setItem("nays_full_v7",raw);
+    if(typeof window.pushNadiaCloudNow==="function")window.pushNadiaCloudNow(cur);
+  }
+  function renderBookings(){
+    var el=document.getElementById("adm-book-list");
+    if(!el)return;
+    var list=getSt().bookings||[];
+    if(!list.length){el.innerHTML='<span style="color:#5c7468">لا توجد حجوزات مسجلة حالياً.</span>';return;}
+    el.innerHTML=list.map(function(b,i){
+      var txt=(b.name||"عميل")+" — "+(b.phone||"")+" — "+(b.service||"")+" ("+(b.date||"")+")";
+      return '<div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;background:#fff;padding:.45rem .6rem;border:1px solid #dce9e2;border-radius:6px">'
+        +'<span>'+txt.replace(/</g,"&lt;")+'</span>'
+        +'<button type="button" data-bdel="'+i+'" style="background:#b91c1c;color:#fff;border:none;border-radius:4px;padding:.2rem .5rem;cursor:pointer">حذف</button>'
+        +'</div>';
+    }).join("");
+    el.querySelectorAll("button[data-bdel]").forEach(function(btn){
+      btn.onclick=function(){
+        var idx=Number(btn.getAttribute("data-bdel"));
+        var cur=getSt();
+        cur.bookings=(cur.bookings||[]).filter(function(_,k){return k!==idx;});
+        saveSt(cur);
+        renderBookings();
+      };
+    });
+  }
+  function hookBookingForm(){
+    var forms=document.querySelectorAll("form");
+    forms.forEach(function(f){
+      if(f.closest("#adm-modal")||f.dataset.nadiaHooked)return;
+      f.dataset.nadiaHooked="1";
+      f.addEventListener("submit",function(){
+        var inputs=f.querySelectorAll("input,select,textarea");
+        var entry={date:new Date().toLocaleDateString("fr-FR")};
+        inputs.forEach(function(inp){
+          var k=(inp.name||inp.id||inp.placeholder||"field").toLowerCase();
+          if(k.includes("nom")||k.includes("name")||k.includes("اسم"))entry.name=inp.value;
+          else if(k.includes("tel")||k.includes("phone")||k.includes("هاتف"))entry.phone=inp.value;
+          else if(k.includes("serv")||k.includes("soin")||k.includes("خدمة"))entry.service=inp.value;
+        });
+        if(entry.name||entry.phone){
+          var cur=getSt();
+          cur.bookings=(cur.bookings||[]).concat([entry]);
+          saveSt(cur);
+        }
+      });
+    });
+  }
+  function mountBookingsAdm(){
+    var m=document.getElementById("adm-modal");
+    if(!m||document.getElementById("adm-bookings-box"))return;
+    var t=m.querySelector("form,.modal-body,.adm-body")||m.firstElementChild||m;
+    t.insertAdjacentHTML("beforeend", "<div id=\"adm-bookings-box\" style=\"margin-top:1rem;padding:.85rem;border:1px solid #cfe0d6;border-radius:10px;background:#f7fbf9\"><strong style=\"display:block;margin-bottom:.45rem;color:#1b4332\">الحجوزات الواردة (Réservations - Supabase)</strong><div id=\"adm-book-list\" style=\"display:grid;gap:.45rem;font-size:.86rem\"></div></div>");
+    renderBookings();
+  }
+  setInterval(function(){mountBookingsAdm();hookBookingForm();renderBookings();},800);
+})();
+</script>
 </body></html>

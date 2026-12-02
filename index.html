@@ -1414,4 +1414,110 @@ window.SUPABASE_CONFIG = {
   setInterval(injectSaveBar, 600);
 })();
 </script>
+<script id="nadia-real-keys-cloud">
+(function(){
+  var t = null;
+
+  function loadLocal(){
+    try{
+      var raw = localStorage.getItem("nays_v11") || localStorage.getItem("nays_full_v7");
+      return raw ? JSON.parse(raw) : {};
+    }catch(e){ return {}; }
+  }
+
+  function applyAndSync(el){
+    clearTimeout(t);
+    t = setTimeout(function(){
+      try{ if(typeof syncListInputs === "function") syncListInputs(); }catch(e){}
+
+      var st = (typeof getSt === "function") ? getSt() : loadLocal();
+      if(!st || typeof st !== "object") st = {};
+
+      var bioImgEl = document.getElementById("a-bio-img");
+      var certImgEl = document.getElementById("a-cert-img");
+      var bioDescEl = document.getElementById("a-bio-desc");
+      var bioTitleEl = document.getElementById("a-bio-title");
+      var certTitleEl = document.getElementById("a-cert-title");
+      var certDescEl = document.getElementById("a-cert-desc");
+
+      if(bioImgEl && bioImgEl.value.trim()) st.bioImg = bioImgEl.value.trim();
+      if(certImgEl && certImgEl.value.trim()) st.certImg = certImgEl.value.trim();
+      if(bioDescEl && bioDescEl.value.trim()) st.bioDesc = bioDescEl.value.trim();
+      if(bioTitleEl && bioTitleEl.value.trim()) st.bioTitle = bioTitleEl.value.trim();
+      if(certTitleEl && certTitleEl.value.trim()) st.certTitle = certTitleEl.value.trim();
+      if(certDescEl && certDescEl.value.trim()) st.certDesc = certDescEl.value.trim();
+
+      if(typeof setSt === "function"){
+        setSt(st);
+      }else{
+        var sRaw = JSON.stringify(st);
+        localStorage.setItem("nays_v11", sRaw);
+        localStorage.setItem("nays_full_v7", sRaw);
+      }
+
+      if(typeof renderSite === "function") renderSite();
+
+      if(typeof window.pushNadiaCloudNow === "function"){
+        Promise.resolve(window.pushNadiaCloudNow(st)).then(function(){
+          showStatus(el, "✓ تم الرفع إلى Supabase", "#1b4332", "#e6f4ec");
+        }).catch(function(){
+          showStatus(el, "حُفظ محلياً (تحقق من اتصال Supabase)", "#92400e", "#fef3c7");
+        });
+      }else{
+        showStatus(el, "✓ تم الحفظ محلياً", "#1b4332", "#e6f4ec");
+      }
+    }, 250);
+  }
+
+  function showStatus(el, text, color, bg){
+    if(!el || !el.parentElement) return;
+    var badge = el.parentElement.querySelector(".nadia-real-status");
+    if(!badge){
+      badge = document.createElement("span");
+      badge.className = "nadia-real-status";
+      badge.style.cssText = "display:inline-block;margin-top:.25rem;padding:.15rem .5rem;font-size:.75rem;border-radius:6px;font-weight:600;";
+      el.parentElement.appendChild(badge);
+    }
+    badge.style.color = color;
+    badge.style.background = bg;
+    badge.textContent = text;
+    clearTimeout(badge._tm);
+    badge._tm = setTimeout(function(){ badge.textContent = ""; }, 2400);
+  }
+
+  function hookInputs(){
+    var modal = document.getElementById("adm-modal");
+    if(!modal) return;
+    modal.querySelectorAll("input, textarea, select").forEach(function(inp){
+      if(inp.dataset.realHook) return;
+      inp.dataset.realHook = "1";
+      inp.addEventListener("change", function(){ applyAndSync(inp); });
+      inp.addEventListener("blur", function(){ applyAndSync(inp); });
+    });
+  }
+
+  async function pullCloudOnStart(){
+    try{
+      var url = "https://wzqtknhakarrsthodybq.supabase.co/rest/v1/site_state?select=*&limit=5";
+      var res = await fetch(url);
+      if(!res.ok) return;
+      var rows = await res.json();
+      if(Array.isArray(rows) && rows.length){
+        var row = rows[0];
+        var remote = row.state || row.data || row.site_state || row;
+        if(typeof remote === "string") remote = JSON.parse(remote);
+        if(remote && typeof remote === "object" && (remote.bioImg || remote.services || remote.products || remote.logoBg)){
+          var raw = JSON.stringify(remote);
+          localStorage.setItem("nays_v11", raw);
+          localStorage.setItem("nays_full_v7", raw);
+          if(typeof renderSite === "function") renderSite();
+        }
+      }
+    }catch(e){}
+  }
+
+  setInterval(hookInputs, 500);
+  window.addEventListener("load", function(){ setTimeout(pullCloudOnStart, 400); });
+})();
+</script>
 </body></html>

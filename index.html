@@ -948,4 +948,81 @@ window.SUPABASE_CONFIG = {
 })();
 </script>
 
+<script id="nadia-adm-videos-js">
+(function(){
+  function getVids(){
+    try{
+      var s=JSON.parse(localStorage.getItem("nays_v11")||"{}");
+      if(Array.isArray(s.videos))return s.videos;
+    }catch(e){}
+    return (window.__NADIA_FRESH_DEF__&&window.__NADIA_FRESH_DEF__.videos)||[];
+  }
+  function saveVids(arr){
+    try{
+      var c=JSON.parse(localStorage.getItem("nays_v11")||"{}");
+      c.videos=arr;
+      var raw=JSON.stringify(c);
+      localStorage.setItem("nays_v11",raw);
+      localStorage.setItem("nays_full_v7",raw);
+      if(typeof window.pushNadiaCloudNow==="function")window.pushNadiaCloudNow(c);
+    }catch(e){}
+    renderPublicVids();
+    renderAdmVids();
+  }
+  function renderPublicVids(){
+    var b=document.getElementById("v-videos-list");
+    if(!b)return;
+    var list=getVids();
+    b.innerHTML=list.map(function(v){
+      var t=(v.title||"Vidéo").replace(/</g,"&lt;");
+      var n=(v.note||"").replace(/</g,"&lt;");
+      var u=(v.url||"#").replace(/"/g,"&quot;");
+      return '<div style="background:#fff;border:1px solid #dce9e2;border-radius:12px;padding:1rem;display:grid;gap:.55rem">'
+        +'<strong>'+t+'</strong>'
+        +(n?'<p style="margin:0;color:#3d5a4c;font-size:.92rem">'+n+'</p>':'')
+        +'<a href="'+u+'" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-align:center;background:#2d6a4f;color:#fff;padding:.55rem .95rem;border-radius:8px;text-decoration:none;font-weight:bold">مشاهدة الفيديو</a>'
+        +'</div>';
+    }).join("");
+  }
+  function renderAdmVids(){
+    var el=document.getElementById("adm-vid-list");
+    if(!el)return;
+    var list=getVids();
+    el.innerHTML=list.map(function(v,idx){
+      var label=((v.title||"")+" — "+(v.url||"")).replace(/</g,"&lt;");
+      return '<div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;background:#fff;padding:.4rem .6rem;border:1px solid #dce9e2;border-radius:6px;font-size:.84rem">'
+        +'<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+label+'</span>'
+        +'<button type="button" data-vdel="'+idx+'" style="background:#b91c1c;color:#fff;border:none;border-radius:4px;padding:.25rem .55rem;cursor:pointer;flex-shrink:0">حذف</button>'
+        +'</div>';
+    }).join("");
+    el.querySelectorAll("button[data-vdel]").forEach(function(btn){
+      btn.onclick=function(){
+        var idx=Number(btn.getAttribute("data-vdel"));
+        saveVids(getVids().filter(function(_,k){return k!==idx;}));
+      };
+    });
+  }
+  function mountAdm(){
+    var modal=document.getElementById("adm-modal");
+    if(!modal||document.getElementById("adm-videos-box"))return;
+    var target=modal.querySelector("form,.modal-body,.adm-body")||modal.firstElementChild||modal;
+    target.insertAdjacentHTML("beforeend", "<div id=\"adm-videos-box\" style=\"margin-top:1rem;padding:.85rem;border:1px solid #cfe0d6;border-radius:10px;background:#f7fbf9\"><strong style=\"display:block;margin-bottom:.45rem;color:#1b4332\">إدارة الفيديوهات والروابط (Vidéos)</strong><div style=\"display:grid;gap:.4rem\"><input id=\"adm-vid-title\" type=\"text\" placeholder=\"عنوان الفيديو\" style=\"width:100%;padding:.45rem;border:1px solid #b8cec2;border-radius:6px\"/><input id=\"adm-vid-url\" type=\"url\" placeholder=\"رابط الفيديو (https://...)\" style=\"width:100%;padding:.45rem;border:1px solid #b8cec2;border-radius:6px\"/><input id=\"adm-vid-note\" type=\"text\" placeholder=\"ملاحظة أو وصف مختصر\" style=\"width:100%;padding:.45rem;border:1px solid #b8cec2;border-radius:6px\"/><button id=\"adm-vid-add-btn\" type=\"button\" style=\"background:#2d6a4f;color:#fff;border:none;padding:.5rem .9rem;border-radius:6px;cursor:pointer;font-weight:bold\">إضافة وحفظ الفيديو</button></div><div id=\"adm-vid-list\" style=\"margin-top:.65rem;display:grid;gap:.35rem\"></div></div>");
+    var addBtn=document.getElementById("adm-vid-add-btn");
+    if(addBtn){
+      addBtn.onclick=function(){
+        var ti=(document.getElementById("adm-vid-title").value||"").trim();
+        var ur=(document.getElementById("adm-vid-url").value||"").trim();
+        var no=(document.getElementById("adm-vid-note").value||"").trim();
+        if(!ur)return;
+        document.getElementById("adm-vid-title").value="";
+        document.getElementById("adm-vid-url").value="";
+        document.getElementById("adm-vid-note").value="";
+        saveVids(getVids().concat([{title:ti||"Vidéo / Lien",url:ur,note:no}]));
+      };
+    }
+    renderAdmVids();
+  }
+  setInterval(function(){mountAdm();renderPublicVids();},600);
+})();
+</script>
 </body></html>

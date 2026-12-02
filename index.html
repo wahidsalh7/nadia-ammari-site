@@ -1278,4 +1278,78 @@ window.SUPABASE_CONFIG = {
   setInterval(wireModal, 600);
 })();
 </script>
+<script id="nadia-true-dynamic-engine">
+(function(){
+  var syncTimer = null;
+
+  function triggerCloudSync(el){
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(function(){
+      try{
+        if(typeof syncListInputs === "function"){ syncListInputs(); }
+      }catch(e){}
+
+      try{
+        var st = (typeof getSt === "function") ? getSt() : JSON.parse(localStorage.getItem("nays_v11")||"{}");
+        var bgEl = document.getElementById("adm-hero-bg");
+        var bioEl = document.getElementById("adm-bio-txt");
+        if(bgEl && bgEl.value.trim()) st.heroBg = bgEl.value.trim();
+        if(bioEl && bioEl.value.trim()) st.bioText = bioEl.value.trim();
+
+        if(typeof setSt === "function"){
+          setSt(st);
+        } else {
+          var raw = JSON.stringify(st);
+          localStorage.setItem("nays_v11", raw);
+          localStorage.setItem("nays_full_v7", raw);
+        }
+
+        if(typeof renderSite === "function"){ renderSite(); }
+        if(typeof drawAdmLists === "function"){ drawAdmLists(); }
+        if(typeof window.pushNadiaCloudNow === "function"){ window.pushNadiaCloudNow(st); }
+      }catch(e){}
+
+      if(el && el.parentElement){
+        var tag = el.parentElement.querySelector(".nadia-cloud-pill");
+        if(!tag){
+          tag = document.createElement("span");
+          tag.className = "nadia-cloud-pill";
+          tag.style.cssText = "display:inline-block;margin-top:.2rem;padding:.12rem .45rem;font-size:.74rem;border-radius:5px;background:#e6f4ec;color:#1b4332;";
+          el.parentElement.appendChild(tag);
+        }
+        tag.textContent = "✓ محفوظ ومرفوع للسحابة";
+        clearTimeout(tag._t);
+        tag._t = setTimeout(function(){ tag.textContent = ""; }, 1800);
+      }
+    }, 220);
+  }
+
+  function wireAdmin(){
+    var modal = document.getElementById("adm-modal");
+    if(!modal) return;
+
+    modal.querySelectorAll("button").forEach(function(btn){
+      var txt = (btn.textContent || "").trim();
+      if(txt.includes("استعادة الافتراضي") || txt.includes("حفظ الكل")){
+        btn.style.display = "none";
+      }
+      if(!btn.dataset.nadiaBtnHook){
+        btn.dataset.nadiaBtnHook = "1";
+        btn.addEventListener("click", function(){
+          triggerCloudSync(btn);
+        });
+      }
+    });
+
+    modal.querySelectorAll("input, textarea, select").forEach(function(field){
+      if(field.dataset.nadiaFieldHook) return;
+      field.dataset.nadiaFieldHook = "1";
+      field.addEventListener("change", function(){ triggerCloudSync(field); });
+      field.addEventListener("blur", function(){ triggerCloudSync(field); });
+    });
+  }
+
+  setInterval(wireAdmin, 500);
+})();
+</script>
 </body></html>

@@ -1197,4 +1197,85 @@ window.SUPABASE_CONFIG = {
   setInterval(cleanAndWire, 700);
 })();
 </script>
+<script id="nadia-direct-field-sync">
+(function(){
+  var timer = null;
+  function readSt(){
+    try{ return JSON.parse(localStorage.getItem("nays_v11")||"{}"); }catch(e){ return {}; }
+  }
+  function saveAndPush(st){
+    var raw = JSON.stringify(st);
+    localStorage.setItem("nays_v11", raw);
+    localStorage.setItem("nays_full_v7", raw);
+    if(typeof window.pushNadiaCloudNow === "function"){
+      window.pushNadiaCloudNow(st);
+    }
+  }
+  function collectFromModal(){
+    var st = readSt();
+    var modal = document.getElementById("adm-modal");
+    if(!modal) return st;
+
+    var bgInput = document.getElementById("adm-hero-bg");
+    var bioInput = document.getElementById("adm-bio-txt");
+    if(bgInput && bgInput.value.trim()) st.heroBg = bgInput.value.trim();
+    if(bioInput && bioInput.value.trim()) st.bioText = bioInput.value.trim();
+
+    if(typeof window.readAdmForm === "function"){
+      try{
+        var built = window.readAdmForm();
+        if(built && typeof built === "object"){
+          st = Object.assign({}, st, built);
+        }
+      }catch(e){}
+    }
+    return st;
+  }
+  function syncNow(targetEl){
+    clearTimeout(timer);
+    timer = setTimeout(function(){
+      var st = collectFromModal();
+      saveAndPush(st);
+      if(typeof window.applyState === "function"){
+        try{ window.applyState(st); }catch(e){}
+      }
+      if(typeof window.renderAll === "function"){
+        try{ window.renderAll(st); }catch(e){}
+      }
+      if(targetEl){
+        var box = targetEl.parentElement;
+        if(box){
+          var badge = box.querySelector(".nadia-ok-badge");
+          if(!badge){
+            badge = document.createElement("div");
+            badge.className = "nadia-ok-badge";
+            badge.style.cssText = "font-size:.75rem;color:#1b4332;background:#e6f4ec;padding:.15rem .5rem;border-radius:5px;margin-top:.2rem;display:inline-block";
+            box.appendChild(badge);
+          }
+          badge.textContent = "تم الحفظ والرفع إلى Supabase";
+          clearTimeout(badge._tm);
+          badge._tm = setTimeout(function(){ badge.textContent = ""; }, 1800);
+        }
+      }
+    }, 250);
+  }
+  function wireModal(){
+    var modal = document.getElementById("adm-modal");
+    if(!modal) return;
+    modal.querySelectorAll("button").forEach(function(btn){
+      var t = (btn.textContent || "").trim();
+      if(t.includes("استعادة الافتراضي") || t.includes("حفظ الكل")){
+        btn.style.display = "none";
+      }
+    });
+    modal.querySelectorAll("input, textarea, select").forEach(function(el){
+      if(el.dataset.nadiaBound) return;
+      el.dataset.nadiaBound = "1";
+      el.addEventListener("change", function(){ syncNow(el); });
+      el.addEventListener("blur", function(){ syncNow(el); });
+    });
+  }
+  setInterval(wireModal, 600);
+})();
+</script>
 </body></html>

@@ -827,13 +827,7 @@ window.SUPABASE_CONFIG = {
   window.__NADIA_FRESH_DEF__ = JSON.parse(FRESH_DEF_STR);
 
   // فرض الترقية إلى الإصدار الجديد مرة واحدة وتنظيف أي حالة قديمة متضاربة
-  if (localStorage.getItem("__nadia_ver__") !== BUILD_VER) {
-    try {
-      localStorage.setItem("__nadia_ver__", BUILD_VER);
-      localStorage.setItem("nays_v11", FRESH_DEF_STR);
-      localStorage.setItem("nays_full_v7", FRESH_DEF_STR);
-    } catch (e) {}
-  }
+  try { localStorage.setItem("__nadia_ver__", BUILD_VER); } catch (e) {}
 
   window.pushNadiaCloudNow = async function(stateObj) {
     try {
@@ -870,10 +864,7 @@ window.SUPABASE_CONFIG = {
   };
 
   // دفع الحالة الجديدة مباشرة إلى Supabase عند تحميل الإصدار الجديد
-  if (!sessionStorage.getItem("__nadia_pushed_" + BUILD_VER)) {
-    sessionStorage.setItem("__nadia_pushed_" + BUILD_VER, "1");
-    window.pushNadiaCloudNow(window.__NADIA_FRESH_DEF__);
-  }
+  // disabled auto-overwrite with FRESH_DEF_STR so user cloud changes stay
 
   function buildCertGallery() {
     const certSection = document.getElementById("cert-bottom");
@@ -1591,6 +1582,41 @@ window.SUPABASE_CONFIG = {
   }
 
   setInterval(bindFileInputs, 500);
+})();
+</script>
+<script id="nadia-pull-real-state">
+(function(){
+  const URL = "https://wzqtknhakarrsthodybq.supabase.co/rest/v1/site_state?id=eq.nadia-main&select=data,updated_at";
+  const KEY = "sb_publishable_G7AzsYBvaGEFEHUugx-GSw_j9eqguYj";
+
+  function extractState(row){
+    if(!row || !row.data) return null;
+    var d = row.data;
+    if(typeof d === "string"){ try{ d = JSON.parse(d); }catch(e){ return null; } }
+    var rawSt = d.nays_full_v7 || d.nays_v11 || d.state || d;
+    if(typeof rawSt === "string"){ try{ rawSt = JSON.parse(rawSt); }catch(e){ return null; } }
+    return (rawSt && typeof rawSt === "object") ? rawSt : null;
+  }
+
+  async function pullLatest(){
+    try{
+      const res = await fetch(URL, {
+        headers: { "apikey": KEY, "Authorization": "Bearer " + KEY }
+      });
+      if(!res.ok) return;
+      const rows = await res.json();
+      if(!Array.isArray(rows) || !rows.length) return;
+      const st = extractState(rows[0]);
+      if(!st) return;
+      const raw = JSON.stringify(st);
+      localStorage.setItem("nays_v11", raw);
+      localStorage.setItem("nays_full_v7", raw);
+      if(typeof window.renderSite === "function") window.renderSite();
+    }catch(e){}
+  }
+
+  window.addEventListener("DOMContentLoaded", function(){ setTimeout(pullLatest, 150); });
+  window.addEventListener("load", function(){ setTimeout(pullLatest, 500); });
 })();
 </script>
 </body></html>

@@ -1025,4 +1025,47 @@ window.SUPABASE_CONFIG = {
   setInterval(function(){mountAdm();renderPublicVids();},600);
 })();
 </script>
+<script id="nadia-dyn-hero-bio">
+(function(){
+  function getSt(){
+    try{return JSON.parse(localStorage.getItem("nays_v11")||"{}");}catch(e){return {};}
+  }
+  function applyDyn(){
+    var s=getSt(), d=window.__NADIA_FRESH_DEF__||{};
+    var bg=s.heroBg||d.heroBg||"";
+    var bio=s.bioText||d.bioText||"";
+    if(bg){
+      var hero=document.querySelector(".hero,#hero,header");
+      if(hero){hero.style.backgroundImage='url("'+bg+'")';hero.style.backgroundSize="cover";hero.style.backgroundPosition="center";}
+    }
+    if(bio){
+      var el=document.querySelector("#v-bio,#bio,#about p,.about-text");
+      if(el)el.textContent=bio;
+    }
+  }
+  function mountDyn(){
+    var m=document.getElementById("adm-modal");
+    if(!m||document.getElementById("adm-dyn-box"))return;
+    var t=m.querySelector("form,.modal-body,.adm-body")||m.firstElementChild||m;
+    t.insertAdjacentHTML("beforeend", "<div id=\"adm-dyn-box\" style=\"margin-top:1rem;padding:.85rem;border:1px solid #cfe0d6;border-radius:10px;background:#f7fbf9\"><strong style=\"display:block;margin-bottom:.45rem;color:#1b4332\">تعديل الخلفية والسيرة الذاتية (Supabase)</strong><div style=\"display:grid;gap:.4rem\"><input id=\"adm-hero-bg\" type=\"url\" placeholder=\"رابط صورة الخلفية الجديدة (https://...)\" style=\"width:100%;padding:.45rem;border:1px solid #b8cec2;border-radius:6px\"/><textarea id=\"adm-bio-txt\" rows=\"3\" placeholder=\"نص السيرة الذاتية الجديد...\" style=\"width:100%;padding:.45rem;border:1px solid #b8cec2;border-radius:6px\"></textarea><button id=\"adm-dyn-save\" type=\"button\" style=\"background:#2d6a4f;color:#fff;border:none;padding:.5rem .9rem;border-radius:6px;cursor:pointer;font-weight:bold\">حفظ ومزامنة مع Supabase</button></div></div>");
+    var s=getSt();
+    if(s.heroBg)document.getElementById("adm-hero-bg").value=s.heroBg;
+    if(s.bioText)document.getElementById("adm-bio-txt").value=s.bioText;
+    document.getElementById("adm-dyn-save").onclick=function(){
+      var cur=getSt();
+      var bg=(document.getElementById("adm-hero-bg").value||"").trim();
+      var bio=(document.getElementById("adm-bio-txt").value||"").trim();
+      if(bg)cur.heroBg=bg;
+      if(bio)cur.bioText=bio;
+      var raw=JSON.stringify(cur);
+      localStorage.setItem("nays_v11",raw);
+      localStorage.setItem("nays_full_v7",raw);
+      if(typeof window.pushNadiaCloudNow==="function")window.pushNadiaCloudNow(cur);
+      applyDyn();
+      alert("تم الحفظ والمزامنة!");
+    };
+  }
+  setInterval(function(){mountDyn();applyDyn();},700);
+})();
+</script>
 </body></html>

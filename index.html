@@ -807,110 +807,74 @@ window.SUPABASE_CONFIG = {
 })();
 </script>
 
+
+
+
+
+
+
+
+
+
 <script>
 (function(){
-  function enhanceCertsAndNav(){
-    const certImgEl = document.getElementById("v-cert-img");
-    if (certImgEl && !document.getElementById("v-cert-gallery")) {
-      const gal = document.createElement("div");
-      gal.id = "v-cert-gallery";
-      gal.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.6rem;margin-top:.65rem;";
-      certImgEl.parentNode.appendChild(gal);
-    }
+  const BUILD_VER = "nadia_build_20261202_v3";
+  const SUPA_URL = "https://wzqtknhakarrsthodybq.supabase.co/rest/v1/site_state?on_conflict=id";
+  const SUPA_KEY = "sb_publishable_G7AzsYBvaGEFEHUugx-GSw_j9eqguYj";
+  const FRESH_DEF_STR = "{\"logoBg\":\"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80\",\"siteTitle\":\"Nays Massage — مساج علاجي يدمج بحب بين الجسد والروح\",\"siteIntro\":\"نرحب بك في مركز Nays Massage؛ حيث نقدم مساجاً علاجياً متكاملاً يجمع بحب ووعي بين الجسد والروح، ويعمل على البعد الجسدي والنفسي ومراكز الطاقة ليمنحك عناية عالية الجودة وفريدة من نوعها في تولوز (80 chemin des Courses, 31100 Toulouse · 10:00 - 19:00 من الاثنين إلى السبت).\",\"bioTitle\":\"Nadia Amri — Massage, Corps & Harmonisation Énergétique\",\"bioDesc\":\"À travers Nays Massage, j'accompagne chaque personne dans un espace de paix, d'écoute et de reconnexion profonde à soi. Mon approche repose sur une conviction essentielle : le corps et l'énergie ne sont pas séparés. Les tensions physiques, les fatigues accumulées et les charges émotionnelles s'impriment souvent ensemble, et c'est en honorant cette unité que s'ouvre le chemin d'un apaisement véritable et durable. Mon travail allie le massage et le soin manuel à des pratiques énergétiques subtiles afin d'agir à la fois sur la matière, le système nerveux et la circulation énergétique, pour retrouver clarté, légèreté et sérénité intérieure.\",\"bioImg\":\"https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80\",\"certTitle\":\"Certifications & Formations — Nadia Amri\",\"certDesc\":\"Chaque certification témoigne d'un engagement sérieux et continu dans l'accompagnement corporel et énergétique :\\n• Madérothérapie Corps — Attestation de formation professionnelle (ALM Formation 31, Toulouse, mai 2022)\\n• Thérapie par Ventouses / Hijama & Fouta — Diplôme de praticienne certifiée et attestation de participation (Association Jannat Al Aachab, août 2023)\\n• Praticienne Access Bars® — Certification officielle (Access Consciousness, février 2024)\\n• Hydra Clean — Attestation de formation en esthétique et bien-être (FORMA'SUD, Toulouse, mars 2025)\",\"certImg\":\"./certs/cert-1.jpg\",\"certImgs\":[\"./certs/cert-1.jpg\",\"./certs/cert-2.jpg\",\"./certs/cert-3.jpg\",\"./certs/cert-4.jpg\"],\"phone\":\"06 55 56 58 52\",\"bankInfo\":\"IBAN : FR76 3000 0000 0000 0000 0000 000 — Compte Nadia Amri\",\"wa\":\"33655565852\",\"tiktok\":\"https://www.tiktok.com\",\"facebook\":\"https://www.facebook.com/share/1KgiVgoH3U/\",\"instagram\":\"https://www.instagram.com\",\"services\":[{\"name\":\"★ عرض خاص: الليفتينغ الكولومبي — Lifting Colombien & Soin Énergétique\",\"price\":\"50€\",\"dur\":\"Durée : 60 min\",\"desc\":\"جلسة متكاملة لتكبير وشد الأرداف بدون جراحة بتقنيات طبيعية، مدمجة مع علاج وتنظيف طاقي عميق لهذه المنطقة لتحرير الطاقات السلبية، مشاعر عدم الثقة أو النقص، وأي مشاعر مخزنة. ستتلقين عناية جسدية وطاقية متوازنة تمنحك فرقاً ملموساً نفسياً وجسدياً خلال فترة قصيرة.\",\"img\":\"https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=900&q=80\"},{\"name\":\"باقة الترحيب — Pack de Bienvenue\",\"price\":\"60€\",\"dur\":\"Durée : 60 min\",\"desc\":\"جلسة علاجية متكاملة تجمع بين تهدئة الجسد وطمأنينة النفس، مثالية كأول تجربة منعشة ومريحة وموازنة للروح.\",\"img\":\"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80\"},{\"name\":\"ماديورثيرابي للوجه — Madérothérapie Faciale\",\"price\":\"30€\",\"dur\":\"Durée : 30 min\",\"desc\":\"علاج لطيف ينشط الدورة الدموية ويمنح البشرة إشراقة وحيوية وشداً طبيعياً مع إحساس بالسكينة.\",\"img\":\"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80\"},{\"name\":\"الماديورثيرابي للجسم — Madérothérapie Corporelle\",\"price\":\"70€\",\"dur\":\"Durée : 60 min\",\"desc\":\"تقنية علاجية طبيعية بأدوات خشبية تحفز الدورة الدموية ومراكز الجريان وتنحت القوام وتقلل السيلوليت.\",\"img\":\"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80\"},{\"name\":\"تدليك بالمناشف الساخنة — Massage Serviettes Chaudes\",\"price\":\"40€\",\"dur\":\"Durée : 45 min\",\"desc\":\"دفء المناشف يرخّي العضلات بعمق ويخفف التوتر النفسي والجسدي ويمنح راحة وهدوءاً.\",\"img\":\"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80\"},{\"name\":\"أكسس بارز — Access Bars\",\"price\":\"70€\",\"dur\":\"Durée : 60 min\",\"desc\":\"جلسة علاجية طاقية تعمل على نقاط الرأس لتهدئة الذهن وتحرير الضغوط الذهنية واستعادة التوازن الداخلي.\",\"img\":\"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80\"},{\"name\":\"إضافة الأحجار البركانية الساخنة — Pierres Chaudes\",\"price\":\"30€\",\"dur\":\"Durée : 20 min\",\"desc\":\"حرارة الأحجار البركانية تخفف التشنج العضلي ومراكز التوتر وتساعد على الاسترخاء العميق.\",\"img\":\"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80\"},{\"name\":\"تدليك فروة الرأس — Massage Cuir Chevelu\",\"price\":\"30€\",\"dur\":\"Durée : 30 min\",\"desc\":\"ينشط الدورة الدموية ويخفف الثقل الذهني والتوتر النفسي ويساعد على الصفاء والاسترخاء.\",\"img\":\"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80\"},{\"name\":\"تدليك بالأكياس العطرية الساخنة — Pochons Aromatiques\",\"price\":\"30€\",\"dur\":\"Durée : 20 min\",\"desc\":\"أكياس عشبية دافئة تساعد على تهدئة الجسد وتخفيف الألم والتوتر وتناغم الطاقة الداخلية.\",\"img\":\"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80\"},{\"name\":\"التصريف اللمفاوي — Drainage Lymphatique\",\"price\":\"70€\",\"dur\":\"Durée : 60 min\",\"desc\":\"تدليك علاجي لطيف يحفز الجهاز اللمفاوي، يقلل احتباس السوائل ويدعم راحة الجسد وتوازنه.\",\"img\":\"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80\"},{\"name\":\"الحجامة الجافة مع التدليك العلاجي — Hijama Sèche & Massage\",\"price\":\"50€\",\"dur\":\"Durée : 45 min\",\"desc\":\"جلسة تجمع بين الحجامة الجافة والمساج العلاجي لتنشيط الدورة الدموية وتخفيف التشنجات ومنح الراحة.\",\"img\":\"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80\"}],\"products\":[{\"name\":\"Huiles & Soins Naturels\",\"price\":\"35€\",\"dur\":\"Soin naturel\",\"desc\":\"منتجات طبيعية مختارة بلطف للعناية بالجسد والبشرة ودعم التوازن والسكينة.\",\"img\":\"https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=80\"},{\"name\":\"Rituels Bien-être\",\"price\":\"45€\",\"dur\":\"Harmonie & Sérénité\",\"desc\":\"تركيبات طبيعية لطيفة تعزز الهدوء النفسي والطاقي وتكمل جلسات المساج العلاجي.\",\"img\":\"https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=80\"}]}";
 
-    const certInput = document.getElementById("a-cert-img");
-    if (certInput && !document.getElementById("a-cert-multi-box")) {
-      const box = document.createElement("div");
-      box.id = "a-cert-multi-box";
-      box.style.cssText = "display:grid;gap:.4rem;margin-top:.35rem;";
-      box.innerHTML = "<div id='a-cert-list' style='display:grid;gap:.35rem;'></div><button type='button' class='btn sec sm' id='btn-add-cert-img'>+ إضافة صورة شهادة أخرى</button>";
-      certInput.parentNode.insertAdjacentElement("afterend", box);
-      document.getElementById("btn-add-cert-img").addEventListener("click", function(){
-        const row = document.createElement("div");
-        row.style.cssText = "display:flex;gap:.35rem;align-items:center;";
-        row.innerHTML = "<input type='text' class='extra-cert-url' placeholder='رابط صورة شهادة إضافية' style='flex:1;'/><button type='button' class='btn sec sm' onclick='this.parentElement.remove()'>حذف</button>";
-        document.getElementById("a-cert-list").appendChild(row);
-      });
-    }
+  window.__NADIA_FRESH_DEF__ = JSON.parse(FRESH_DEF_STR);
 
-    document.querySelectorAll("header nav a[href^='#']").forEach(a => {
-      if (a.dataset.navBound) return;
-      a.dataset.navBound = "1";
-      a.addEventListener("click", function(e){
-        const targetId = this.getAttribute("href").slice(1);
-        const el = document.getElementById(targetId) || document.getElementById("logo-banner");
-        if (el) {
-          e.preventDefault();
-          el.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      });
-    });
+  // فرض الترقية إلى الإصدار الجديد مرة واحدة وتنظيف أي حالة قديمة متضاربة
+  if (localStorage.getItem("__nadia_ver__") !== BUILD_VER) {
+    try {
+      localStorage.setItem("__nadia_ver__", BUILD_VER);
+      localStorage.setItem("nays_v11", FRESH_DEF_STR);
+      localStorage.setItem("nays_full_v7", FRESH_DEF_STR);
+    } catch (e) {}
   }
 
-  const origRender = window.renderSite;
-  window.renderSite = function(){
-    if (typeof origRender === "function") origRender();
-    enhanceCertsAndNav();
-    const gal = document.getElementById("v-cert-gallery");
-    const mainImg = document.getElementById("v-cert-img");
-    if (gal && mainImg) {
-      let imgs = [];
-      try {
-        const st = JSON.parse(localStorage.getItem("nays_v11") || localStorage.getItem("nays_full_v7") || "{}");
-        if (Array.isArray(st.certImgs) && st.certImgs.length) imgs = st.certImgs;
-      } catch(e) {}
-      if (!imgs.length && mainImg.src) imgs = [mainImg.src];
-      gal.innerHTML = imgs.map(src => "<img src='" + src + "' alt='Certificat' style='width:100%;height:130px;object-fit:cover;border-radius:10px;border:1px solid #d5e5dc;'/>").join("");
+  window.pushNadiaCloudNow = async function(stateObj) {
+    try {
+      const raw = typeof stateObj === "string" ? stateObj : JSON.stringify(stateObj);
+      if (!raw || raw === "null") return false;
+      const res = await fetch(SUPA_URL, {
+        method: "POST",
+        headers: {
+          "apikey": SUPA_KEY,
+          "Authorization": "Bearer " + SUPA_KEY,
+          "Content-Type": "application/json",
+          "Prefer": "resolution=merge-duplicates,return=representation"
+        },
+        body: JSON.stringify({
+          id: "nadia-main",
+          data: {
+            state: raw,
+            nays_v11: raw,
+            nays_full_v7: raw,
+            build_ver: BUILD_VER,
+            allKeys: {
+              nays_v11: raw,
+              nays_full_v7: raw,
+              nays_lang: localStorage.getItem("nays_lang") || "fr"
+            }
+          },
+          updated_at: new Date().toISOString()
+        })
+      });
+      return res.ok;
+    } catch (e) {
+      return false;
     }
   };
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", enhanceCertsAndNav);
-  } else {
-    enhanceCertsAndNav();
-  }
-})();
-</script>
-
-
-<script>
-(function(){
-  document.addEventListener("click", function(e){
-    const link = e.target.closest("header nav a[href^='#']");
-    if (!link) return;
-    const id = link.getAttribute("href").slice(1);
-    const target = document.getElementById(id);
-    if (!target) return;
-    e.preventDefault();
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
-    document.querySelectorAll("header nav a").forEach(a => a.classList.remove("active-nav"));
-    link.classList.add("active-nav");
-  });
-})();
-</script>
-
-
-<script>
-(function(){
-  function collectCertImagesFromAdmin(stateObj) {
-    const urls = [];
-    const mainInput = document.getElementById("a-cert-img");
-    if (mainInput && mainInput.value && mainInput.value.trim()) {
-      urls.push(mainInput.value.trim());
-    } else if (stateObj && stateObj.certImg) {
-      urls.push(stateObj.certImg);
-    }
-    document.querySelectorAll("#a-cert-list .extra-cert-url").forEach(inp => {
-      const val = (inp.value || "").trim();
-      if (val && !urls.includes(val)) urls.push(val);
-    });
-    if (urls.length === 0 && Array.isArray(stateObj && stateObj.certImgs)) {
-      stateObj.certImgs.forEach(u => { if (u && !urls.includes(u)) urls.push(u); });
-    }
-    return urls;
+  // دفع الحالة الجديدة مباشرة إلى Supabase عند تحميل الإصدار الجديد
+  if (!sessionStorage.getItem("__nadia_pushed_" + BUILD_VER)) {
+    sessionStorage.setItem("__nadia_pushed_" + BUILD_VER, "1");
+    window.pushNadiaCloudNow(window.__NADIA_FRESH_DEF__);
   }
 
-  function renderCertGalleryNow() {
+  function buildCertGallery() {
     const certSection = document.getElementById("cert-bottom");
     const mainImg = document.getElementById("v-cert-img");
     if (!certSection || !mainImg) return;
@@ -925,90 +889,61 @@ window.SUPABASE_CONFIG = {
 
     let imgs = [];
     try {
-      const raw = localStorage.getItem("nays_v11") || localStorage.getItem("nays_full_v7") || "{}";
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed.certImgs) && parsed.certImgs.length) {
-        imgs = parsed.certImgs.filter(Boolean);
-      }
+      const st = JSON.parse(localStorage.getItem("nays_v11") || localStorage.getItem("nays_full_v7") || "{}");
+      if (Array.isArray(st.certImgs) && st.certImgs.length) imgs = st.certImgs.filter(Boolean);
     } catch (e) {}
-
-    if (!imgs.length) {
-      const currentSrc = mainImg.getAttribute("src") || mainImg.src;
-      imgs = currentSrc ? [currentSrc] : ["https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80","https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"];
+    if (!imgs.length && Array.isArray(window.__NADIA_FRESH_DEF__.certImgs)) {
+      imgs = window.__NADIA_FRESH_DEF__.certImgs.slice();
     }
 
     mainImg.style.display = "none";
-    gal.innerHTML = imgs.map((src, idx) =>
+    gal.innerHTML = imgs.map((src, i) =>
       "<figure style='margin:0;background:#f7faf8;border:1px solid #d5e5dc;border-radius:12px;padding:.4rem;display:grid;gap:.35rem;'>" +
-      "<img src='" + src + "' alt='Certificat " + (idx + 1) + "' style='width:100%;height:165px;object-fit:cover;border-radius:8px;display:block;'/>" +
-      "<figcaption style='font-size:.78rem;color:#2c4d3d;text-align:center;'>Certificat #" + (idx + 1) + "</figcaption>" +
+      "<img src='" + src + "' alt='Certificat " + (i + 1) + "' style='width:100%;height:165px;object-fit:cover;border-radius:8px;display:block;'/>" +
+      "<figcaption style='font-size:.78rem;color:#2c4d3d;text-align:center;'>Certificat #" + (i + 1) + "</figcaption>" +
       "</figure>"
     ).join("");
   }
 
-  const prevSave = window.saveAllAdm;
-  if (typeof prevSave === "function" && !prevSave._certWrapped) {
-    const wrappedSave = function() {
-      prevSave();
-      try {
-        const raw = localStorage.getItem("nays_v11") || localStorage.getItem("nays_full_v7") || "{}";
-        const st = JSON.parse(raw);
-        const imgs = collectCertImagesFromAdmin(st);
-        if (imgs.length) {
-          st.certImgs = imgs;
-          st.certImg = imgs[0];
-          const str = JSON.stringify(st);
-          localStorage.setItem("nays_v11", str);
-          localStorage.setItem("nays_full_v7", str);
-          if (typeof window.pushNadiaCloudNow === "function") {
-            window.pushNadiaCloudNow(st);
-          }
+  function bindSmoothSections() {
+    document.querySelectorAll("header nav a[href^='#']").forEach(a => {
+      if (a.dataset.unifiedNav) return;
+      a.dataset.unifiedNav = "1";
+      a.addEventListener("click", function(e){
+        const id = this.getAttribute("href").slice(1);
+        const el = document.getElementById(id);
+        if (el) {
+          e.preventDefault();
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
         }
-      } catch (e) {}
-      renderCertGalleryNow();
-    };
-    wrappedSave._certWrapped = true;
-    window.saveAllAdm = wrappedSave;
+      });
+    });
   }
 
-  const prevRender = window.renderSite;
-  window.renderSite = function() {
-    if (typeof prevRender === "function") prevRender();
-    renderCertGalleryNow();
+  const origRender = window.renderSite;
+  window.renderSite = function(){
+    if (typeof origRender === "function") origRender();
+    bindSmoothSections();
+    buildCertGallery();
   };
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", renderCertGalleryNow);
-  } else {
-    renderCertGalleryNow();
-  }
-})();
-</script>
-
-
-<script>
-(function(){
-  const VER_KEY = "nadia_def_ver_20261202_v2";
-  if (!localStorage.getItem(VER_KEY)) {
-    try {
-      localStorage.removeItem("nays_v11");
-      localStorage.removeItem("nays_full_v7");
-      localStorage.setItem(VER_KEY, "1");
-    } catch(e) {}
-  }
   const origReset = window.resetAll;
   window.resetAll = function(){
     try {
-      localStorage.removeItem("nays_v11");
-      localStorage.removeItem("nays_full_v7");
-      localStorage.setItem(VER_KEY, "1");
-    } catch(e) {}
-    if (typeof origReset === "function") {
-      origReset();
-    } else if (typeof window.renderSite === "function") {
-      window.renderSite();
-    }
+      localStorage.setItem("__nadia_ver__", BUILD_VER);
+      localStorage.setItem("nays_v11", FRESH_DEF_STR);
+      localStorage.setItem("nays_full_v7", FRESH_DEF_STR);
+      window.pushNadiaCloudNow(window.__NADIA_FRESH_DEF__);
+    } catch (e) {}
+    if (typeof origReset === "function") origReset();
+    if (typeof window.renderSite === "function") window.renderSite();
   };
+
+  setTimeout(() => {
+    if (typeof window.renderSite === "function") window.renderSite();
+    bindSmoothSections();
+    buildCertGallery();
+  }, 200);
 })();
 </script>
 

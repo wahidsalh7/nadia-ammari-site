@@ -142,7 +142,7 @@ footer{margin-top:2.4rem;background:#fff;border-top:1px solid #dce9e1;padding:1.
   <div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:space-between;margin-top:.5rem;"><button type="button" class="btn sec sm" onclick="resetAll()">استعادة الافتراضي</button><div style="display:flex;gap:.5rem;"><button type="button" class="btn sec sm" onclick="document.getElementById('adm-modal').classList.remove('open')">إغلاق</button><button type="button" class="btn sm" onclick="saveAllAdm()">حفظ الكل</button></div></div>
 </div></div>
 <script>
-const DEF = {"logoBg":"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80","siteTitle":"Nays Massage — مساج علاجي يدمج بحب بين الجسد والروح","siteIntro":"نرحب بك في مركز Nays Massage؛ حيث نقدم مساجاً علاجياً متكاملاً يجمع بحب ووعي بين الجسد والروح، ويعمل على البعد الجسدي والنفسي ومراكز الطاقة ليمنحك عناية عالية الجودة وفريدة من نوعها في تولوز (80 chemin des Courses, 31100 Toulouse · 10:00 - 19:00 من الاثنين إلى السبت).","bioTitle":"Nadia Amri — Massage, Corps & Harmonisation Énergétique","bioDesc":"À travers Nays Massage, j'accompagne chaque personne dans un espace de paix, d'écoute et de reconnexion profonde à soi. Mon approche repose sur une conviction essentielle : le corps et l'énergie ne sont pas séparés. Les tensions physiques, les fatigues accumulées et les charges émotionnelles s'impriment souvent ensemble, et c'est en honorant cette unité que s'ouvre le chemin d'un apaisement véritable et durable. Mon travail allie le massage et le soin manuel à des pratiques énergétiques subtiles afin d'agir à la fois sur la matière, le système nerveux et la circulation énergétique, pour retrouver clarté, légèreté et sérénité intérieure.","bioImg":"https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80","certTitle":"Certifications & Formations — Nadia Amri","certDesc":"Chaque certification témoigne d'un engagement sérieux et continu dans l'accompagnement corporel et énergétique :\n• Madérothérapie Corps — Attestation de formation professionnelle (ALM Formation 31, Toulouse, mai 2022)\n• Thérapie par Ventouses / Hijama & Fouta — Diplôme de praticienne certifiée et attestation de participation (Association Jannat Al Aachab, août 2023)\n• Praticienne Access Bars® — Certification officielle (Access Consciousness, février 2024)\n• Hydra Clean — Attestation de formation en esthétique et bien-être (FORMA'SUD, Toulouse, mars 2025)","certImg":"https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80","certImgs":["https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80"],"phone":"06 55 56 58 52","bankInfo":"IBAN : FR76 3000 0000 0000 0000 0000 000 — Compte Nadia Amri","wa":"33655565852","tiktok":"https://www.tiktok.com","facebook":"https://www.facebook.com/share/1KgiVgoH3U/","instagram":"https://www.instagram.com","services":[{"name":"باقة الترحيب — Pack de Bienvenue","price":"60€","dur":"Durée : 60 min","desc":"جلسة علاجية متكاملة تجمع بين تهدئة الجسد وطمأنينة النفس، مثالية كأول تجربة منعشة ومريحة وموازنة للروح.","img":"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},{"name":"ماديورثيرابي للوجه — Madérothérapie Faciale","price":"30€","dur":"Durée : 30 min","desc":"علاج لطيف ينشط الدورة الدموية ويمنح البشرة إشراقة وحيوية وشداً طبيعياً مع إحساس بالسكينة.","img":"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},{"name":"الماديورثيرابي للجسم — Madérothérapie Corporelle","price":"70€","dur":"Durée : 60 min","desc":"تقنية علاجية طبيعية بأدوات خشبية تحفز الدورة الدموية ومراكز الجريان وتنحت القوام وتقلل السيلوليت.","img":"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},{"name":"الليفتينغ الكولومبي — Lifting Colombien","price":"50€","dur":"Durée : 60 min","desc":"تقنية غير جراحية تمنح الأرداف شكلاً متناسقاً وشداً طبيعياً وتعزز الحيوية والتوازن.","img":"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},{"name":"تدليك بالمناشف الساخنة — Massage Serviettes Chaudes","price":"40€","dur":"Durée : 45 min","desc":"دفء المناشف يرخّي العضلات بعمق ويخفف التوتر النفسي والجسدي ويمنح راحة وهدوءاً.","img":"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},{"name":"أكسس بارز — Access Bars","price":"70€","dur":"Durée : 60 min","desc":"جلسة علاجية طاقية تعمل على نقاط الرأس لتهدئة الذهن وتحرير الضغوط الذهنية واستعادة التوازن الداخلي.","img":"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},{"name":"إضافة الأحجار البركانية الساخنة — Pierres Chaudes","price":"30€","dur":"Durée : 20 min","desc":"حرارة الأحجار البركانية تخفف التشنج العضلي ومراكز التوتر وتساعد على الاسترخاء العميق.","img":"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},{"name":"تدليك فروة الرأس — Massage Cuir Chevelu","price":"30€","dur":"Durée : 30 min","desc":"ينشط الدورة الدموية ويخفف الثقل الذهني والتوتر النفسي ويساعد على الصفاء والاسترخاء.","img":"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},{"name":"تدليك بالأكياس العطرية الساخنة — Pochons Aromatiques","price":"30€","dur":"Durée : 20 min","desc":"أكياس عشبية دافئة تساعد على تهدئة الجسد وتخفيف الألم والتوتر وتناغم الطاقة الداخلية.","img":"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},{"name":"التصريف اللمفاوي — Drainage Lymphatique","price":"70€","dur":"Durée : 60 min","desc":"تدليك علاجي لطيف يحفز الجهاز اللمفاوي، يقلل احتباس السوائل ويدعم راحة الجسد وتوازنه.","img":"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},{"name":"الحجامة الجافة مع التدليك العلاجي — Hijama Sèche & Massage","price":"50€","dur":"Durée : 45 min","desc":"جلسة تجمع بين الحجامة الجافة والمساج العلاجي لتنشيط الدورة الدموية وتخفيف التشنجات ومنح الراحة.","img":"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"}],"products":[{"name":"Huiles & Soins Naturels","price":"35€","dur":"Soin naturel","desc":"منتجات طبيعية مختارة بلطف للعناية بالجسد والبشرة ودعم التوازن والسكينة.","img":"https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=80"},{"name":"Rituels Bien-être","price":"45€","dur":"Harmonie & Sérénité","desc":"تركيبات طبيعية لطيفة تعزز الهدوء النفسي والطاقي وتكمل جلسات المساج العلاجي.","img":"https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=80"}]};
+const DEF = {"logoBg":"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80","siteTitle":"Nays Massage — مساج علاجي يدمج بحب بين الجسد والروح","siteIntro":"نرحب بك في مركز Nays Massage؛ حيث نقدم مساجاً علاجياً متكاملاً يجمع بحب ووعي بين الجسد والروح، ويعمل على البعد الجسدي والنفسي ومراكز الطاقة ليمنحك عناية عالية الجودة وفريدة من نوعها في تولوز (80 chemin des Courses, 31100 Toulouse · 10:00 - 19:00 من الاثنين إلى السبت).","bioTitle":"Nadia Amri — Massage, Corps & Harmonisation Énergétique","bioDesc":"À travers Nays Massage, j'accompagne chaque personne dans un espace de paix, d'écoute et de reconnexion profonde à soi. Mon approche repose sur une conviction essentielle : le corps et l'énergie ne sont pas séparés. Les tensions physiques, les fatigues accumulées et les charges émotionnelles s'impriment souvent ensemble, et c'est en honorant cette unité que s'ouvre le chemin d'un apaisement véritable et durable. Mon travail allie le massage et le soin manuel à des pratiques énergétiques subtiles afin d'agir à la fois sur la matière, le système nerveux et la circulation énergétique, pour retrouver clarté, légèreté et sérénité intérieure.","bioImg":"https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80","certTitle":"Certifications & Formations — Nadia Amri","certDesc":"Chaque certification témoigne d'un engagement sérieux et continu dans l'accompagnement corporel et énergétique :\n• Madérothérapie Corps — Attestation de formation professionnelle (ALM Formation 31, Toulouse, mai 2022)\n• Thérapie par Ventouses / Hijama & Fouta — Diplôme de praticienne certifiée et attestation de participation (Association Jannat Al Aachab, août 2023)\n• Praticienne Access Bars® — Certification officielle (Access Consciousness, février 2024)\n• Hydra Clean — Attestation de formation en esthétique et bien-être (FORMA'SUD, Toulouse, mars 2025)","certImg":"https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80","certImgs":["https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80","https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"],"phone":"06 55 56 58 52","bankInfo":"IBAN : FR76 3000 0000 0000 0000 0000 000 — Compte Nadia Amri","wa":"33655565852","tiktok":"https://www.tiktok.com","facebook":"https://www.facebook.com/share/1KgiVgoH3U/","instagram":"https://www.instagram.com","services":[{"name":"باقة الترحيب — Pack de Bienvenue","price":"60€","dur":"Durée : 60 min","desc":"جلسة علاجية متكاملة تجمع بين تهدئة الجسد وطمأنينة النفس، مثالية كأول تجربة منعشة ومريحة وموازنة للروح.","img":"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},{"name":"ماديورثيرابي للوجه — Madérothérapie Faciale","price":"30€","dur":"Durée : 30 min","desc":"علاج لطيف ينشط الدورة الدموية ويمنح البشرة إشراقة وحيوية وشداً طبيعياً مع إحساس بالسكينة.","img":"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},{"name":"الماديورثيرابي للجسم — Madérothérapie Corporelle","price":"70€","dur":"Durée : 60 min","desc":"تقنية علاجية طبيعية بأدوات خشبية تحفز الدورة الدموية ومراكز الجريان وتنحت القوام وتقلل السيلوليت.","img":"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},{"name":"الليفتينغ الكولومبي — Lifting Colombien","price":"50€","dur":"Durée : 60 min","desc":"تقنية غير جراحية تمنح الأرداف شكلاً متناسقاً وشداً طبيعياً وتعزز الحيوية والتوازن.","img":"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},{"name":"تدليك بالمناشف الساخنة — Massage Serviettes Chaudes","price":"40€","dur":"Durée : 45 min","desc":"دفء المناشف يرخّي العضلات بعمق ويخفف التوتر النفسي والجسدي ويمنح راحة وهدوءاً.","img":"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},{"name":"أكسس بارز — Access Bars","price":"70€","dur":"Durée : 60 min","desc":"جلسة علاجية طاقية تعمل على نقاط الرأس لتهدئة الذهن وتحرير الضغوط الذهنية واستعادة التوازن الداخلي.","img":"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},{"name":"إضافة الأحجار البركانية الساخنة — Pierres Chaudes","price":"30€","dur":"Durée : 20 min","desc":"حرارة الأحجار البركانية تخفف التشنج العضلي ومراكز التوتر وتساعد على الاسترخاء العميق.","img":"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},{"name":"تدليك فروة الرأس — Massage Cuir Chevelu","price":"30€","dur":"Durée : 30 min","desc":"ينشط الدورة الدموية ويخفف الثقل الذهني والتوتر النفسي ويساعد على الصفاء والاسترخاء.","img":"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},{"name":"تدليك بالأكياس العطرية الساخنة — Pochons Aromatiques","price":"30€","dur":"Durée : 20 min","desc":"أكياس عشبية دافئة تساعد على تهدئة الجسد وتخفيف الألم والتوتر وتناغم الطاقة الداخلية.","img":"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},{"name":"التصريف اللمفاوي — Drainage Lymphatique","price":"70€","dur":"Durée : 60 min","desc":"تدليك علاجي لطيف يحفز الجهاز اللمفاوي، يقلل احتباس السوائل ويدعم راحة الجسد وتوازنه.","img":"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"},{"name":"الحجامة الجافة مع التدليك العلاجي — Hijama Sèche & Massage","price":"50€","dur":"Durée : 45 min","desc":"جلسة تجمع بين الحجامة الجافة والمساج العلاجي لتنشيط الدورة الدموية وتخفيف التشنجات ومنح الراحة.","img":"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"}],"products":[{"name":"Huiles & Soins Naturels","price":"35€","dur":"Soin naturel","desc":"منتجات طبيعية مختارة بلطف للعناية بالجسد والبشرة ودعم التوازن والسكينة.","img":"https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=80"},{"name":"Rituels Bien-être","price":"45€","dur":"Harmonie & Sérénité","desc":"تركيبات طبيعية لطيفة تعزز الهدوء النفسي والطاقي وتكمل جلسات المساج العلاجي.","img":"https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=80"}]};
 function compressImg(dataUrl, maxW, q, cb){
   const img = new Image();
   img.onload = function(){
@@ -886,6 +886,102 @@ window.SUPABASE_CONFIG = {
     document.querySelectorAll("header nav a").forEach(a => a.classList.remove("active-nav"));
     link.classList.add("active-nav");
   });
+})();
+</script>
+
+
+<script>
+(function(){
+  function collectCertImagesFromAdmin(stateObj) {
+    const urls = [];
+    const mainInput = document.getElementById("a-cert-img");
+    if (mainInput && mainInput.value && mainInput.value.trim()) {
+      urls.push(mainInput.value.trim());
+    } else if (stateObj && stateObj.certImg) {
+      urls.push(stateObj.certImg);
+    }
+    document.querySelectorAll("#a-cert-list .extra-cert-url").forEach(inp => {
+      const val = (inp.value || "").trim();
+      if (val && !urls.includes(val)) urls.push(val);
+    });
+    if (urls.length === 0 && Array.isArray(stateObj && stateObj.certImgs)) {
+      stateObj.certImgs.forEach(u => { if (u && !urls.includes(u)) urls.push(u); });
+    }
+    return urls;
+  }
+
+  function renderCertGalleryNow() {
+    const certSection = document.getElementById("cert-bottom");
+    const mainImg = document.getElementById("v-cert-img");
+    if (!certSection || !mainImg) return;
+
+    let gal = document.getElementById("v-cert-gallery");
+    if (!gal) {
+      gal = document.createElement("div");
+      gal.id = "v-cert-gallery";
+      gal.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem;margin-top:.75rem;width:100%;";
+      mainImg.insertAdjacentElement("afterend", gal);
+    }
+
+    let imgs = [];
+    try {
+      const raw = localStorage.getItem("nays_v11") || localStorage.getItem("nays_full_v7") || "{}";
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed.certImgs) && parsed.certImgs.length) {
+        imgs = parsed.certImgs.filter(Boolean);
+      }
+    } catch (e) {}
+
+    if (!imgs.length) {
+      const currentSrc = mainImg.getAttribute("src") || mainImg.src;
+      imgs = currentSrc ? [currentSrc] : ["https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80","https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"];
+    }
+
+    mainImg.style.display = "none";
+    gal.innerHTML = imgs.map((src, idx) =>
+      "<figure style='margin:0;background:#f7faf8;border:1px solid #d5e5dc;border-radius:12px;padding:.4rem;display:grid;gap:.35rem;'>" +
+      "<img src='" + src + "' alt='Certificat " + (idx + 1) + "' style='width:100%;height:165px;object-fit:cover;border-radius:8px;display:block;'/>" +
+      "<figcaption style='font-size:.78rem;color:#2c4d3d;text-align:center;'>Certificat #" + (idx + 1) + "</figcaption>" +
+      "</figure>"
+    ).join("");
+  }
+
+  const prevSave = window.saveAllAdm;
+  if (typeof prevSave === "function" && !prevSave._certWrapped) {
+    const wrappedSave = function() {
+      prevSave();
+      try {
+        const raw = localStorage.getItem("nays_v11") || localStorage.getItem("nays_full_v7") || "{}";
+        const st = JSON.parse(raw);
+        const imgs = collectCertImagesFromAdmin(st);
+        if (imgs.length) {
+          st.certImgs = imgs;
+          st.certImg = imgs[0];
+          const str = JSON.stringify(st);
+          localStorage.setItem("nays_v11", str);
+          localStorage.setItem("nays_full_v7", str);
+          if (typeof window.pushNadiaCloudNow === "function") {
+            window.pushNadiaCloudNow(st);
+          }
+        }
+      } catch (e) {}
+      renderCertGalleryNow();
+    };
+    wrappedSave._certWrapped = true;
+    window.saveAllAdm = wrappedSave;
+  }
+
+  const prevRender = window.renderSite;
+  window.renderSite = function() {
+    if (typeof prevRender === "function") prevRender();
+    renderCertGalleryNow();
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", renderCertGalleryNow);
+  } else {
+    renderCertGalleryNow();
+  }
 })();
 </script>
 

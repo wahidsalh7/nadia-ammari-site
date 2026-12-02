@@ -1352,4 +1352,66 @@ window.SUPABASE_CONFIG = {
   setInterval(wireAdmin, 500);
 })();
 </script>
+<script id="nadia-clear-save-btn">
+(function(){
+  function runSave(statusEl){
+    try{ if(typeof syncListInputs === "function") syncListInputs(); }catch(e){}
+    try{
+      var st = (typeof getSt === "function") ? getSt() : JSON.parse(localStorage.getItem("nays_v11")||"{}");
+      var bgEl = document.getElementById("adm-hero-bg");
+      var bioEl = document.getElementById("adm-bio-txt");
+      if(bgEl && bgEl.value.trim()) st.heroBg = bgEl.value.trim();
+      if(bioEl && bioEl.value.trim()) st.bioText = bioEl.value.trim();
+
+      if(typeof setSt === "function"){ setSt(st); }
+      else {
+        var raw = JSON.stringify(st);
+        localStorage.setItem("nays_v11", raw);
+        localStorage.setItem("nays_full_v7", raw);
+      }
+      if(typeof renderSite === "function") renderSite();
+      if(typeof drawAdmLists === "function") drawAdmLists();
+      if(typeof window.pushNadiaCloudNow === "function") window.pushNadiaCloudNow(st);
+
+      if(statusEl){
+        statusEl.textContent = "✓ تم الحفظ والمزامنة مع Supabase";
+        statusEl.style.color = "#1b4332";
+      }
+    }catch(err){
+      if(statusEl){
+        statusEl.textContent = "تعذر الحفظ، حاول مجدداً";
+        statusEl.style.color = "#b91c1c";
+      }
+    }
+  }
+
+  function injectSaveBar(){
+    var modal = document.getElementById("adm-modal");
+    if(!modal || document.getElementById("nadia-explicit-save-bar")) return;
+
+    var bar = document.createElement("div");
+    bar.id = "nadia-explicit-save-bar";
+    bar.style.cssText = "position:sticky;bottom:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.65rem .8rem;background:#f0f7f4;border-top:1px solid #c5ddd0;margin-top:.8rem;";
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = "حفظ الآن إلى السحابة";
+    btn.style.cssText = "background:#1b4332;color:#fff;border:none;border-radius:8px;padding:.55rem .95rem;font-weight:bold;cursor:pointer;";
+
+    var msg = document.createElement("span");
+    msg.style.cssText = "font-size:.82rem;color:#355245;";
+    msg.textContent = "يُحفظ تلقائياً عند الخروج من الخانة أو بالضغط هنا";
+
+    btn.addEventListener("click", function(){ runSave(msg); });
+
+    bar.appendChild(btn);
+    bar.appendChild(msg);
+
+    var target = modal.querySelector("form,.modal-body,.adm-body") || modal.firstElementChild || modal;
+    target.appendChild(bar);
+  }
+
+  setInterval(injectSaveBar, 600);
+})();
+</script>
 </body></html>

@@ -985,4 +985,31 @@ window.SUPABASE_CONFIG = {
 })();
 </script>
 
+
+<script>
+(function(){
+  const VER_KEY = "nadia_def_ver_20261202_v2";
+  if (!localStorage.getItem(VER_KEY)) {
+    try {
+      localStorage.removeItem("nays_v11");
+      localStorage.removeItem("nays_full_v7");
+      localStorage.setItem(VER_KEY, "1");
+    } catch(e) {}
+  }
+  const origReset = window.resetAll;
+  window.resetAll = function(){
+    try {
+      localStorage.removeItem("nays_v11");
+      localStorage.removeItem("nays_full_v7");
+      localStorage.setItem(VER_KEY, "1");
+    } catch(e) {}
+    if (typeof origReset === "function") {
+      origReset();
+    } else if (typeof window.renderSite === "function") {
+      window.renderSite();
+    }
+  };
+})();
+</script>
+
 </body></html>

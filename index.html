@@ -1520,4 +1520,77 @@ window.SUPABASE_CONFIG = {
   window.addEventListener("load", function(){ setTimeout(pullCloudOnStart, 400); });
 })();
 </script>
+<script id="nadia-file-direct-sync">
+(function(){
+  function syncStateFromDom(sourceEl){
+    setTimeout(function(){
+      try{ if(typeof syncListInputs === "function") syncListInputs(); }catch(e){}
+
+      var st = null;
+      try{ st = (typeof getSt === "function") ? getSt() : JSON.parse(localStorage.getItem("nays_v11") || "{}"); }
+      catch(e){ st = {}; }
+      if(!st || typeof st !== "object") st = {};
+
+      var bioImg = document.getElementById("a-bio-img");
+      var certImg = document.getElementById("a-cert-img");
+      if(bioImg && bioImg.value && bioImg.value.trim()) st.bioImg = bioImg.value.trim();
+      if(certImg && certImg.value && certImg.value.trim()) st.certImg = certImg.value.trim();
+
+      try{
+        if(typeof setSt === "function") setSt(st);
+        var raw = JSON.stringify(st);
+        localStorage.setItem("nays_v11", raw);
+        localStorage.setItem("nays_full_v7", raw);
+      }catch(e){}
+
+      try{ if(typeof renderSite === "function") renderSite(); }catch(e){}
+
+      var box = sourceEl ? (sourceEl.closest(".adm-item") || sourceEl.parentElement) : null;
+      var badge = null;
+      if(box){
+        badge = box.querySelector(".nadia-file-badge");
+        if(!badge){
+          badge = document.createElement("div");
+          badge.className = "nadia-file-badge";
+          badge.style.cssText = "margin-top:.3rem;padding:.2rem .55rem;border-radius:6px;font-size:.76rem;font-weight:600;display:inline-block;background:#fef3c7;color:#92400e;";
+          box.appendChild(badge);
+        }
+        badge.textContent = "جاري حفظ ورفع الصورة إلى Supabase...";
+      }
+
+      if(typeof window.pushNadiaCloudNow === "function"){
+        Promise.resolve(window.pushNadiaCloudNow(st)).then(function(){
+          if(badge){
+            badge.style.background = "#e6f4ec";
+            badge.style.color = "#1b4332";
+            badge.textContent = "✓ تم حفظ صورة الملف ورفعها للسحابة";
+          }
+        }).catch(function(err){
+          if(badge){
+            badge.style.background = "#fee2e2";
+            badge.style.color = "#991b1b";
+            badge.textContent = "فشل الرفع للسحابة: " + (err && err.message ? err.message : "تحقق من الحجم أو الشبكة");
+          }
+        });
+      }
+    }, 550);
+  }
+
+  function bindFileInputs(){
+    var modal = document.getElementById("adm-modal");
+    if(!modal) return;
+    modal.querySelectorAll('input[type="file"]').forEach(function(fin){
+      if(fin.dataset.nadiaFileBound) return;
+      fin.dataset.nadiaFileBound = "1";
+      fin.addEventListener("change", function(){
+        if(fin.files && fin.files.length > 0){
+          syncStateFromDom(fin);
+        }
+      });
+    });
+  }
+
+  setInterval(bindFileInputs, 500);
+})();
+</script>
 </body></html>

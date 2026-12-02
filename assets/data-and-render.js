@@ -192,7 +192,13 @@ function renderSite() {
   }
   window.NaysSite = { STORAGE_KEY, SB_ROW_ID, DEFAULT_DATA, loadSiteData, saveSiteData, pushToSupabase, pullFromSupabase, renderSite };
   document.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("nays_lang", lang); renderSite(); }));
+    document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("nays_lang", lang); const quickTimeout = new Promise((resolve) => setTimeout(() => resolve(null), 1200));
+    Promise.race([pullFromSupabase(), quickTimeout]).then((remoteData) => {
+      renderSite();
+      if (!remoteData) {
+        pullFromSupabase().then((lateData) => { if (lateData) renderSite(); });
+      }
+    }); }));
     document.querySelectorAll(".cat-tab").forEach((b) => b.addEventListener("click", () => { cat = b.dataset.cat; renderSite(); }));
     const form = document.getElementById("bookingForm");
     if (form) form.addEventListener("submit", (e) => {

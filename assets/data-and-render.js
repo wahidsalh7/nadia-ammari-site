@@ -112,7 +112,54 @@
   }
   function saveSiteData(d) { const m = writeLocalSiteData(d); pushToSupabase(m); return m; }
   function pick(o, l) { return !o ? "" : typeof o === "string" ? o : (o[l] || o.fr || o.ar || o.en || ""); }
-  function renderSite() {
+  
+  const BANK_INFO = {
+    currency: "Euro (EUR)",
+    beneficiary: "Nadia Amri",
+    iban: "FR76 2823 3000 0164 4800 6826 396",
+    bic: "REVOFRP2",
+    bankName: "Revolut Bank S.A.",
+    bankAddress: "10 avenue Kléber, 75116, Paris, France",
+    correspondentBic: "CHASDEFX"
+  };
+
+  function renderBankTransferBox() {
+    const box = document.getElementById("bankTransferBox");
+    const details = document.getElementById("bankBoxDetails");
+    const titleEl = document.getElementById("bankBoxTitle");
+    const copyBtn = document.getElementById("copyIbanBtn");
+    if (!box || !details) return;
+
+    const labels = {
+      fr: { title: "Coordonnées bancaires — Virement Euro (EUR)", ben: "Bénéficiaire", iban: "IBAN", bic: "BIC", bank: "Banque", addr: "Adresse", corr: "BIC banque correspondante", copy: "Copier IBAN", copied: "IBAN copié" },
+      ar: { title: "بيانات الحساب البنكي — تحويل يورو (EUR)", ben: "المستفيد", iban: "IBAN", bic: "BIC", bank: "البنك", addr: "العنوان", corr: "BIC البنك المراسل", copy: "نسخ IBAN", copied: "تم نسخ IBAN" },
+      en: { title: "Bank Transfer Details — Euro (EUR)", ben: "Beneficiary", iban: "IBAN", bic: "BIC", bank: "Bank", addr: "Address", corr: "Correspondent BIC", copy: "Copy IBAN", copied: "IBAN copied" }
+    };
+    const t = labels[lang] || labels.fr;
+    if (titleEl) titleEl.textContent = t.title;
+    if (copyBtn && copyBtn.dataset.bound !== "1") {
+      copyBtn.dataset.bound = "1";
+      copyBtn.addEventListener("click", () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(BANK_INFO.iban).catch(() => {});
+        }
+        copyBtn.textContent = t.copied;
+        setTimeout(() => { copyBtn.textContent = t.copy; }, 1800);
+      });
+    } else if (copyBtn) {
+      copyBtn.textContent = t.copy;
+    }
+
+    details.innerHTML =
+      "<div><strong>" + t.ben + ":</strong> " + BANK_INFO.beneficiary + " (" + BANK_INFO.currency + ")</div>" +
+      "<div><strong>" + t.iban + ":</strong> <span dir=\"ltr\">" + BANK_INFO.iban + "</span></div>" +
+      "<div><strong>" + t.bic + ":</strong> <span dir=\"ltr\">" + BANK_INFO.bic + "</span></div>" +
+      "<div><strong>" + t.bank + ":</strong> " + BANK_INFO.bankName + "</div>" +
+      "<div><strong>" + t.addr + ":</strong> " + BANK_INFO.bankAddress + "</div>" +
+      "<div><strong>" + t.corr + ":</strong> <span dir=\"ltr\">" + BANK_INFO.correspondentBic + "</span></div>";
+  }
+
+function renderSite() {
     const d = loadSiteData(), t = UI[lang] || UI.fr, waDigits = getWaDigits(d);
     document.documentElement.lang = lang; document.body.dir = lang === "ar" ? "rtl" : "ltr";
     document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
@@ -141,6 +188,7 @@
     const phoneEl = document.getElementById("contactPhone"); if (phoneEl) phoneEl.textContent = d.settings.phoneDisplay;
     const addrEl = document.getElementById("contactAddress"); if (addrEl) addrEl.textContent = d.settings.address;
     const hoursEl = document.getElementById("contactHours"); if (hoursEl) hoursEl.textContent = pick(d.settings.hours, lang);
+    renderBankTransferBox();
   }
   window.NaysSite = { STORAGE_KEY, SB_ROW_ID, DEFAULT_DATA, loadSiteData, saveSiteData, pushToSupabase, pullFromSupabase, renderSite };
   document.addEventListener("DOMContentLoaded", () => {

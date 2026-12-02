@@ -9,9 +9,9 @@
     settings: {
       brandName: "Nays Massage",
       practitionerName: { fr: "Dr. Nadia Ammari", ar: "د. نادية العماري", en: "Dr. Nadia Ammari" },
-      phoneDisplay: "06 55 56 58 52",
-      whatsappNumber: "33655565852",
-      address: "80 chemin des Courses, 31100 Toulouse, France",
+      phoneDisplay: "06 95 66 58 52",
+      whatsappNumber: "33695665852",
+      address: "80 chemin des courses, 31100 Toulouse",
       hours: { fr: "Sur rendez-vous uniquement • Lun - Sam : 10h00 à 19h00", ar: "بالحجز المسبق فقط • من الإثنين إلى السبت: 10:00 إلى 19:00", en: "By appointment only • Mon - Sat: 10:00 AM to 7:00 PM" },
       heroImage: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1000&q=80",
       philosophyImage: "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=900&q=80",

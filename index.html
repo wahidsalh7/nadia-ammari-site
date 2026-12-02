@@ -47,7 +47,7 @@ footer{margin-top:2.4rem;background:#fff;border-top:1px solid #dce9e1;padding:1.
 </style>
 </head>
 <body>
-<header><div class="hdr"><a href="index.html" class="brand">Nays Massage · Nadia Amri</a><nav class="nav"><a href="#logo-hero" id="n-home">Accueil</a><a href="#services-sec" id="n-srv">Soins & Tarifs</a><a href="#products-sec" id="n-prd">Produits</a><a href="#bio-sec" id="n-bio">Nadia Amri</a><a href="#cert-sec" id="n-cert">Certificats</a><button type="button" class="btn sec sm" onclick="setLang('fr')">FR</button><button type="button" class="btn sec sm" onclick="setLang('ar')">العربية</button></nav></div></header>
+<header><div class="hdr"><a href="index.html" class="brand">Nays Massage · Nadia Amri</a><nav class="nav"><a href="#logo-banner" id="n-home">Accueil</a><a href="#services-sec" id="n-srv">Soins & Tarifs</a><a href="#products-sec" id="n-prd">Produits</a><a href="#bio-section" id="n-bio">Nadia Amri</a><a href="#cert-bottom" id="n-cert">Certificats</a><button type="button" class="btn sec sm" onclick="setLang('fr')">FR</button><button type="button" class="btn sec sm" onclick="setLang('ar')">العربية</button></nav></div></header>
 <main>
   <section id="logo-banner" class="logo-banner" style="--logo-url:url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80')">
     <div class="logo-banner-inner">
@@ -81,9 +81,7 @@ footer{margin-top:2.4rem;background:#fff;border-top:1px solid #dce9e1;padding:1.
     <div id="v-services" class="grid3"></div>
   </section>
 
-  <section class="sec-box">
-    <h2 style="margin:0;color:#1f4f3b;font-size:1.15rem;">المنتجات الطبيعية — Produits Naturels</h2>
-    <div id="v-products" class="grid3"></div>
+  <section id="products-sec" class="sec-box"><h2 style="margin:0;color:#1f4f3b;font-size:1.15rem;">المنتجات الطبيعية — Produits Naturels</h2><div id="v-products" class="grid3"></div>
   </section>
 
   <section id="cert-bottom" class="sec-box">
@@ -871,6 +869,23 @@ window.SUPABASE_CONFIG = {
   } else {
     enhanceCertsAndNav();
   }
+})();
+</script>
+
+
+<script>
+(function(){
+  document.addEventListener("click", function(e){
+    const link = e.target.closest("header nav a[href^='#']");
+    if (!link) return;
+    const id = link.getAttribute("href").slice(1);
+    const target = document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.querySelectorAll("header nav a").forEach(a => a.classList.remove("active-nav"));
+    link.classList.add("active-nav");
+  });
 })();
 </script>
 

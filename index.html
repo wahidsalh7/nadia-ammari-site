@@ -1723,7 +1723,8 @@ window.SUPABASE_CONFIG = {
 })();
 </script>
 
-<script id="nadia-exact-sync">
+
+<script id="nadia-master-baseline">
 (function(){
   var rules = [["lifting", "50€", "Durée : 60 min", "./services-img/IMG-20261203-WA0027.jpg"], ["bienvenue", "60€", "Durée : 60 min", "./services-img/IMG-20261203-WA0028.jpg"], ["faciale", "30€", "Durée : 30 min", "./services-img/IMG-20261203-WA0025.jpg"], ["corporelle", "70€", "Durée : 60 min", "./services-img/IMG-20261203-WA0026.jpg"], ["serviettes", "40€", "Durée : 45 min", "./services-img/IMG-20261203-WA0024.jpg"], ["access", "70€", "Durée : 60 min", "./services-img/IMG-20261203-WA0029.jpg"], ["cuir chevelu", "30€", "Durée : 30 min", "./services-img/IMG-20261203-WA0023.jpg"], ["pochons", "30€", "Durée : 20 min", "./services-img/IMG-20261203-WA0022.jpg"], ["hijama", "50€", "Durée : 45 min", "./services-img/IMG-20261203-WA0021.jpg"], ["bassin", "40€", "Durée : 40 min", "./services-img/IMG-20261204-WA0001.jpg"], ["pierres", "30€", "Durée : 20 min", "./services-img/IMG-20261203-WA0028.jpg"], ["chakras", "50€", "Durée : 60 min", "./services-img/IMG-20261203-WA0022.jpg"], ["drainage", "70€", "Durée : 60 min", "./services-img/IMG-20261203-WA0026.jpg"]];
   var introAr = "مرحبًا بك في NAYS MASSAGE بإدارة نادية عمري في تولوز؛ مساحة هادئة ومخصصة للعناية الطبيعية المتكاملة التي تجمع بوعي ولطف بين راحة الجسد وتهدئة النفس وتوازن الطاقة. تعتمد نادية مقاربة شاملة تجمع بين المهارة اليدوية والتقنيات الطبيعية والطاقية—من الماديروثيرابي للوجه والجسم والليفتينغ الكولومبي، إلى الحجامة الجافة، والتصريف اللمفاوي، وأكسس بارز، وتدليك المناشف والأكياس العطرية والأحجار الساخنة—مدعومة بتكوين وشهادات معتمدة في الماديروثيرابي، والحجامة، وأكسس بارز، والهيدرا كلين، لتمنحك تجربة متوازنة ومريحة بعناية شخصية.";
@@ -1740,25 +1741,32 @@ window.SUPABASE_CONFIG = {
     return null;
   }
 
-  function enforceAll(){
+  function applyBaseline(){
     try {
       var raw = localStorage.getItem("nays_v11") || localStorage.getItem("nays_full_v7");
-      var st = raw ? JSON.parse(raw) : {};
-      if (!st || typeof st !== "object") st = {};
+      var st = {};
+      if (raw) {
+        try { st = JSON.parse(raw) || {}; } catch(e) { st = {}; }
+      }
+      if (window.DEF && typeof window.DEF === "object") {
+        st = Object.assign({}, window.DEF, st);
+      }
       st.siteIntro = introAr;
       st.bioTitle = "NAYS MASSAGE – Nadia Amri";
       st.bioDesc = "L'équilibre du corps et de l'esprit au cœur de chaque soin";
       st.bio_fr = bioFr;
       st.address_fr = addrFr;
 
-      if (Array.isArray(st.services)) {
-        st.services.forEach(function(srv){
-          var r = matchRule(srv.name);
+      if (Array.isArray(st.services) && st.services.length) {
+        st.services = st.services.map(function(srv){
+          var copy = Object.assign({}, srv);
+          var r = matchRule(copy.name);
           if (r) {
-            srv.price = r.price;
-            srv.dur = r.dur;
-            srv.img = r.img;
+            copy.price = r.price;
+            copy.dur = r.dur;
+            copy.img = r.img;
           }
+          return copy;
         });
       }
 
@@ -1789,9 +1797,9 @@ window.SUPABASE_CONFIG = {
   }
 
   window.addEventListener("load", function(){
-    enforceAll();
-    setTimeout(enforceAll, 900);
-    setTimeout(enforceAll, 2200);
+    applyBaseline();
+    setTimeout(applyBaseline, 800);
+    setTimeout(applyBaseline, 2000);
   });
 })();
 </script>

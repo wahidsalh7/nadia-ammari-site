@@ -1770,6 +1770,28 @@ window.SUPABASE_CONFIG = {
   }
 
   function updateBioDom(){
+  function restoreBioImg(){
+    try {
+      var fallback = "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80";
+      var raw = localStorage.getItem("nays_v11") || localStorage.getItem("nays_full_v7");
+      if (raw) {
+        var st = JSON.parse(raw);
+        if (st && !st.bioImg) {
+          st.bioImg = (window.DEF && window.DEF.bioImg) || fallback;
+          var fixed = JSON.stringify(st);
+          localStorage.setItem("nays_v11", fixed);
+          localStorage.setItem("nays_full_v7", fixed);
+          if (typeof window.pushNadiaCloudNow === "function") window.pushNadiaCloudNow(st);
+        }
+      }
+      var el = document.getElementById("v-bio-img") || document.querySelector(".bio-img, #bio img");
+      if (el && (!el.getAttribute("src") || el.getAttribute("src").trim() === "")) {
+        el.setAttribute("src", (window.DEF && window.DEF.bioImg) || fallback);
+      }
+    } catch(e) {}
+  }
+  restoreBioImg();
+
     var isAr = (document.documentElement.lang || "").toLowerCase().indexOf("ar") === 0 || (localStorage.getItem("nays_lang") === "ar");
     var bioTitleEl = document.getElementById("v-bio-title") || document.querySelector(".bio-title, #bio h2, #bio h3");
     if (bioTitleEl) bioTitleEl.textContent = bioTitle;

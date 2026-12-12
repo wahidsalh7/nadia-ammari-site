@@ -1991,19 +1991,37 @@ window.SUPABASE_CONFIG = {
     var lbImg = document.getElementById("nadia-lightbox-img");
     var lbCap = document.getElementById("nadia-lightbox-caption");
 
-    function closeLb(){
+    var pushedLbState = false;
+    var closingFromPop = false;
+
+    function closeLb(fromPop){
+      if (!overlay.classList.contains("open")) return;
       overlay.classList.remove("open");
       lbImg.src = "";
       lbCap.textContent = "";
+      if (!fromPop && pushedLbState) {
+        pushedLbState = false;
+        try { history.back(); } catch(e) {}
+      } else {
+        pushedLbState = false;
+      }
     }
 
-    closeBtn.addEventListener("click", closeLb);
-    lbImg.addEventListener("click", closeLb);
+    window.addEventListener("popstate", function(){
+      if (overlay.classList.contains("open")) {
+        closingFromPop = true;
+        closeLb(true);
+        setTimeout(function(){ closingFromPop = false; }, 50);
+      }
+    });
+
+    closeBtn.addEventListener("click", function(){ closeLb(false); });
+    lbImg.addEventListener("click", function(){ closeLb(false); });
     overlay.addEventListener("click", function(ev){
-      if (ev.target === overlay) closeLb();
+      if (ev.target === overlay) closeLb(false);
     });
     document.addEventListener("keydown", function(ev){
-      if (ev.key === "Escape" && overlay.classList.contains("open")) closeLb();
+      if (ev.key === "Escape" && overlay.classList.contains("open")) closeLb(false);
     });
 
     document.addEventListener("click", function(ev){
@@ -2019,6 +2037,12 @@ window.SUPABASE_CONFIG = {
       var heading = card ? card.querySelector("h1, h2, h3, .service-title, .title") : null;
       lbCap.textContent = img.getAttribute("alt") || (heading ? heading.textContent.trim() : "");
       overlay.classList.add("open");
+      if (!pushedLbState && !closingFromPop) {
+        try {
+          history.pushState({ nadiaLightbox: true }, "");
+          pushedLbState = true;
+        } catch(e) {}
+      }
     }, true);
   }
 
